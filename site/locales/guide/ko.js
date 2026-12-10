@@ -65,8 +65,8 @@ export default {
   manualLinkText: 'LUXRC-371-372-V2-EN.pdf',
   manualUrl: 'https://lux-rc.com/data/files/pdf/LUXRC-371-372-V2-EN.pdf',
   disclaimer: 'Lux-RC와 무관한 비공식 팬 페이지예요. PIN을 쓰기 전에 공식 매뉴얼을 확인하고, 모든 사용은 직접 책임지세요.',
-  serialNote: 'Enter one of these PINs and do not program: the light then flashes its serial number.',
-  serialLink: 'Read your serial number',
+  serialNote: '이 PIN 중 하나를 입력하고 프로그래밍은 하지 마세요. 그러면 라이트가 시리얼 번호를 깜빡여서 알려 줘요.',
+  serialLink: '시리얼 번호 읽기',
   backToProgrammer: '프로그래머 열기',
 
   howtoName: 'Lux-RC 371 손전등에 PIN을 입력하는 방법',

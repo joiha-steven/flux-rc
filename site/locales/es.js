@@ -12,6 +12,7 @@ export default {
   'quick.more': 'Más de los fabricantes',
   'quick.saved': 'Mis configuraciones guardadas',
   'quick.savedCount': 'Mis configuraciones guardadas ({n})',
+  'quick.serial': 'Leer número de serie',
   'behaviour.title': 'Comportamiento',
   'program.dialogLabel': 'Programar la linterna',
 
@@ -216,6 +217,7 @@ export default {
   'runtime.unit.min': 'min',
   'runtime.unit.h': 'h',
   'runtime.unit.d': 'días',
+  'runtime.unit.mah': 'mAh',
   'runtime.value': '{n} {unit}',
   'runtime.range': '{min}–{max} {unit}',
   'runtime.about': '≈ {range}',

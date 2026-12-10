@@ -10,6 +10,7 @@ export default {
   'quick.more': 'Preset của hãng đèn',
   'quick.saved': 'Cấu hình đã lưu',
   'quick.savedCount': 'Cấu hình đã lưu ({n})',
+  'quick.serial': 'Đọc serial',
   'behaviour.title': 'Tuỳ chọn',
   'program.dialogLabel': 'Nạp chương trình cho đèn',
 
@@ -214,6 +215,7 @@ export default {
   'runtime.unit.min': 'min',
   'runtime.unit.h': 'h',
   'runtime.unit.d': 'ngày',
+  'runtime.unit.mah': 'mAh',
   'runtime.value': '{n} {unit}',
   'runtime.range': '{min}–{max} {unit}',
   'runtime.about': '≈ {range}',

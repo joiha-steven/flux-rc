@@ -11,6 +11,7 @@ export default {
   'quick.more': 'Mehr von den Lampenherstellern',
   'quick.saved': 'Meine gespeicherten Setups',
   'quick.savedCount': 'Meine gespeicherten Setups ({n})',
+  'quick.serial': 'Seriennummer lesen',
   'behaviour.title': 'Verhalten',
   'program.dialogLabel': 'Lampe programmieren',
 
@@ -215,6 +216,7 @@ export default {
   'runtime.unit.min': 'min',
   'runtime.unit.h': 'h',
   'runtime.unit.d': 'Tage',
+  'runtime.unit.mah': 'mAh',
   'runtime.value': '{n} {unit}',
   'runtime.range': '{min}–{max} {unit}',
   'runtime.about': '≈ {range}',

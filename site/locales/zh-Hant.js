@@ -10,6 +10,7 @@ export default {
   'quick.more': '更多原廠設定',
   'quick.saved': '我儲存的設定',
   'quick.savedCount': '我儲存的設定（{n}）',
+  'quick.serial': '讀取序號',
   'behaviour.title': '功能設定',
   'program.dialogLabel': '寫入設定',
 
@@ -214,6 +215,7 @@ export default {
   'runtime.unit.min': 'min',
   'runtime.unit.h': 'h',
   'runtime.unit.d': '天',
+  'runtime.unit.mah': 'mAh',
   'runtime.value': '{n} {unit}',
   'runtime.range': '{min}–{max} {unit}',
   'runtime.about': '≈ {range}',

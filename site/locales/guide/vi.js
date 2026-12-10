@@ -64,8 +64,8 @@ export default {
   manualLinkText: 'LUXRC-371-372-V2-EN.pdf',
   manualUrl: 'https://lux-rc.com/data/files/pdf/LUXRC-371-372-V2-EN.pdf',
   disclaimer: 'Trang do người chơi tự làm, không liên quan đến Lux-RC. Nên đối chiếu hướng dẫn chính thức trước khi dùng một PIN, rủi ro tự chịu.',
-  serialNote: 'Enter one of these PINs and do not program: the light then flashes its serial number.',
-  serialLink: 'Read your serial number',
+  serialNote: 'Nhập một trong các mã PIN này rồi đừng nạp: đèn sẽ nháy số serial của nó.',
+  serialLink: 'Đọc số serial của đèn',
   backToProgrammer: 'Mở chương trình nạp',
 
   howtoName: 'Cách nhập mã PIN cho đèn pin Lux-RC 371',

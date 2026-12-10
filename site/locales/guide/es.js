@@ -64,8 +64,8 @@ export default {
   manualLinkText: 'LUXRC-371-372-V2-EN.pdf',
   manualUrl: 'https://lux-rc.com/data/files/pdf/LUXRC-371-372-V2-EN.pdf',
   disclaimer: 'Hecho por fans y sin relación con Lux-RC. Revisa el manual oficial antes de fiarte de un PIN y usa todo bajo tu propio riesgo.',
-  serialNote: 'Enter one of these PINs and do not program: the light then flashes its serial number.',
-  serialLink: 'Read your serial number',
+  serialNote: 'Marca uno de estos PIN y no programes: la linterna parpadeará entonces su número de serie.',
+  serialLink: 'Lee el número de serie de tu linterna',
   backToProgrammer: 'Abrir el programador',
 
   howtoName: 'Cómo marcar un PIN en una linterna Lux-RC 371',

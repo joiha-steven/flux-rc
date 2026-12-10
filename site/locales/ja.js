@@ -10,6 +10,7 @@ export default {
   'quick.more': 'メーカー提供のプリセットをもっと見る',
   'quick.saved': '保存した設定',
   'quick.savedCount': '保存した設定（{n}）',
+  'quick.serial': 'シリアル読み取り',
   'behaviour.title': '動作設定',
   'program.dialogLabel': 'ライトに書き込む',
 
@@ -214,6 +215,7 @@ export default {
   'runtime.unit.min': 'min',
   'runtime.unit.h': 'h',
   'runtime.unit.d': '日',
+  'runtime.unit.mah': 'mAh',
   'runtime.value': '{n} {unit}',
   'runtime.range': '{min}–{max} {unit}',
   'runtime.about': '≈ {range}',

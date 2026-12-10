@@ -10,6 +10,7 @@ export default {
   'quick.more': '제조사 프리셋 더 보기',
   'quick.saved': '내 저장 설정',
   'quick.savedCount': '내 저장 설정 ({n})',
+  'quick.serial': '시리얼 읽기',
   'behaviour.title': '동작',
   'program.dialogLabel': '라이트 프로그래밍',
 
@@ -214,6 +215,7 @@ export default {
   'runtime.unit.min': 'min',
   'runtime.unit.h': 'h',
   'runtime.unit.d': '일',
+  'runtime.unit.mah': 'mAh',
   'runtime.value': '{n} {unit}',
   'runtime.range': '{min}–{max} {unit}',
   'runtime.about': '≈ {range}',

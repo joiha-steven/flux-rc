@@ -10,6 +10,7 @@ export default {
   'quick.more': '更多厂家预设',
   'quick.saved': '我保存的设置',
   'quick.savedCount': '我保存的设置（{n}）',
+  'quick.serial': '读取序列号',
   'behaviour.title': '功能设置',
   'program.dialogLabel': '给手电编程',
 
@@ -214,6 +215,7 @@ export default {
   'runtime.unit.min': 'min',
   'runtime.unit.h': 'h',
   'runtime.unit.d': '天',
+  'runtime.unit.mah': 'mAh',
   'runtime.value': '{n} {unit}',
   'runtime.range': '{min}–{max} {unit}',
   'runtime.about': '≈ {range}',

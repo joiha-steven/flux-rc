@@ -11,6 +11,7 @@ export default {
   'quick.more': 'Пресеты производителей',
   'quick.saved': 'Мои сохранённые',
   'quick.savedCount': 'Мои сохранённые ({n})',
+  'quick.serial': 'Серийный номер',
   'behaviour.title': 'Настройки',
   'program.dialogLabel': 'Программирование фонаря',
 
@@ -215,6 +216,7 @@ export default {
   'runtime.unit.min': 'min',
   'runtime.unit.h': 'h',
   'runtime.unit.d': 'дн.',
+  'runtime.unit.mah': 'mAh',
   'runtime.value': '{n} {unit}',
   'runtime.range': '{min}–{max} {unit}',
   'runtime.about': '≈ {range}',
