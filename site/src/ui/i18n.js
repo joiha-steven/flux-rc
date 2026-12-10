@@ -62,6 +62,11 @@ export function guidePath(code) {
   return `${languagePath(code)}guide/`;
 }
 
+/** The root-absolute URL path of a language's serial reader page: '/serial/', '/vi/serial/' ... */
+export function serialPath(code) {
+  return `${languagePath(code)}serial/`;
+}
+
 /**
  * Saves the choice and goes to that language's page (`toPath(code)`: the programmer by default, guidePath on the guide),
  * keeping the query and the #hash (share links). English is stored too, so the root page stays English for someone who picked it.
@@ -97,6 +102,11 @@ export async function loadLocale() {
   } catch (error) {
     console.warn(`flux-rc: could not load the "${pageLang}" texts, using English`, error);
   }
+}
+
+/** Adds a page's own texts (flat dotted keys, e.g. locales/serial/<code>.js) to a language, so t() finds them. */
+export function addStrings(code, strings) {
+  LOCALES[code] = { ...LOCALES[code], ...strings };
 }
 
 /** Fills {name} placeholders. Unknown placeholders stay as they are, so a mistake is visible. */

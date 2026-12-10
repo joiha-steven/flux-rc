@@ -1,0 +1,50 @@
+/* Serial reader page (docs/design.md "Serial page"). Loaded after guide.css (g-* page chrome) and program.css (the tap reader
+   lives in the Program screen, which overrides the colour tokens, so everything here uses tokens only). */
+
+/* Tabs: a recessed track with raised, amber-barred selected key, like .seg */
+.tabs { display: grid; gap: var(--sp-2); min-width: 0; }
+.tablist { display: flex; flex-wrap: wrap; gap: 4px; background: var(--well); border: 1px solid var(--well-edge); box-shadow: var(--well-shade); border-radius: var(--radius-s); padding: 4px; }
+.tab { position: relative; flex: 1 1 auto; min-height: var(--tap); padding: 0 var(--sp-2); border: 1px solid transparent; border-radius: var(--radius-xs); background: none; color: var(--muted); font: inherit; font-size: var(--fs-small); font-weight: 500; cursor: pointer; }
+.tab:hover { color: var(--text); background: var(--surface-2); }
+.tab[aria-selected="true"] { background: var(--key); border-color: var(--key-edge); box-shadow: inset 0 1px 0 var(--key-hi), var(--key-drop); color: var(--text); font-weight: 600; }
+.tab[aria-selected="true"]::after { content: ""; position: absolute; left: 12px; right: 12px; bottom: 3px; height: 2px; border-radius: 1px; background: var(--accent-strong); }
+.tab:focus-visible { outline: 2px solid var(--accent-strong); outline-offset: 2px; }
+.tab-panel { display: grid; gap: var(--sp-2); align-content: start; min-width: 0; }
+.tab-panel[hidden] { display: none; }
+.tab-panel:focus { outline: none; }
+.serial-read { display: grid; gap: var(--sp-2); justify-items: start; }
+.serial-read p { max-width: 64ch; }
+
+/* Typed digits */
+.serial-text { display: grid; gap: var(--sp-1); min-width: 0; }
+.serial-input { width: 100%; max-width: 32ch; min-height: var(--tap); padding: 0 12px; background: var(--well); color: var(--text); border: 1px solid var(--well-edge); border-radius: var(--radius-s); box-shadow: var(--well-shade); font-size: var(--fs-title); letter-spacing: 0.08em; }
+.serial-input[aria-invalid] { border-color: var(--danger); }
+.serial-invalid { color: var(--danger); font-size: var(--fs-small); line-height: var(--lh-small); }
+.serial-invalid:empty, .serial-result-slot:empty { display: none; }
+
+/* Status line, shared by both tabs */
+.serial-status { min-height: var(--lh-body); font-weight: 500; }
+.serial-status:empty { display: none; }
+.serial-status[data-state="confirmed"] { color: var(--ok); }
+.serial-status[data-state="mismatch"], .serial-status[data-state="tooMany"] { color: var(--danger); }
+
+/* Tap reader */
+.serial-tap { display: grid; place-content: center; justify-items: center; gap: 4px; min-height: 200px; padding: var(--sp-2); text-align: center; background: var(--well); border: 2px dashed var(--border); border-radius: var(--radius); color: var(--text); cursor: pointer; touch-action: manipulation; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; }
+.serial-tap-title { font-size: var(--fs-title); line-height: var(--lh-title); font-weight: 600; }
+.serial-tap:focus-visible { outline: 2px solid var(--accent-strong); outline-offset: 2px; }
+.serial-tap.tick { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+.serial-tap.tick .hint { color: inherit; }
+.serial-digits { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-1); min-height: 52px; }
+.serial-chip { display: inline-grid; place-items: center; min-width: 40px; height: 48px; padding: 0 var(--sp-1); background: var(--key); border: 1px solid var(--key-edge); border-radius: var(--radius-s); box-shadow: inset 0 1px 0 var(--key-hi), var(--key-drop); color: var(--text); font-size: 28px; line-height: 1; }
+.serial-chip.is-pending { background: transparent; border-style: dashed; box-shadow: none; opacity: 0.6; font-size: var(--fs-body); letter-spacing: 0.15em; }
+@media (prefers-reduced-motion: no-preference) { .serial-tap { transition: background 0.08s, border-color 0.08s; } }
+
+/* Result */
+.serial-result { display: grid; gap: var(--sp-1); padding: var(--sp-2); background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); min-width: 0; }
+.program .serial-result { background: rgb(255 255 255 / 0.04); }
+.serial-big { font-size: 40px; line-height: 48px; letter-spacing: 0.08em; overflow-wrap: anywhere; color: var(--text); }
+.serial-actions { display: flex; flex-wrap: wrap; gap: var(--sp-1); }
+.serial-candidates-title { font-weight: 600; }
+.serial-candidates { display: grid; gap: var(--sp-1); list-style: none; padding: 0; margin: 0; }
+.serial-candidates li { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-1); }
+.serial-cand { flex: 1 1 8ch; font-size: var(--fs-title); line-height: var(--lh-title); letter-spacing: 0.08em; overflow-wrap: anywhere; color: var(--text); }
