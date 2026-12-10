@@ -3,6 +3,16 @@
 What changed on https://flux-rc.stevensdesk.com/, newest first. Dates are when the change went live.
 The full history is in the git log.
 
+## 2026-12-11
+
+### Added
+- Serial reader page (`/serial/`, in all nine languages): read the serial number of a Lux-RC light from its flashes.
+  Either tap along while the light blinks the digits (the page walks you through the PIN first, then tells you when
+  it has seen the serial twice), or type the digits you wrote down. It shows the serial with a Copy key and a link
+  to look it up on Lux-RC; when the start of the serial is unknown it lists every possible start. Nothing is stored
+  or sent. Linked from "Read serial" above the modes and from the PIN guide.
+- The other language versions of the serial page show English text for now.
+
 ## 2026-12-10
 
 ### Added

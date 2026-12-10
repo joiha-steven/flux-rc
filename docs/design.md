@@ -296,6 +296,32 @@ swaps the head tags, canonical and hreflang URLs and the buttons per language an
 small build script like `scripts/build-guide.mjs` plus an npm script. On the client, `src/ui/subpage.js` mounts the theme toggle and
 language menu, and `src/ui/clipboard.js` is the shared copy helper.
 
+### Serial page
+
+`/serial/` (and `/<lang>/serial/`) reads a light's serial from its flashes, using `src/core/serial-read.js` (above). It is a
+sub-page built by the shared generator (`scripts/build-serial.mjs`, `npm run serial`, template `site/serial/index.html`, strings in
+flat dotted keys in `locales/serial/<code>.js`, HTML pieces in `src/ui/serial-html.js`). It has the guide's chrome (topbar, language
+menu, theme, footer, `g-*` classes) plus `styles/serial.css`. Until a translator replaces them the other language files are copies of English.
+The page strings reach `t()` at runtime through `addStrings()` in `src/ui/i18n.js`.
+
+- **Intro** (static HTML): what it is and how the light shows the serial. Then two tabs (`src/ui/tabs.js`, tablist pattern with arrow keys).
+- **Read from the light**: Start opens the Program screen in serial mode (`src/ui/serial-mode.js`, see "Modes (final step)"): the
+  programmer's own switch, get-ready (serial tips), PIN and HOLD steps, then the tap reader as step 4 "Read". No GIF.
+- **Tap reader** (`src/ui/serial-tap.js`; state in `src/core/serial-taps.js`, no DOM): a large tap area; a pointer press or Space/Enter
+  is one tap (key repeat ignored, Space does not scroll); Backspace or "Undo last tap" removes the last tap, "Delete last digit"
+  removes the digit in progress or else the last finished one, "Start over" clears. Finished digits are chips, the digit in progress
+  is a faded chip of dots. A 200 ms timer settles the last digit (`digitsFromTaps(times, now)`). The status line is a polite live
+  region: keep tapping, "Looks like N digits", "Done, you can stop" (plus two short beeps when sound is on), rounds don't match,
+  more than 9 flashes. The first, partly seen digit is dropped by `digitsFromTaps`.
+- **Cycle starts** are passed to `findSerial` only when two or more were seen: one long gap may just be the reader pausing, and
+  would wrongly pick the start of the serial.
+- **Type what you wrote down** (`src/ui/serial-text.js`): `digitsFromText` live; ignored characters (0, letters) are listed in red.
+- **Result** (`src/ui/serial-result.js`, shared by both tabs): the serial big in mono with Copy (`clipboard.js`) and "Look it up on
+  Lux-RC" (`lookupUrl`, new tab, `noopener noreferrer`). With an unknown start every rotation is listed with its own link and the
+  text says only the right one shows the light on Lux-RC.
+- Links: "Read serial" in the quick-start links of the programmer, a pointer in the guide's Programming group.
+- Nothing is stored or sent; the lookup is a link the user opens.
+
 ## Program screen
 
 Full-screen overlay (`#program`), always dark, a step-by-step flow. Each step finishes before the
@@ -358,7 +384,7 @@ programming (the flashing square, success, still red). A caller can pass `mode =
 `finalStep(ctx, options)` replaces the flashing-square view (it renders as step `stepKeys.length`); `views` adds named views it can
 `ctx.go()` to; `stepKeys` renames the progress labels; `readyTitle` / `readyTips` replace the get-ready heading and screen tips
 (the switch tip stays). `program` may be `null` when the final view needs no GIF; the wake lock is held in every mode. The serial
-reader page uses this.
+reader page uses this ("Serial page").
 
 ### PIN timing
 
