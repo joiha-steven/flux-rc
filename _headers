@@ -4,6 +4,11 @@
 # - JS, CSS, text: 10 minutes, same as GitHub Pages served them. A repeat visit then needs no
 #   request at all; right after a deploy a visitor may run the old modules for up to 10 minutes.
 # - Images and fonts rarely change: one week.
+# - The service worker and manifest: always revalidated, so a fixed sw.js reaches visitors on their next load.
+/sw.js
+  Cache-Control: no-cache
+/manifest.webmanifest
+  Cache-Control: no-cache
 /src/*
   Cache-Control: public, max-age=600
 /styles/*

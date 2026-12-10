@@ -5,6 +5,11 @@ The full history is in the git log.
 
 ## 2026-12-10
 
+### Added
+- Works offline: a page you opened before (any language, and the PIN guide) still loads and programs
+  your light with no signal. Online you always get the latest version. The page can be added to the
+  home screen with its own icon.
+
 ### Changed
 - Top of the page regrouped by job: the topbar keeps only the language and theme keys and a PIN help
   link (a globe marks the language key). Presets and Saved left the topbar: a "Start from a template"

@@ -100,3 +100,13 @@ mountLanguageMenu($('btn-lang'));
 $('btn-presets').addEventListener('click', () => openPresets(store));
 $('btn-saved').addEventListener('click', () => openSaved(store));
 updateSavedLabel();
+
+// Offline support (sw.js, see docs/design.md "Offline"). Registered after the first render and the load
+// event so it never competes with startup; a failure only costs offline use, never the page.
+function registerServiceWorker() {
+  if (location.protocol === 'file:' || !('serviceWorker' in navigator)) return;
+  navigator.serviceWorker.register('/sw.js', { scope: '/' })
+    .catch((error) => console.warn('flux-rc: service worker not registered', error));
+}
+if (document.readyState === 'complete') registerServiceWorker();
+else window.addEventListener('load', registerServiceWorker, { once: true });

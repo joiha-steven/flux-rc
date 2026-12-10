@@ -439,3 +439,28 @@ The page must feel instant on a phone on a mobile network. No build step, so:
 - No work on the main thread at startup beyond rendering the current config; build the GIF only
   when it is needed (Program, Download GIF, Packet details, loop time may use frame durations
   without building the GIF bytes).
+
+## Offline
+
+Someone at a campsite with no signal must be able to open a page they visited before and program
+their light. `sw.js` (scope `/`) does it; `src/ui/app.js` registers it after the first render and the
+load event, never on `file:`, and a failed registration only logs a warning.
+
+- Network first for every same-origin GET, so an online visitor runs exactly what the server has,
+  with the same HTTP caching as without the worker (`_headers`). The cache is only the fallback: when
+  the network fails, or answers slower than 3 s for a page (5 s for a file) and the cache has a copy.
+  Every good response refreshes the cache.
+- Cross-origin requests (the Cloudflare analytics beacon) and non-GET requests are not touched. The
+  boot guard in `index.html` ignores failed scripts from other origins, so a beacon that cannot load
+  offline does not show the "couldn't load" message.
+- Install precaches the app shell (`PRECACHE` in `sw.js`): every language page and guide page, the
+  modules, styles, locales, fonts, mode thumbnails, battery images and icons. Full-size beam images
+  are cached on first use. `test/offline.test.js` fails when a file the pages load is missing from
+  the list or a listed file does not exist.
+- One cache, `flux-rc-<VERSION>`. Activate deletes older `flux-rc-` caches. The new worker takes over
+  at once (`skipWaiting`, `clients.claim`): it never serves the cache while the network answers, so
+  this cannot mix versions in an online page, and a fixed `sw.js` reaches visitors on the next load.
+  Bump `VERSION` when the list changes shape; other deploys refresh the cache by themselves.
+- `_headers` serves `sw.js` and the manifest with `Cache-Control: no-cache`.
+- `manifest.webmanifest` lets the page be added to the home screen. Its icons come from the favicon
+  mark: `npm run icons` (`scripts/build-icons.mjs`) writes `assets/icon-*.png`.
