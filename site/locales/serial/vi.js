@@ -46,6 +46,7 @@ export default {
   'serial.digits.label': 'Các số đã đọc',
   'serial.digits.none': 'Chưa có số nào',
   'serial.digits.pending': 'Số đang đọc: {n} lần bấm',
+  'serial.digits.round': 'Vòng {n}',
 
   'serial.status.collecting.tap': 'Đã đọc {n} số, chưa thấy lặp. Serial thường có 5–6 số; muốn thấy lặp hai lần thì cần khoảng 12 số.',
   'serial.status.start': 'Bấm mỗi khi đèn nháy.',

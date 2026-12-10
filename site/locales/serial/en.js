@@ -46,6 +46,7 @@ export default {
   'serial.digits.label': 'Digits read so far',
   'serial.digits.none': 'No digits yet',
   'serial.digits.pending': 'Digit in progress: {n} taps',
+  'serial.digits.round': 'Round {n}',
 
   'serial.status.collecting.tap': 'Digits read: {n}, no repeat yet. Serials are usually 5–6 digits; seeing one twice takes about 12 digits.',
   'serial.status.start': 'Tap each time the light flashes.',

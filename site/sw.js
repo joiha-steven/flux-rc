@@ -125,6 +125,7 @@ const PRECACHE = [
   '/src/ui/runtime-text.js',
   '/src/ui/serial-mode.js',
   '/src/ui/serial-result.js',
+  '/src/ui/serial-rounds.js',
   '/src/ui/serial-tap.js',
   '/src/ui/serial-text.js',
   '/src/ui/serial.js',

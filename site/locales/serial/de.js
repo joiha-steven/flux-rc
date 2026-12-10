@@ -46,6 +46,7 @@ export default {
   'serial.digits.label': 'Bisher gelesene Ziffern',
   'serial.digits.none': 'Noch keine Ziffern',
   'serial.digits.pending': 'Ziffer läuft: {n} Tipps',
+  'serial.digits.round': 'Runde {n}',
 
   'serial.status.collecting.tap': 'Ziffern gelesen: {n}, noch keine Wiederholung. Seriennummern haben meist 5–6 Ziffern; zweimal sehen dauert etwa 12 Ziffern.',
   'serial.status.start': 'Tipp bei jedem Blitz der Lampe.',

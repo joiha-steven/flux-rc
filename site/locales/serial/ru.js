@@ -46,6 +46,7 @@ export default {
   'serial.digits.label': 'Прочитанные цифры',
   'serial.digits.none': 'Цифр пока нет',
   'serial.digits.pending': 'Текущая цифра: {n} нажатий',
+  'serial.digits.round': 'Круг {n}',
 
   'serial.status.collecting.tap': 'Прочитано цифр: {n}, повтора пока нет. Серийные номера обычно из 5–6 цифр; чтобы увидеть номер дважды, нужно около 12 цифр.',
   'serial.status.start': 'Нажимайте при каждой вспышке фонаря.',

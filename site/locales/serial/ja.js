@@ -46,6 +46,7 @@ export default {
   'serial.digits.label': 'ここまでに読み取った数字',
   'serial.digits.none': 'まだ数字がありません',
   'serial.digits.pending': '読み取り中の桁：{n} タップ',
+  'serial.digits.round': '{n} 周目',
 
   'serial.status.collecting.tap': '読み取った桁数: {n}、まだ繰り返しなし。シリアルは通常5〜6桁で、2回確認するには約12桁が必要です。',
   'serial.status.start': 'ライトが光るたびにタップしてください。',
