@@ -34,7 +34,7 @@ export default {
   'serial.ready.wait': 'Sau khi nhập PIN, đèn sẽ nháy các số. Đợi đèn nháy rồi bấm theo từng lần nháy.',
 
   'serial.tap.title': 'Bấm theo nhịp nháy',
-  'serial.tap.hint': 'Bấm mỗi khi đèn nháy, từ lúc bạn đang ở. Đa số số seri có 5 hoặc 6 chữ số: sau khoảng một vòng, bạn có thể bấm Dừng để xem kết quả.',
+  'serial.tap.hint': 'Đèn nháy cái nào bấm cái đó, bắt đầu lúc nào cũng được. Serial thường có 5 hoặc 6 số: bấm được khoảng một vòng là có thể bấm Dừng để xem kết quả.',
   'serial.tap.area': 'Bấm mỗi khi đèn nháy',
   'serial.tap.areaKeys': 'Bấm vào đây hoặc nhấn Space',
   'serial.tap.undo': 'Hoàn tác lần bấm',
@@ -47,10 +47,10 @@ export default {
   'serial.digits.none': 'Chưa có số nào',
   'serial.digits.pending': 'Số đang đọc: {n} lần bấm',
 
-  'serial.status.collecting.tap': 'Đã đọc {n} chữ số, chưa thấy lặp. Số seri thường có 5–6 chữ số; thấy lặp hai lần cần khoảng 12 chữ số.',
+  'serial.status.collecting.tap': 'Đã đọc {n} số, chưa thấy lặp. Serial thường có 5–6 số; muốn thấy lặp hai lần thì cần khoảng 12 số.',
   'serial.status.start': 'Bấm mỗi khi đèn nháy.',
   'serial.status.collecting.text': 'Gõ tiếp: serial phải xuất hiện ít nhất hai lần.',
-  'serial.status.likely': 'Có vẻ là số seri {n} chữ số. Còn khoảng {k} chữ số nữa để chắc chắn.',
+  'serial.status.likely': 'Có vẻ serial có {n} số. Bấm thêm khoảng {k} số nữa để chắc chắn.',
   'serial.status.confirmed.tap': 'Xong, bạn có thể dừng',
   'serial.status.confirmed.text': 'Tìm thấy rồi',
   'serial.status.mismatch.tap': 'Hai vòng không khớp, bấm thêm một vòng',
@@ -73,9 +73,9 @@ export default {
 
   'serial.stop.title': 'Kết quả',
   'serial.stop.notCertain': 'Chưa chắc chắn',
-  'serial.stop.likelyHint': 'Các chữ số lặp lại sau {n} chữ số, nhưng chưa thấy số seri hai lần. Chưa biết nó bắt đầu từ đâu: thử từng số trên Lux-RC.',
+  'serial.stop.likelyHint': 'Dãy số lặp lại sau mỗi {n} số, nhưng chưa thấy serial đủ hai lần nên chưa biết nó bắt đầu từ đâu. Thử từng số trên Lux-RC.',
   'serial.stop.raw': 'Các chữ số bạn đã bấm',
-  'serial.stop.rawNote': 'Đúng nếu bạn bắt đầu bấm từ đầu số seri. Nếu Lux-RC không hiện đèn, hãy bấm thêm một vòng nữa.',
-  'serial.stop.inconsistent': 'Các lần bấm có vẻ không khớp nhau: không thấy số seri nào lặp lại. Bấm Làm lại rồi bấm chậm và đều tay.',
+  'serial.stop.rawNote': 'Kết quả đúng nếu bạn bắt đầu bấm từ số đầu của serial. Nếu Lux-RC không ra đèn của bạn, bấm thêm một vòng nữa.',
+  'serial.stop.inconsistent': 'Các lần bấm có vẻ không khớp nhau: không thấy serial nào lặp lại. Bấm Làm lại rồi bấm chậm, đều tay.',
   'serial.stop.notEnough': 'Chưa đủ chữ số.',
 };
