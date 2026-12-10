@@ -9,6 +9,7 @@
     "test": "node --test test/*.test.js",
     "serve": "python3 -m http.server 8080",
     "pages": "node scripts/build-pages.mjs",
-    "guide": "node scripts/build-guide.mjs"
+    "guide": "node scripts/build-guide.mjs",
+    "icons": "node scripts/build-icons.mjs"
   }
 }

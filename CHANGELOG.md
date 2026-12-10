@@ -11,6 +11,9 @@ The full history is in the git log.
   you choose above the tiles (18350, 18500, 18650, 21700, CR123A or your own mAh, remembered in this browser only). It is a
   range, not a promise: high levels say "up to" because heat dims the light, the lowest levels say "days to weeks",
   and blinking modes show nothing.
+- Works offline: a page you opened before (any language, and the PIN guide) still loads and programs
+  your light with no signal. Online you always get the latest version. The page can be added to the
+  home screen with its own icon.
 
 ### Changed
 - Top of the page regrouped by job: the topbar keeps only the language and theme keys and a PIN help
