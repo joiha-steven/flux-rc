@@ -72,16 +72,19 @@ export function switchStep(ctx) {
 }
 
 export function readyStep(ctx) {
+  const { readyTips, readyTitle } = ctx.mode ?? {}; // a mode (program-screen.js) can swap the screen tips and heading
   const tips = [
-    ['sun', t('program.ready.brightness')],
-    ['moon', t('program.ready.dark')],
-    ['closer', t('program.ready.close')],
-    ['phone', t('program.ready.phone'), 'tip-phone'],
+    ...(readyTips ?? [
+      ['sun', t('program.ready.brightness')],
+      ['moon', t('program.ready.dark')],
+      ['closer', t('program.ready.close')],
+      ['phone', t('program.ready.phone'), 'tip-phone'],
+    ]),
     ['power', switchText(ctx.state.switchType, 'rest')],
   ];
   ctx.render({
     step: 2,
-    title: t('program.ready.title'),
+    title: t(readyTitle ?? 'program.ready.title'),
     body: [
       h('ul', { class: 'program-tips' }, tips.map(([name, text, cls]) => h('li', { class: cls }, icon(name, 18), h('span', {}, text)))),
       h('div', { class: 'program-buttons' },

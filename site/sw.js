@@ -6,7 +6,7 @@
 
 // Bump when PRECACHE changes shape or old caches should go; a deploy that only changes files does not need it
 // (network first refreshes the cache on each online load).
-const VERSION = '2026-12-10.1';
+const VERSION = '2026-12-10.2';
 const CACHE = `flux-rc-${VERSION}`;
 const NAVIGATION_TIMEOUT = 3000;
 
@@ -71,6 +71,7 @@ const PRECACHE = [
   '/src/ui/boot.js',
   '/src/ui/card-config.js',
   '/src/ui/cell-pref.js',
+  '/src/ui/clipboard.js',
   '/src/ui/config-summary.js',
   '/src/ui/controls.js',
   '/src/ui/derive.js',
@@ -105,6 +106,7 @@ const PRECACHE = [
   '/src/ui/share.js',
   '/src/ui/state.js',
   '/src/ui/storage.js',
+  '/src/ui/subpage.js',
   '/src/ui/theme.js',
   '/src/ui/toast.js',
   '/assets/fonts/plum-mono-cyrillic.woff2',

@@ -93,7 +93,7 @@ Other branches get a preview build (`npx wrangler preview`, which needs the empt
 | `site/robots.txt`, `site/sitemap.xml`, `site/assets/og.jpg` | Search engines and link previews |
 | `site/_headers`, `site/.assetsignore`, `wrangler.jsonc` | Cloudflare deploy settings |
 | `404.html` | Redirect for the old GitHub Pages address, see "Deploy"; not deployed to Cloudflare |
-| `scripts/` | The page generators, the icon generator (`npm run icons`) and the optional QR decode check (`docs/qr.md`); not deployed |
+| `scripts/` | The page generators (shared sub-page module in `scripts/lib/`), the icon generator (`npm run icons`) and the optional QR decode check (`docs/qr.md`); not deployed |
 | `test/` | Node tests. `test/fixtures/` holds GIFs recorded from the original programmer |
 | `docs/` | `protocol.md` (the optical protocol), `config-model.md` (the config object the UI edits), `design.md` (layout and behaviour), `qr.md` (QR encoder and how it was verified) |
 | `docs/screenshots/` | The images in this README: `hero`, `phone`, `features`, `guide` and `languages` (not deployed) |

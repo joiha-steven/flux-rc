@@ -11,11 +11,22 @@ import { runPin, programStep, successView, stillRedView } from './program-run.js
 import { t } from './i18n.js';
 
 const STEP_KEYS = ['program.step.switch', 'program.step.ready', 'program.step.pin', 'program.step.program'];
-const VIEWS = {
+const DEFAULT_VIEWS = {
   switch: switchStep, ready: readyStep, pin: pinStep, tailcap: tailcapStep,
   run: runPin, program: programStep, success: successView, stillRed: stillRedView,
 };
 
+/**
+ * Modes. open(program, config, mode) runs switch -> ready -> pin -> run, then the final view. With no mode that is the flashing
+ * square (programming). A mode may set:
+ *   finalStep:   (ctx, options) => void, shown instead of the flashing square once the PIN run ends (and from the tailcap path);
+ *                it renders with step: STEP_KEYS.length and can go() to any name in `views`;
+ *   views:       extra named views, merged over the defaults;
+ *   stepKeys:    locale keys of the progress labels (default STEP_KEYS);
+ *   readyTitle:  locale key of the get-ready heading;
+ *   readyTips:   [[icon, text, className?]] replacing the default screen/dark-room tips (the switch tip stays);
+ * `program` ({ gif }) may be null when the final step does not show the GIF.
+ */
 export function createProgramScreen(root, appRoot) {
   let gifBytes = null;
   let url = null;
@@ -27,6 +38,8 @@ export function createProgramScreen(root, appRoot) {
   const stage = h('div', { class: 'program-stage' });
   const live = h('p', { class: 'sr', 'aria-live': 'polite' });
   const beeper = createBeeper();
+  let views = DEFAULT_VIEWS;
+  let stepKeys = STEP_KEYS;
 
   const storedSwitch = readPref(SWITCH_KEY, null);
   // Kept while the page is open, so a second Program run starts where the last one ended.
@@ -41,6 +54,7 @@ export function createProgramScreen(root, appRoot) {
 
   const revoke = () => { if (url) URL.revokeObjectURL(url); url = null; };
   const newUrl = () => {
+    if (!gifBytes) throw new Error('flux-rc: this mode has no program GIF');
     const old = url;
     url = URL.createObjectURL(new Blob([gifBytes], { type: 'image/gif' }));
     if (old) setTimeout(() => URL.revokeObjectURL(old), 1000); // after the <img> has switched over
@@ -94,7 +108,7 @@ export function createProgramScreen(root, appRoot) {
   const onVisible = () => { if (document.visibilityState === 'visible' && wantWakeLock && !wakeLock) acquireWakeLock(); };
 
   function stepIndicator(current) {
-    return h('ol', { class: 'program-progress', 'aria-label': t('program.steps') }, STEP_KEYS.map((key, i) =>
+    return h('ol', { class: 'program-progress', 'aria-label': t('program.steps') }, stepKeys.map((key, i) =>
       h('li', { class: i + 1 < current ? 'done' : '', 'aria-current': i + 1 === current ? 'step' : null },
         h('span', { class: 'step-num mono' }, i + 1), h('span', { class: 'step-label' }, t(key)))));
   }
@@ -107,7 +121,7 @@ export function createProgramScreen(root, appRoot) {
     newGifUrl: newUrl,
     go(name, options) {
       runLeave();
-      VIEWS[name](ctx, options);
+      views[name](ctx, options);
     },
     /** The tap on "I'm ready" (or the tailcap button): browsers allow these only from a gesture. */
     ready() {
@@ -127,17 +141,20 @@ export function createProgramScreen(root, appRoot) {
         flashing ? body : h('div', { class: 'program-panel' }, heading, body),
         // Last in the DOM so the first-button focus fallback still lands on the step itself; CSS pins it top right.
         h('button', { type: 'button', class: 'program-close', 'data-k': 'program-close', 'aria-label': t('common.close'), onclick: close }, icon('close', 20))));
-      ctx.announce(announce || t('program.stepAnnounce', { step, total: STEP_KEYS.length, title: title || t(STEP_KEYS[step - 1]) }));
+      ctx.announce(announce || t('program.stepAnnounce', { step, total: stepKeys.length, title: title || t(stepKeys[step - 1]) }));
       (focus && stage.querySelector(focus) || heading || stage.querySelector('button'))?.focus({ preventScroll: true });
     },
   };
 
   return {
-    /** `config` is what the program was built from; the success screen records it in the history. */
-    open(program, config) {
+    /** `config` is what the program was built from; the success screen records it in the history. `mode`: see above. */
+    open(program, config, mode = {}) {
       epoch += 1;
       ctx.config = config;
-      gifBytes = program.gif;
+      ctx.mode = mode;
+      views = { ...DEFAULT_VIEWS, ...mode.views, ...(mode.finalStep && { program: mode.finalStep }) };
+      stepKeys = mode.stepKeys ?? STEP_KEYS;
+      gifBytes = program?.gif ?? null;
       opener = document.activeElement;
       hideToasts();
       appRoot.inert = true;

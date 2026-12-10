@@ -3,20 +3,12 @@ import { h } from './dom.js';
 import { openDialog } from './dialog.js';
 import { shareUrl } from './share.js';
 import { cardConfig } from './card-config.js';
-import { showToast } from './toast.js';
+import { copyText } from './clipboard.js';
 import { qrSvg } from './qr-svg.js';
 import { printCard } from './print-card.js';
 import { t } from './i18n.js';
 
-
-async function copy(url) {
-  try {
-    await navigator.clipboard.writeText(url);
-    showToast(t('toast.linkCopied'));
-  } catch (error) {
-    console.warn('flux-rc: clipboard unavailable', error);
-  }
-}
+const copy = (url) => copyText(url, t('toast.linkCopied'));
 
 /** Opens the dialog and tries to copy the link at once; if the clipboard is blocked the field is still there to copy by hand. */
 export function shareLink(config) {

@@ -287,6 +287,15 @@ error disables Program and the button's accessible description says why.
 The round time, More and Program sit in a sticky bottom bar (a panel with a top `--line`) at every width; the
 Advanced row stays in the page flow.
 
+### Sub-page generator
+
+Pages that exist in every language (the PIN guide, the serial reader) share `scripts/lib/subpages.mjs`: `defineSubpage({ dir,
+script, en, fillers, head })` returns `renderAll`, `writeAll`, `stalePages`, `fill`, `url`, `file`. The template
+`site/<dir>/index.html` is English; `fillers` fills the `<!-- name:start/end -->` blocks from `site/locales/<dir>/<code>.js`; the module
+swaps the head tags, canonical and hreflang URLs and the buttons per language and writes `<lang>/<dir>/index.html`. A new page is a
+small build script like `scripts/build-guide.mjs` plus an npm script. On the client, `src/ui/subpage.js` mounts the theme toggle and
+language menu, and `src/ui/clipboard.js` is the shared copy helper.
+
 ## Program screen
 
 Full-screen overlay (`#program`), always dark, a step-by-step flow. Each step finishes before the
@@ -341,6 +350,15 @@ and step 4), `src/ui/pin-rhythm.js` (the schedule, pure), `src/ui/beeper.js` (We
    off (10–20 s)" with "It went off: done" (success view: "Programmed. Switch the light off and on to
    try your modes." and Close) and "Still red" (troubleshooting: brightness, closer, darker, a
    second attempt is sometimes needed; Try again goes back to step 3).
+
+### Modes (final step)
+
+`screen.open(program, config, mode)` runs switch, get ready, PIN and the PIN run, then the final view. With no `mode` that is
+programming (the flashing square, success, still red). A caller can pass `mode = { finalStep, views, stepKeys, readyTitle, readyTips }`:
+`finalStep(ctx, options)` replaces the flashing-square view (it renders as step `stepKeys.length`); `views` adds named views it can
+`ctx.go()` to; `stepKeys` renames the progress labels; `readyTitle` / `readyTips` replace the get-ready heading and screen tips
+(the switch tip stays). `program` may be `null` when the final view needs no GIF; the wake lock is held in every mode. The serial
+reader page uses this.
 
 ### PIN timing
 
