@@ -424,6 +424,33 @@ Choosing S.O.S., the strobe, the beacon or a custom signal keeps the picker open
 - **Assumption:** the dark gap inside a double flash is not documented; the preview uses a gap equal
   to the on time (`doubleFlashGap` in `src/core/rhythm.js`). Change it there if it is ever measured.
 
+### Serial reader
+
+`src/core/serial-read.js` reads a light's serial from its flashes: tapped along (`digitsFromTaps`)
+or typed (`digitsFromText`), then `findSerial` and `lookupUrl`. Pure, no DOM, no timers.
+
+- **What is known:** each digit is 1-9 flashes (no zero), a pause separates digits, the serial
+  repeats. **Unknown:** the real flash and gap timings, and whether the pause between cycles is
+  longer than between digits. Nothing is hard-coded except one weak prior (below).
+- **Gap classes are learned from the taps:** sort the gaps by log(ms) and cut wherever the jump to
+  the next is at least x1.4 (+-25 % tap jitter spreads one class over x1.67). Classes, shortest
+  first: flash, digit, long. Long gaps count as cycle gaps only if they recur at one fixed digit
+  spacing of 3-12; otherwise they are plain digit gaps. One lone very short gap (a double tap) is
+  set aside. With one class only, a prior decides: median under 700 ms is flash, else digit (so
+  a start of single flashes works). `nowMs` settles the last digit once the silence passes the
+  midpoint between the longest flash gap and the shortest digit gap.
+- **First run is dropped** by default: the reader usually joins mid-digit. Pass
+  `{ startsAtDigit: true }` when the user starts right after a pause. A run over 9 is `tooMany`.
+- **findSerial:** shortest period of 3-12 that fits. Confirmed needs two full matching cycles;
+  with 3+ cycles a per-position majority vote tolerates one wrong digit per three cycles. A stream
+  of one repeated digit never confirms. `cycleStarts` (digits after a cycle gap) pick which rotation
+  is the serial; without them `serial` is null and `candidates` lists the distinct rotations.
+  Mismatch is reported from 10 digits on, so a serial of 9+ digits may read as mismatch until
+  enough has been read. A serial that repeats inside itself (123123) reads as its short form.
+- **Measured (simulated, seeded):** 500/500 random serials of 3-8 digits, flash 250-600 ms, digit
+  gap at least 2.5x the flash gap, +-25 % jitter, 2 to 3 cycles: right candidate set, and no wrong
+  serial from cycle gaps. Needs a clear flash/digit ratio; at about x1.5 jittered classes overlap.
+
 ## Accessibility
 
 Tap targets at least 44 px, visible amber focus ring, labels on every control, dialogs with
