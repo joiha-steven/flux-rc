@@ -11,7 +11,7 @@ The full history is in the git log.
   it has seen the serial twice), or type the digits you wrote down. It shows the serial with a Copy key and a link
   to look it up on Lux-RC; when the start of the serial is unknown it lists every possible start. Nothing is stored
   or sent. Linked from "Read serial" above the modes and from the PIN guide.
-- The other language versions of the serial page show English text for now.
+- Typed digits: if you wrote each round as a group (31125 31125), the page uses that to know where the serial starts.
 
 ## 2026-12-10
 
