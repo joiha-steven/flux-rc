@@ -18,12 +18,9 @@
   .flow .x { display: none; }
 }
 
-/* Sections: a hairline above, a small amber mono number before the title. */
+/* Sections: a hairline above, a small amber mono number before the title (.sec-head itself is in layout.css, shared with the PIN guide). */
 .quick, .modes-section, .behaviour { border-top: 1px solid var(--hair); padding-top: var(--sp-2); align-content: start; }
 .modes-section { display: grid; gap: var(--sp-2); }
-.sec-head { display: flex; flex-wrap: wrap; align-items: center; gap: 0 var(--sp-2); }
-.sec-head h2 { display: flex; align-items: baseline; gap: 12px; font-size: var(--fs-title); line-height: var(--lh-title); letter-spacing: -0.01em; }
-.sec-head .no { font: 500 var(--fs-caption)/var(--lh-caption) var(--mono); color: var(--accent-strong); }
 .sec-head .side { display: flex; flex-wrap: wrap; margin-left: auto; gap: 4px; }
 .sec-head .side .btn { font-size: var(--fs-small); padding: 0 12px; }
 

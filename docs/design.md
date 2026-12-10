@@ -304,6 +304,10 @@ swaps the head tags, canonical and hreflang URLs and the buttons per language an
 small build script like `scripts/build-guide.mjs` plus an npm script. On the client, `src/ui/subpage.js` mounts the theme toggle and
 language menu, and `src/ui/clipboard.js` is the shared copy helper.
 
+### PIN guide body
+
+Same look as the programmer page, no boxes. Sections 01 Which board, 02 How to enter a PIN, 03 PIN codes are `.g-sec` (hairline above, shared `.sec-head` numbered title from `layout.css`). Boards: two columns (stacked on phones) with a 2 px left bar that turns amber on the chosen board (the tag fills amber too), the drawing in a recessed well. The timing strip is a recessed well. PIN groups are an icon + h3 over a one-line note; each code is a row between hairlines (digits, badge, click pattern and switch dots left; question, meaning and "the light answers" right from 720 px). The sticky "Show PINs for" bar is the shared segmented key pair. The 16 px gap in `.g-dotset` between white and red flashes is an intentional pause.
+
 ### Serial page
 
 `/serial/` (and `/<lang>/serial/`) reads a light's serial from its flashes, using `src/core/serial-read.js` (above). It is a

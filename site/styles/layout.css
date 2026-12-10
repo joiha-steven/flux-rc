@@ -64,6 +64,10 @@ a.wordmark::after { content: ""; position: absolute; inset: calc((32px - var(--t
 
 .main { display: grid; gap: var(--sp-4); padding-bottom: calc(var(--bar-h) + var(--sp-4)); }
 .main > * { min-width: 0; }
+/* Section head shared by the programmer page and the PIN guide: a small amber mono number before the title. */
+.sec-head { display: flex; flex-wrap: wrap; align-items: center; gap: 0 var(--sp-2); }
+.sec-head h2 { display: flex; align-items: baseline; gap: 12px; font-size: var(--fs-title); line-height: var(--lh-title); letter-spacing: -0.01em; }
+.sec-head .no { font: 500 var(--fs-caption)/var(--lh-caption) var(--mono); color: var(--accent-strong); }
 /* The boot guard's message (index.html): shown while the app has not started, gone once it has. */
 .boot-failed { display: grid; gap: var(--sp-2); justify-items: start; }
 html[data-ready] .boot-failed { display: none; }

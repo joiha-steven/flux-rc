@@ -1,5 +1,6 @@
 /* PIN guide page (guide/index.html). Shared tokens only, except the flash colours (the light's real colours).
-   Rhythm: sections --sp-4 apart; inside a section and between a title and its cards --sp-2; every card pads --sp-2 (--sp-3 from 720 px). */
+   Same look as the programmer page: sections on a hairline with a numbered .sec-head (layout.css), no boxes, recessed wells for the board drawings and the timing strip, keys only for the board switch.
+   Rhythm: sections --sp-4 apart; --sp-2 between a hairline and what follows, and between rows. (.g-section/.g-card/.g-foot are also used by the serial page.) */
 .g-main { padding-top: var(--sp-4); padding-bottom: var(--sp-4); gap: var(--sp-4); }
 .g-section, .g-group { display: grid; gap: var(--sp-2); align-content: start; }
 .g-section > *, .g-group > * { min-width: 0; }
@@ -10,56 +11,65 @@
 .g-card { --pad: var(--sp-2); background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: var(--pad); display: grid; gap: var(--sp-1); align-content: start; min-width: 0; }
 .g-two, .g-grid { display: grid; gap: var(--sp-2); grid-template-columns: minmax(0, 1fr); }
 
-/* Boards */
+.g-sec { display: grid; gap: var(--sp-2); align-content: start; border-top: 1px solid var(--hair); padding-top: var(--sp-2); }
+.g-sec > *, .g-group > *, .g-pin > * { min-width: 0; }
+
+/* 01 Boards: two columns divided by a bar that lights on the chosen board; the drawing sits in a recessed window. */
+.g-two { display: grid; gap: var(--sp-3); grid-template-columns: minmax(0, 1fr); }
+.g-board { display: grid; gap: var(--sp-1); align-content: start; min-width: 0; padding-left: var(--sp-2); border-left: 2px solid var(--hair); }
+.g-main[data-board="v1"] .g-board.is-v1, .g-main[data-board="v2"] .g-board.is-v2 { border-left-color: var(--accent-strong); }
 .g-board-head { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-1); }
 .g-board h3 { font-size: var(--fs-title); line-height: var(--lh-title); }
 .g-tag { padding: 2px var(--sp-1); border: 1px solid var(--key-edge); border-radius: var(--radius-xs); font: 600 var(--fs-caption)/var(--lh-caption) var(--mono); text-transform: uppercase; color: var(--muted); }
-.g-board.is-v2 .g-tag { background: var(--accent); border-color: var(--accent-edge); color: var(--on-accent); }
-.g-board-body { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2); }
-.g-board-art { flex: none; color: var(--accent-strong); }
+.g-main[data-board="v1"] .g-board.is-v1 .g-tag, .g-main[data-board="v2"] .g-board.is-v2 .g-tag { background: var(--accent); border-color: var(--accent-edge); color: var(--on-accent); }
+.g-board-win { display: grid; place-items: center; min-height: 128px; padding: var(--sp-2); border: 1px solid var(--well-edge); border-radius: var(--radius-s); background: var(--well); box-shadow: var(--well-shade); }
+.g-board-art { display: block; max-width: 100%; height: auto; color: var(--muted); }
 .g-board-art circle { fill: currentColor; }
-.g-board.is-v1 .g-board-art { color: var(--muted); }
+.g-main[data-board="v1"] .g-board.is-v1 .g-board-art, .g-main[data-board="v2"] .g-board.is-v2 .g-board-art { color: var(--accent-strong); }
 .g-facts { list-style: none; display: grid; gap: 4px; }
 .g-facts li { padding-left: var(--sp-2); position: relative; }
-.g-facts li::before { content: ""; position: absolute; left: 0; top: 10px; width: 8px; height: 3px; border-radius: 2px; background: var(--accent); }
-.g-board.is-v1 .g-facts li::before { background: var(--key-edge); }
+.g-facts li::before { content: ""; position: absolute; left: 0; top: 10px; width: 8px; height: 3px; border-radius: 2px; background: var(--key-edge); }
 
-/* Sticky board switch: stays under the top edge while the lists scroll. */
-.g-bar { position: sticky; top: 0; z-index: 5; display: flex; align-items: center; gap: var(--sp-2); padding: var(--sp-1) 0; background: var(--bg); border-bottom: 1px solid var(--line); }
+/* Sticky board switch: a segmented key pair (controls.css) that stays under the top edge while the lists scroll. */
+.g-bar { position: sticky; top: 0; z-index: 5; display: flex; flex-wrap: wrap; align-items: center; gap: 0 var(--sp-2); padding: var(--sp-1) 0; background: var(--bg); border-bottom: 1px solid var(--hair); }
 .g-bar-label { flex: none; color: var(--muted); font-size: var(--fs-small); line-height: var(--lh-small); }
-.g-bar .seg { flex: 1; max-width: 320px; }
+.g-bar .seg { flex: 1 1 240px; max-width: 320px; }
 
-/* How to enter */
-.g-enter { gap: var(--sp-2); }
-.g-strip { background: var(--well); border: 1px solid var(--well-edge); border-radius: var(--radius-s); padding: var(--sp-2); }
+/* 02 How to enter */
+.g-strip { background: var(--well); border: 1px solid var(--well-edge); border-radius: var(--radius-s); box-shadow: var(--well-shade); padding: var(--sp-2); }
 .timing-svg { display: block; width: 100%; max-width: 520px; height: auto; margin: 0 auto; }
-.timing-base { stroke: var(--line); stroke-width: 1; }
+.timing-base { stroke: var(--muted); stroke-width: 1; }
 .timing-wave { fill: none; stroke: var(--accent-strong); stroke-width: 2.5; stroke-linejoin: round; }
 .timing-digit, .timing-gap { fill: var(--muted); font: 500 11px var(--font); }
 .timing-digit { fill: var(--text); }
-/* Numbered steps flush with the card's content edge: a round badge column (--sp-3 wide) and a text column that lines up across steps. */
-.g-steps { list-style: none; counter-reset: step; display: grid; gap: var(--sp-1); padding: 0; margin: 0; }
+/* Numbered steps: a round badge column (--sp-3 wide) and a text column that lines up across steps. */
+.g-steps { list-style: none; counter-reset: step; display: grid; gap: var(--sp-1); padding: 0; margin: 0; max-width: 72ch; }
 .g-steps li { counter-increment: step; line-height: var(--sp-3); display: grid; grid-template-columns: var(--sp-3) minmax(0, 1fr); column-gap: var(--sp-1); align-items: start; }
 .g-steps li::before { content: counter(step); display: grid; place-items: center; width: var(--sp-3); height: var(--sp-3); border-radius: 50%; background: var(--accent); color: var(--on-accent); font: 600 var(--fs-caption)/1 var(--mono); }
+.g-enter > p { max-width: 72ch; }
 .g-tip { font-weight: 500; }
 
-/* PIN groups and cards */
-.g-group { margin-top: var(--sp-2); }
+/* 03 PIN codes: groups, then one row per code between hairlines (digits and click pattern left, meaning and the light's answer right from 720 px). */
+.g-group { display: grid; gap: var(--sp-1); align-content: start; margin-top: var(--sp-1); }
 .g-group[hidden] { display: none; }
 .g-group-head { display: flex; align-items: center; gap: var(--sp-1); color: var(--accent-strong); }
-.g-group-head h3 { color: var(--text); font-size: var(--fs-title); line-height: var(--lh-title); }
+.g-group-head h3 { color: var(--text); font-size: var(--fs-body); line-height: var(--lh-body); font-weight: 600; }
 .g-group-note { max-width: 72ch; }
+.g-pins { display: grid; margin-top: var(--sp-1); }
+.g-pin { display: grid; gap: var(--sp-1) var(--sp-3); grid-template-columns: minmax(0, 1fr); padding: var(--sp-2) 0; border-top: 1px solid var(--hair); }
+.g-pin-id, .g-pin-body { display: grid; gap: var(--sp-1); align-content: start; min-width: 0; }
 .g-pin-head { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-1); }
-.g-pin-digits { font: 600 28px/32px var(--mono); letter-spacing: 0.02em; color: var(--accent-strong); }
-.g-badge { flex: none; padding: 2px var(--sp-1); border: 1px solid var(--key-edge); border-radius: var(--radius-xs); background: var(--key); font-size: var(--fs-caption); line-height: var(--lh-caption); font-weight: 600; }
-.g-badge.is-v2 { color: var(--muted); }
+.g-pin-digits { font: 600 var(--fs-display)/var(--lh-display) var(--mono); letter-spacing: 0.02em; color: var(--accent-strong); }
+.g-badge { flex: none; padding: 2px var(--sp-1); border: 1px solid var(--key-edge); border-radius: var(--radius-xs); font-size: var(--fs-caption); line-height: var(--lh-caption); font-weight: 600; color: var(--muted); }
+.g-badge.is-v2 { color: var(--text); border-color: var(--accent-strong); }
 .g-pattern { display: block; max-width: 100%; height: auto; fill: var(--accent-strong); }
 .g-q { color: var(--muted); font-size: var(--fs-caption); line-height: var(--lh-caption); }
-.g-does { font-weight: 500; }
-.g-answer { display: grid; gap: var(--sp-1); padding-top: var(--sp-1); border-top: 1px solid var(--line); color: var(--muted); font-size: var(--fs-small); line-height: var(--lh-small); }
+.g-does { font-weight: 500; max-width: 72ch; }
+.g-answer { display: grid; gap: var(--sp-1); color: var(--muted); font-size: var(--fs-small); line-height: var(--lh-small); max-width: 72ch; }
 .g-answer strong { color: var(--text); font-weight: 600; }
 .g-flash { display: grid; gap: 6px; }
 .g-row { display: flex; align-items: center; gap: var(--sp-1); min-height: 20px; }
+/* The 16 px gap is an intentional pause between flash groups (white then red): keep it. */
 .g-dotset { display: inline-flex; align-items: center; gap: 4px; flex-wrap: wrap; }
 .g-cap { color: var(--muted); font-size: var(--fs-caption); line-height: var(--lh-caption); }
 .fl { width: 12px; height: 12px; border-radius: 50%; border: 1.5px solid transparent; }
@@ -74,13 +84,14 @@
 .g-dots { display: flex; gap: 6px; }
 .g-dot { width: 14px; height: 14px; border-radius: 50%; border: 1.5px solid var(--key-edge); background: var(--well); }
 .g-dot.is-on { background: var(--accent); border-color: var(--accent-edge); }
-.g-v1-only { display: none; gap: var(--sp-2); }
+.g-v1-only { display: none; gap: var(--sp-1); margin-top: var(--sp-1); padding-top: var(--sp-2); border-top: 1px solid var(--hair); }
 .g-note { color: var(--muted); }
-.g-foot { gap: var(--sp-1); padding-top: var(--sp-3); border-top: 1px solid var(--line); }
+.g-foot { gap: var(--sp-1); }
+.g-sec.g-foot { border-top: 1px solid var(--hair); padding-top: var(--sp-2); }
 .g-main a:not(.wordmark) { color: var(--accent-strong); }
 .g-back { display: inline-flex; align-items: center; min-height: var(--tap); }
 
-/* The v1/v2 switch (src/ui/guide.js sets data-board on <main>): v2-only cards and empty groups hide on v1. */
+/* The v1/v2 switch (src/ui/guide.js sets data-board on <main>): v2-only rows and empty groups hide on v1. */
 .g-main[data-board="v1"] [data-boards="v2"] { display: none; }
 .g-main[data-board="v1"] .g-v1-only { display: grid; }
 
@@ -88,5 +99,5 @@
   .g-card { --pad: var(--sp-3); }
   .g-two, .g-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .g-main { padding-top: calc(var(--sp-4) + var(--sp-2)); }
+  .g-pin { grid-template-columns: minmax(180px, 240px) minmax(0, 1fr); }
 }
-.g-board-body .g-muted { flex: 1 1 160px; }
