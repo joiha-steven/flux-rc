@@ -11,6 +11,7 @@ export default {
   'serial.h1': 'Seriennummer einer Lux-RC-Lampe auslesen',
   'serial.lead': 'Eine Lux-RC-Lampe kann dir ihre Seriennummer durch Blinken verraten. Diese Seite zählt für dich mit: tipp im Takt mit oder gib die Ziffern ein, die du notiert hast. Nichts wird gespeichert oder gesendet.',
   'serial.how.title': 'So zeigt die Lampe ihre Seriennummer',
+  'serial.enter.title': 'Ziffern eingeben',
   'serial.how.1': 'Versetz die Lampe mit der PIN in den Programmiermodus und programmier dann nicht.',
   'serial.how.2': 'Sie blinkt die Seriennummer Ziffer für Ziffer: Jede Ziffer sind 1 bis 9 schnelle Blitze, zwischen den Ziffern ist eine Pause. Eine 0 gibt es nicht.',
   'serial.how.3': 'Die Seriennummer wiederholt sich, du kannst also jederzeit einsteigen. Sie hat unterschiedliche Längen (31125, 173124, 221136).',

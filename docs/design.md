@@ -306,14 +306,14 @@ language menu, and `src/ui/clipboard.js` is the shared copy helper.
 
 ### PIN guide body
 
-Same look as the programmer page, no boxes. Sections 01 Which board, 02 How to enter a PIN, 03 PIN codes are `.g-sec` (hairline above, shared `.sec-head` numbered title from `layout.css`). Boards: two columns (stacked on phones) with a 2 px left bar that turns amber on the chosen board (the tag fills amber too), the drawing in a recessed well. The timing strip is a recessed well. PIN groups are an icon + h3 over a one-line note; each code is a row between hairlines (digits, badge, click pattern and switch dots left; question, meaning and "the light answers" right from 720 px). The sticky "Show PINs for" bar is the shared segmented key pair. The 16 px gap in `.g-dotset` between white and red flashes is an intentional pause.
+Same look as the programmer page, no boxes. Sections 01 Which board, 02 How to enter a PIN, 03 PIN codes are `.g-sec` (hairline above, shared `.sec-head` numbered title from `layout.css`). Boards: two columns (stacked on phones) with a 2 px left bar that turns amber on the chosen board (the tag fills amber too), the drawing in a recessed well. The timing strip is a recessed well. PIN groups are an icon + h3 over a one-line note; each code is a row between hairlines (digits, badge, click pattern and switch dots left; question, meaning and "the light answers" right from 720 px). The sticky "Show PINs for" bar is the shared segmented key pair; its bottom hairline shows only while it is stuck (`data-stuck`, set by an IntersectionObserver in `guide.js`), so section 02's hairline is the only line when it rests. The 16 px gap in `.g-dotset` between white and red flashes is an intentional pause.
 
 ### Serial page
 
 `/serial/` (and `/<lang>/serial/`) reads a light's serial from its flashes, using `src/core/serial-read.js` (above). It is a
 sub-page built by the shared generator (`scripts/build-serial.mjs`, `npm run serial`, template `site/serial/index.html`, strings in
 flat dotted keys in `locales/serial/<code>.js`, HTML pieces in `src/ui/serial-html.js`). It has the guide's chrome (topbar, language
-menu, theme, footer, `g-*` classes) plus `styles/serial.css`. Until a translator replaces them the other language files are copies of English.
+menu, theme, footer) plus `styles/serial.css`. The body is h1 + lead, then `.g-sec` hairline sections with the shared numbered `.sec-head`: 01 How the light shows its serial, 02 Enter the digits (the tabs, a segmented key pair like the guide's board switch; the typed-digits field is a recessed well), and an unnumbered footer. No boxes. Until a translator replaces them the other language files are copies of English.
 The page strings reach `t()` at runtime through `addStrings()` in `src/ui/i18n.js`.
 
 - **Intro** (static HTML): what it is and how the light shows the serial. Then two tabs (`src/ui/tabs.js`, tablist pattern with arrow keys).

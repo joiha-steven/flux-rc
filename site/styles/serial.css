@@ -1,10 +1,12 @@
-/* Serial reader page (docs/design.md "Serial page"). Loaded after guide.css (g-* page chrome) and program.css (the tap reader
+/* Serial reader page (docs/design.md "Serial page"). Loaded after guide.css (.g-sec sections, .sec-head from layout.css) and program.css (the tap reader
    lives in the Program screen, which overrides the colour tokens, so everything here uses tokens only). */
 
 /* Tabs: a recessed track with raised, amber-barred selected key, like .seg */
 .tabs { display: grid; gap: var(--sp-2); min-width: 0; }
+.tablist { max-width: 480px; }
 .tablist { display: flex; flex-wrap: wrap; gap: 4px; background: var(--well); border: 1px solid var(--well-edge); box-shadow: var(--well-shade); border-radius: var(--radius-s); padding: 4px; }
-.tab { position: relative; flex: 1 1 auto; min-height: var(--tap); padding: 0 var(--sp-2); border: 1px solid transparent; border-radius: var(--radius-xs); background: none; color: var(--muted); font: inherit; font-size: var(--fs-small); font-weight: 500; cursor: pointer; }
+.tab { position: relative; flex: 1 1 auto; min-height: 36px; padding: 0 var(--sp-2); border: 1px solid transparent; border-radius: var(--radius-xs); background: none; color: var(--muted); font: inherit; font-size: var(--fs-small); font-weight: 500; cursor: pointer; }
+.tab::before { content: ""; position: absolute; inset: -4px 0; } /* 44px tap area, like .seg-opt */
 .tab:hover { color: var(--text); background: var(--surface-2); }
 .tab[aria-selected="true"] { background: var(--key); border-color: var(--key-edge); box-shadow: inset 0 1px 0 var(--key-hi), var(--key-drop); color: var(--text); font-weight: 600; }
 .tab[aria-selected="true"]::after { content: ""; position: absolute; left: 12px; right: 12px; bottom: 3px; height: 2px; border-radius: 1px; background: var(--accent-strong); }
@@ -18,6 +20,7 @@
 /* Typed digits */
 .serial-text { display: grid; gap: var(--sp-1); min-width: 0; }
 .serial-input { width: 100%; max-width: 32ch; min-height: var(--tap); padding: 0 12px; background: var(--well); color: var(--text); border: 1px solid var(--well-edge); border-radius: var(--radius-s); box-shadow: var(--well-shade); font-size: var(--fs-title); letter-spacing: 0.08em; }
+.serial-input:focus-visible { outline: 2px solid var(--accent-strong); outline-offset: 2px; }
 .serial-input[aria-invalid] { border-color: var(--danger); }
 .serial-invalid { color: var(--danger); font-size: var(--fs-small); line-height: var(--lh-small); }
 .serial-invalid:empty, .serial-result-slot:empty { display: none; }
@@ -40,7 +43,7 @@
 @media (max-width: 600px) { .serial-stop { justify-self: stretch; width: 100%; } }
 .serial-digits { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-1); min-height: 52px; }
 .serial-digits.is-rounds { display: grid; gap: var(--sp-2); justify-items: start; }
-.serial-chip { position: relative; display: inline-grid; place-items: center; min-width: 40px; height: 48px; padding: 0 var(--sp-1); background: var(--key); border: 1px solid var(--key-edge); border-radius: var(--radius-xs); box-shadow: inset 0 1px 0 var(--key-hi), var(--key-drop); color: var(--text); font-size: 24px; font-weight: 600; line-height: 1; }
+.serial-chip { position: relative; display: inline-grid; place-items: center; min-width: 40px; height: 48px; padding: 0 var(--sp-1); background: var(--key); border: 1px solid var(--key-edge); border-radius: var(--radius-xs); box-shadow: inset 0 1px 0 var(--key-hi), var(--key-drop); color: var(--text); font-size: var(--fs-display); font-weight: 600; line-height: 1; }
 .serial-chip.is-pending { background: transparent; border: 1px dashed var(--accent-edge); box-shadow: none; color: var(--accent); }
 .serial-chip.is-ghost { visibility: hidden; }
 /* Rounds: one per row, equal columns, an amber underline under each digit of a round, the label at the row end */
@@ -62,13 +65,12 @@
 }
 
 /* Result: no box, a hairline above; the serial big in mono, Copy and the amber lookup key under it */
+.serial-text .serial-result { margin-top: var(--sp-1); } /* equal space above and below its hairline */
 .serial-result { display: grid; gap: var(--sp-1); padding-top: var(--sp-2); border-top: 1px solid var(--line); min-width: 0; }
+/* 40px: the one hero size outside the token scale, on purpose (the answer the page exists for). */
 .serial-big { font-size: 40px; line-height: 48px; letter-spacing: 0.08em; overflow-wrap: anywhere; color: var(--text); }
 .serial-actions { display: flex; flex-wrap: wrap; gap: var(--sp-1); }
 .serial-candidates-title { font-weight: 600; }
 .serial-candidates { display: grid; gap: var(--sp-1); list-style: none; padding: 0; margin: 0; }
 .serial-candidates li { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-1); }
 .serial-cand { flex: 1 1 8ch; font-size: var(--fs-title); line-height: var(--lh-title); letter-spacing: 0.08em; overflow-wrap: anywhere; color: var(--text); }
-
-/* Page frame: no boxed panels, hairlines between sections */
-#serial-app { padding-top: var(--sp-3); border-top: 1px solid var(--line); }

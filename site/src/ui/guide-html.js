@@ -93,7 +93,7 @@ function pinsSection(s, home) {
 }
 
 function footer(s, home) {
-  return `<footer class="g-section g-sec g-foot">
+  return `<footer class="g-sec g-foot">
     <p>${esc(s.manualLead)} <a href="${s.manualUrl}" rel="noopener">${esc(s.manualLinkText)}</a></p>
     <p class="g-muted">${esc(s.disclaimer)}</p>
     <p><a class="g-back" href="${home}">${esc(s.backToProgrammer)}</a></p>

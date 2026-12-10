@@ -11,6 +11,7 @@ export default {
   'serial.h1': 'Đọc số serial của đèn Lux-RC',
   'serial.lead': 'Đèn Lux-RC có thể báo số serial bằng nhịp nháy. Trang này đếm giúp bạn: bấm theo từng lần nháy, hoặc gõ các số bạn đã ghi lại. Không lưu hay gửi gì đi.',
   'serial.how.title': 'Đèn báo serial thế nào',
+  'serial.enter.title': 'Nhập các số',
   'serial.how.1': 'Nhập mã PIN để đèn vào chế độ nạp, rồi đừng nạp gì cả.',
   'serial.how.2': 'Đèn nháy serial từng số một: mỗi số là 1 đến 9 lần nháy nhanh, giữa các số có một quãng nghỉ. Không có số 0.',
   'serial.how.3': 'Serial được lặp lại liên tục nên bạn vào lúc nào cũng được. Độ dài serial khác nhau (31125, 173124, 221136).',

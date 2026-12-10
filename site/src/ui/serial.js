@@ -40,7 +40,7 @@ async function main() {
     typed.setDigits(text);
     view.querySelector('[data-tab="type"]').click();
   }
-  document.getElementById('serial-app').replaceChildren(view);
+  document.getElementById('serial-slot').replaceChildren(view);
 }
 
 main().catch((error) => console.error('flux-rc: the serial page failed to start', error));

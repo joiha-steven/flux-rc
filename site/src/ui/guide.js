@@ -10,5 +10,10 @@ for (const input of document.querySelectorAll('input[name="board"]')) {
 const checked = document.querySelector('input[name="board"]:checked');
 // Firefox restores the radio on reload without a change event, so read it once at start.
 if (checked) main.dataset.board = checked.value;
+// The sticky bar shows its bottom hairline only while stuck (top: -1px makes it lose full visibility then).
+const bar = document.querySelector('.g-bar');
+if (bar && 'IntersectionObserver' in window) {
+  new IntersectionObserver(([e]) => bar.toggleAttribute('data-stuck', e.intersectionRatio < 1), { threshold: [1] }).observe(bar);
+}
 // The guide's own text is static HTML; only the buttons need the page's main locale (labels, menu), as on the programmer page.
 mountPageChrome(guidePath);

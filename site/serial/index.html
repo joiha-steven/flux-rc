@@ -118,12 +118,15 @@
   <main class="page main g-main" id="main">
   <!-- serial-main:start -->
   <section class="g-hero"><h1>Read the serial number of a Lux-RC light</h1><p class="g-lead">A Lux-RC light can tell you its serial number with flashes. This page counts them for you: tap along, or type the digits you wrote down. Nothing is stored or sent.</p></section>
-  <section class="g-section" aria-labelledby="serial-how">
-    <h2 id="serial-how">How the light shows its serial</h2>
+  <section class="g-sec" aria-labelledby="serial-how">
+    <div class="sec-head"><h2 id="serial-how"><span class="no" aria-hidden="true">01</span><span>How the light shows its serial</span></h2></div>
     <ol class="g-steps"><li>Put the light into programming mode with the programming PIN, then do not program it.</li><li>It flashes the serial digit by digit: each digit is 1 to 9 quick flashes, with a pause between digits. There is no 0.</li><li>The serial repeats, so you can join at any time. Serials have different lengths (31125, 173124, 221136).</li></ol>
   </section>
-  <section class="g-section" id="serial-app"><noscript><p class="g-card">This page needs JavaScript to count the flashes.</p></noscript></section>
-  <footer class="g-section g-foot">
+  <section class="g-sec" id="serial-app" aria-labelledby="serial-enter">
+    <div class="sec-head"><h2 id="serial-enter"><span class="no" aria-hidden="true">02</span><span>Enter the digits</span></h2></div>
+    <div id="serial-slot"><noscript><p class="g-muted">This page needs JavaScript to count the flashes.</p></noscript></div>
+  </section>
+  <footer class="g-sec g-foot">
     <p class="g-muted">Fan-made and not affiliated with Lux-RC. The lookup is a link to the Lux-RC website that you open yourself. Use everything at your own risk.</p>
     <p><a class="g-back" href="/">Open the programmer</a></p>
   </footer>

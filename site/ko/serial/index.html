@@ -100,12 +100,15 @@
   <main class="page main g-main" id="main">
   <!-- serial-main:start -->
   <section class="g-hero"><h1>Lux-RC 손전등 시리얼 번호 읽기</h1><p class="g-lead">Lux-RC 라이트는 깜빡임으로 시리얼 번호를 알려 줘요. 이 페이지가 대신 세어 주니, 깜빡임에 맞춰 탭하거나 적어 둔 숫자를 입력하세요. 저장하거나 전송하는 건 없어요.</p></section>
-  <section class="g-section" aria-labelledby="serial-how">
-    <h2 id="serial-how">라이트가 시리얼을 보여 주는 방식</h2>
+  <section class="g-sec" aria-labelledby="serial-how">
+    <div class="sec-head"><h2 id="serial-how"><span class="no" aria-hidden="true">01</span><span>라이트가 시리얼을 보여 주는 방식</span></h2></div>
     <ol class="g-steps"><li>PIN으로 라이트를 프로그래밍 모드로 만든 다음, 프로그래밍은 하지 마세요.</li><li>시리얼을 한 자리씩 깜빡여요. 한 자리는 빠른 깜빡임 1~9번이고, 자리 사이에는 쉬는 틈이 있어요. 0은 없어요.</li><li>시리얼은 계속 반복되니 언제 들어와도 돼요. 시리얼 길이는 제각각이에요 (31125, 173124, 221136).</li></ol>
   </section>
-  <section class="g-section" id="serial-app"><noscript><p class="g-card">깜빡임을 세려면 JavaScript가 필요해요.</p></noscript></section>
-  <footer class="g-section g-foot">
+  <section class="g-sec" id="serial-app" aria-labelledby="serial-enter">
+    <div class="sec-head"><h2 id="serial-enter"><span class="no" aria-hidden="true">02</span><span>숫자 입력</span></h2></div>
+    <div id="serial-slot"><noscript><p class="g-muted">깜빡임을 세려면 JavaScript가 필요해요.</p></noscript></div>
+  </section>
+  <footer class="g-sec g-foot">
     <p class="g-muted">팬이 만든 페이지로 Lux-RC와는 관계가 없어요. 조회는 Lux-RC 웹사이트로 가는 링크이고, 직접 열어야 해요. 사용에 따른 책임은 본인에게 있어요.</p>
     <p><a class="g-back" href="/ko/">프로그래머 열기</a></p>
   </footer>

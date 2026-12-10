@@ -100,12 +100,15 @@
   <main class="page main g-main" id="main">
   <!-- serial-main:start -->
   <section class="g-hero"><h1>讀取 Lux-RC 手電筒的序號</h1><p class="g-lead">Lux-RC 手電筒可以用閃光告訴你它的序號。這個頁面幫你數：跟著閃光點按，或輸入你記下的數字。不儲存，也不上傳任何內容。</p></section>
-  <section class="g-section" aria-labelledby="serial-how">
-    <h2 id="serial-how">手電筒如何顯示序號</h2>
+  <section class="g-sec" aria-labelledby="serial-how">
+    <div class="sec-head"><h2 id="serial-how"><span class="no" aria-hidden="true">01</span><span>手電筒如何顯示序號</span></h2></div>
     <ol class="g-steps"><li>用 PIN 讓手電筒進入寫入模式，然後不要寫入。</li><li>它會一位一位地閃出序號：每一位是 1 到 9 下快閃，位與位之間有停頓。沒有 0。</li><li>序號會循環重複，所以隨時都可以開始讀。序號長度不一（31125、173124、221136）。</li></ol>
   </section>
-  <section class="g-section" id="serial-app"><noscript><p class="g-card">這個頁面需要 JavaScript 才能數閃光。</p></noscript></section>
-  <footer class="g-section g-foot">
+  <section class="g-sec" id="serial-app" aria-labelledby="serial-enter">
+    <div class="sec-head"><h2 id="serial-enter"><span class="no" aria-hidden="true">02</span><span>輸入數字</span></h2></div>
+    <div id="serial-slot"><noscript><p class="g-muted">這個頁面需要 JavaScript 才能數閃光。</p></noscript></div>
+  </section>
+  <footer class="g-sec g-foot">
     <p class="g-muted">玩家自製，與 Lux-RC 無關。查詢只是連到 Lux-RC 網站的連結，由你自己開啟。使用風險自負。</p>
     <p><a class="g-back" href="/zh-hant/">開啟寫入工具</a></p>
   </footer>

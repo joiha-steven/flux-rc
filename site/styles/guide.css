@@ -1,15 +1,13 @@
 /* PIN guide page (guide/index.html). Shared tokens only, except the flash colours (the light's real colours).
    Same look as the programmer page: sections on a hairline with a numbered .sec-head (layout.css), no boxes, recessed wells for the board drawings and the timing strip, keys only for the board switch.
-   Rhythm: sections --sp-4 apart; --sp-2 between a hairline and what follows, and between rows. (.g-section/.g-card/.g-foot are also used by the serial page.) */
+   Rhythm: sections --sp-4 apart; --sp-2 between a hairline and what follows, and between rows. The serial page shares .g-sec, .g-steps and .g-foot. */
 .g-main { padding-top: var(--sp-4); padding-bottom: var(--sp-4); gap: var(--sp-4); }
-.g-section, .g-group { display: grid; gap: var(--sp-2); align-content: start; }
-.g-section > *, .g-group > * { min-width: 0; }
+.g-group { display: grid; gap: var(--sp-2); align-content: start; }
+.g-group > * { min-width: 0; }
 .g-hero { display: grid; gap: var(--sp-1); }
 .g-hero h1 { font-size: var(--fs-display); line-height: var(--lh-display); letter-spacing: -0.01em; }
 .g-lead { max-width: 64ch; color: var(--muted); }
 .g-muted { color: var(--muted); font-size: var(--fs-small); line-height: var(--lh-small); }
-.g-card { --pad: var(--sp-2); background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: var(--pad); display: grid; gap: var(--sp-1); align-content: start; min-width: 0; }
-.g-two, .g-grid { display: grid; gap: var(--sp-2); grid-template-columns: minmax(0, 1fr); }
 
 .g-sec { display: grid; gap: var(--sp-2); align-content: start; border-top: 1px solid var(--hair); padding-top: var(--sp-2); }
 .g-sec > *, .g-group > *, .g-pin > * { min-width: 0; }
@@ -31,7 +29,8 @@
 .g-facts li::before { content: ""; position: absolute; left: 0; top: 10px; width: 8px; height: 3px; border-radius: 2px; background: var(--key-edge); }
 
 /* Sticky board switch: a segmented key pair (controls.css) that stays under the top edge while the lists scroll. */
-.g-bar { position: sticky; top: 0; z-index: 5; display: flex; flex-wrap: wrap; align-items: center; gap: 0 var(--sp-2); padding: var(--sp-1) 0; background: var(--bg); border-bottom: 1px solid var(--hair); }
+.g-bar { position: sticky; top: -1px; z-index: 5; display: flex; flex-wrap: wrap; align-items: center; gap: 0 var(--sp-2); padding: var(--sp-1) 0; background: var(--bg); border-bottom: 1px solid transparent; }
+.g-bar[data-stuck] { border-bottom-color: var(--hair); } /* only while stuck: otherwise section 02's own hairline is the one edge */
 .g-bar-label { flex: none; color: var(--muted); font-size: var(--fs-small); line-height: var(--lh-small); }
 .g-bar .seg { flex: 1 1 240px; max-width: 320px; }
 
@@ -87,7 +86,6 @@
 .g-v1-only { display: none; gap: var(--sp-1); margin-top: var(--sp-1); padding-top: var(--sp-2); border-top: 1px solid var(--hair); }
 .g-note { color: var(--muted); }
 .g-foot { gap: var(--sp-1); }
-.g-sec.g-foot { border-top: 1px solid var(--hair); padding-top: var(--sp-2); }
 .g-main a:not(.wordmark) { color: var(--accent-strong); }
 .g-back { display: inline-flex; align-items: center; min-height: var(--tap); }
 
@@ -96,8 +94,7 @@
 .g-main[data-board="v1"] .g-v1-only { display: grid; }
 
 @media (min-width: 720px) {
-  .g-card { --pad: var(--sp-3); }
-  .g-two, .g-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .g-two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .g-main { padding-top: calc(var(--sp-4) + var(--sp-2)); }
   .g-pin { grid-template-columns: minmax(180px, 240px) minmax(0, 1fr); }
 }

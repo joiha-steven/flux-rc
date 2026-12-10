@@ -100,12 +100,15 @@
   <main class="page main g-main" id="main">
   <!-- serial-main:start -->
   <section class="g-hero"><h1>Seriennummer einer Lux-RC-Lampe auslesen</h1><p class="g-lead">Eine Lux-RC-Lampe kann dir ihre Seriennummer durch Blinken verraten. Diese Seite zählt für dich mit: tipp im Takt mit oder gib die Ziffern ein, die du notiert hast. Nichts wird gespeichert oder gesendet.</p></section>
-  <section class="g-section" aria-labelledby="serial-how">
-    <h2 id="serial-how">So zeigt die Lampe ihre Seriennummer</h2>
+  <section class="g-sec" aria-labelledby="serial-how">
+    <div class="sec-head"><h2 id="serial-how"><span class="no" aria-hidden="true">01</span><span>So zeigt die Lampe ihre Seriennummer</span></h2></div>
     <ol class="g-steps"><li>Versetz die Lampe mit der PIN in den Programmiermodus und programmier dann nicht.</li><li>Sie blinkt die Seriennummer Ziffer für Ziffer: Jede Ziffer sind 1 bis 9 schnelle Blitze, zwischen den Ziffern ist eine Pause. Eine 0 gibt es nicht.</li><li>Die Seriennummer wiederholt sich, du kannst also jederzeit einsteigen. Sie hat unterschiedliche Längen (31125, 173124, 221136).</li></ol>
   </section>
-  <section class="g-section" id="serial-app"><noscript><p class="g-card">Diese Seite braucht JavaScript, um das Blinken zu zählen.</p></noscript></section>
-  <footer class="g-section g-foot">
+  <section class="g-sec" id="serial-app" aria-labelledby="serial-enter">
+    <div class="sec-head"><h2 id="serial-enter"><span class="no" aria-hidden="true">02</span><span>Ziffern eingeben</span></h2></div>
+    <div id="serial-slot"><noscript><p class="g-muted">Diese Seite braucht JavaScript, um das Blinken zu zählen.</p></noscript></div>
+  </section>
+  <footer class="g-sec g-foot">
     <p class="g-muted">Fanprojekt, nicht mit Lux-RC verbunden. Die Suche ist nur ein Link zur Lux-RC-Website, den du selbst öffnest. Benutzung auf eigene Gefahr.</p>
     <p><a class="g-back" href="/de/">Programmer öffnen</a></p>
   </footer>

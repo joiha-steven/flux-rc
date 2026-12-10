@@ -11,6 +11,7 @@ export default {
   'serial.h1': 'Read the serial number of a Lux-RC light',
   'serial.lead': 'A Lux-RC light can tell you its serial number with flashes. This page counts them for you: tap along, or type the digits you wrote down. Nothing is stored or sent.',
   'serial.how.title': 'How the light shows its serial',
+  'serial.enter.title': 'Enter the digits',
   'serial.how.1': 'Put the light into programming mode with the programming PIN, then do not program it.',
   'serial.how.2': 'It flashes the serial digit by digit: each digit is 1 to 9 quick flashes, with a pause between digits. There is no 0.',
   'serial.how.3': 'The serial repeats, so you can join at any time. Serials have different lengths (31125, 173124, 221136).',

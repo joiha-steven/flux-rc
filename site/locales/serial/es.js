@@ -11,6 +11,7 @@ export default {
   'serial.h1': 'Lee el número de serie de una linterna Lux-RC',
   'serial.lead': 'Una linterna Lux-RC puede decirte su número de serie con destellos. Esta página los cuenta por ti: toca al ritmo de la luz o escribe los dígitos que anotaste. No se guarda ni se envía nada.',
   'serial.how.title': 'Cómo muestra la linterna su número de serie',
+  'serial.enter.title': 'Introduce los dígitos',
   'serial.how.1': 'Pon la linterna en modo de programación con el PIN y después no programes nada.',
   'serial.how.2': 'Parpadea el número de serie dígito a dígito: cada dígito son de 1 a 9 destellos rápidos, con una pausa entre dígitos. No hay 0.',
   'serial.how.3': 'El número se repite, así que puedes empezar a leer en cualquier momento. Los números de serie tienen distinta longitud (31125, 173124, 221136).',

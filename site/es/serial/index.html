@@ -100,12 +100,15 @@
   <main class="page main g-main" id="main">
   <!-- serial-main:start -->
   <section class="g-hero"><h1>Lee el número de serie de una linterna Lux-RC</h1><p class="g-lead">Una linterna Lux-RC puede decirte su número de serie con destellos. Esta página los cuenta por ti: toca al ritmo de la luz o escribe los dígitos que anotaste. No se guarda ni se envía nada.</p></section>
-  <section class="g-section" aria-labelledby="serial-how">
-    <h2 id="serial-how">Cómo muestra la linterna su número de serie</h2>
+  <section class="g-sec" aria-labelledby="serial-how">
+    <div class="sec-head"><h2 id="serial-how"><span class="no" aria-hidden="true">01</span><span>Cómo muestra la linterna su número de serie</span></h2></div>
     <ol class="g-steps"><li>Pon la linterna en modo de programación con el PIN y después no programes nada.</li><li>Parpadea el número de serie dígito a dígito: cada dígito son de 1 a 9 destellos rápidos, con una pausa entre dígitos. No hay 0.</li><li>El número se repite, así que puedes empezar a leer en cualquier momento. Los números de serie tienen distinta longitud (31125, 173124, 221136).</li></ol>
   </section>
-  <section class="g-section" id="serial-app"><noscript><p class="g-card">Esta página necesita JavaScript para contar los destellos.</p></noscript></section>
-  <footer class="g-section g-foot">
+  <section class="g-sec" id="serial-app" aria-labelledby="serial-enter">
+    <div class="sec-head"><h2 id="serial-enter"><span class="no" aria-hidden="true">02</span><span>Introduce los dígitos</span></h2></div>
+    <div id="serial-slot"><noscript><p class="g-muted">Esta página necesita JavaScript para contar los destellos.</p></noscript></div>
+  </section>
+  <footer class="g-sec g-foot">
     <p class="g-muted">Proyecto de un fan, sin relación con Lux-RC. La búsqueda es un enlace al sitio de Lux-RC que abres tú. Úsalo bajo tu propia responsabilidad.</p>
     <p><a class="g-back" href="/es/">Abrir el programador</a></p>
   </footer>
