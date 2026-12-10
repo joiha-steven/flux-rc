@@ -82,10 +82,11 @@ function tile(store, key, cells, i, mode, first) {
   seen.set(path, now);
   const stepped = !!before && level !== null && before.level !== null && before.level !== level;
   const entering = !!before && before.sig !== now.sig && !stepped;
-  // A stepped tile starts from the previous look; bump() moves it to the new one.
-  const start = stepped ? before : now;
-  const startArt = stepped ? { ...art, src: before.src } : art;
-  const startShade = stepped ? beam({ type: 'level', level: before.level }).shade : art?.shade;
+  // A stepped tile starts from the previous look; bump() moves it to the new one. With reduced motion bump() is skipped, so build the new look at once.
+  const animate = stepped && !calm();
+  const start = animate ? before : now;
+  const startArt = animate ? { ...art, src: before.src } : art;
+  const startShade = animate ? beam({ type: 'level', level: before.level }).shade : art?.shade;
   const main = mode
     ? h('button', { type: 'button', class: 'tile-main', ...label(t('groups.tile.change', { mode: describe(mode, i + 1, runtime) })) },
       h('span', { class: 'tile-window' },
