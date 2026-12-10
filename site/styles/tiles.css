@@ -4,7 +4,6 @@
 .group-head { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2); }
 .battery { width: 80px; height: 24px; object-fit: contain; flex: none; }
 .group-title { flex: 1; min-width: 140px; }
-.group-title h2 { line-height: var(--lh-title); }
 .sub { color: var(--muted); font-size: var(--fs-small); line-height: var(--lh-small); }
 .sub-sizes { display: block; }
 .group-note { color: var(--muted); font-size: var(--fs-small); line-height: var(--lh-small); max-width: 70ch; }
