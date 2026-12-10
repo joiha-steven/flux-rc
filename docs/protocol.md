@@ -9,7 +9,7 @@ established:
 - **inferred**: derived from vendor presets or slider geometry on the original page, but not
   produced by changing that setting ourselves (the site locks these settings for normal accounts).
 
-If you change anything in `src/core/`, the fixtures must still pass. Do not "fix" a rule here
+If you change anything in `site/src/core/`, the fixtures must still pass. Do not "fix" a rule here
 without a new recording that proves it.
 
 ## 1. Physical layer (verified)

@@ -3,6 +3,8 @@
 Every word the page shows or reads aloud is in this folder. `en.js` is English and the source of
 truth; other languages translate its keys.
 
+Paths below such as `index.html` and `src/ui/i18n.js` are in `site/`; `scripts/` and `test/` are at the repo root.
+
 ## Add a language
 
 1. Copy `en.js` to `<code>.js`, using the language code (`vi.js`, `de.js`, `zh-Hans.js`, `zh-Hant.js`).

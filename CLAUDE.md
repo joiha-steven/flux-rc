@@ -11,16 +11,20 @@ file names, test names. No exceptions.
 ## Constraints
 
 - No dependencies, no build step, no framework. Plain HTML, CSS and ES modules. Node only runs
-  tests (`node --test`) and the page generator. The language pages (`vi/`, `de/`, `ja/`, `zh/`, `zh-hant/`, `ru/`, `ko/`, `es/`) are
-  generated from `index.html` and `locales/` by `npm run pages` and committed; edit those two,
+  tests (`node --test`) and the page generator.
+- Everything the website serves lives in `site/` (Cloudflare uploads only that folder); the repo root keeps
+  docs, scripts, tests and config. Never put repo tooling in `site/`. Root `404.html` is only for the old
+  GitHub Pages address (redirect); it is not deployed.
+- The language pages (`site/vi/`, `site/de/`, `ja/`, `zh/`, `zh-hant/`, `ru/`, `ko/`, `es/`) are
+  generated from `site/index.html` and `site/locales/` by `npm run pages` and committed; edit those two,
   never the generated files, and rerun the script (a test fails when they are stale).
-  The PIN guide pages (`guide/` is English and the template; `*/guide/` are generated) come from `guide/index.html` and
-  `locales/guide/` by `npm run guide`: same rule, edit the sources and rerun.
+  The PIN guide pages (`site/guide/` is English and the template; `site/*/guide/` are generated) come from
+  `site/guide/index.html` and `site/locales/guide/` by `npm run guide`: same rule, edit the sources and rerun.
 - No external requests at runtime: no CDNs, web fonts, analytics or trackers. The one exception is the
   Cloudflare Web Analytics script, which Cloudflare injects at the edge; never add it to the source.
-- `src/core/` has no DOM access and is fully covered by tests.
+- `site/src/core/` has no DOM access and is fully covered by tests.
 - Keep files small (aim for under 300 lines). Split by responsibility.
-- User-visible text lives in locales/en.js; never hard-code UI strings.
+- User-visible text lives in site/locales/en.js; never hard-code UI strings.
 
 ## The protocol is fixed by recordings
 

@@ -1,6 +1,6 @@
 # QR codes
 
-`src/core/qr.js` is a QR encoder written from ISO/IEC 18004: byte mode, versions 1–10, error
+`site/src/core/qr.js` is a QR encoder written from ISO/IEC 18004: byte mode, versions 1–10, error
 correction L/M/Q/H (default M), the smallest version that fits, all eight masks scored with the
 four penalty rules (N3 treats the area outside the symbol as light), format and version
 information. `encodeQr(text, { ecLevel, minVersion, mask })` returns `{ version, ecLevel, mask,

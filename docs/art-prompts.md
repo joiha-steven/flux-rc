@@ -3,7 +3,7 @@
 Prompts used to generate flux-rc's artwork with an image model. Keep them here so a missing or
 inconsistent image can be regenerated with the same style.
 
-Generated files go to `assets/raw/` first; the page uses optimised copies in `assets/`.
+Generated files go to `site/assets/raw/` first (not committed); the page uses optimised copies in `site/assets/`.
 
 ## 1. Design direction (reference only, not shipped)
 

@@ -3,6 +3,9 @@
 flux-rc is one static page. No accounts, no server, no build step. Everything is stored in the
 browser.
 
+Paths such as `index.html`, `sw.js`, `src/`, `styles/` and `locales/` are in `site/`, the folder that is deployed;
+`scripts/`, `test/` and `docs/` are at the repo root.
+
 **Visual reference: [`design-reference.jpg`](design-reference.jpg).** Match its look: layout,
 spacing, type, tile photos, colours. Its numbers are placeholders and partly wrong: real levels are
 1–32 and every %/W number must come from `LEVELS` / `AFTERBURNING` in `src/core/` (the page builds the

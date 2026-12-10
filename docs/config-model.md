@@ -1,11 +1,11 @@
 # Config model
 
-The UI edits one plain JSON object, the **config**. `src/core/` turns it into the 15 protocol fields
+The UI edits one plain JSON object, the **config**. `site/src/core/` turns it into the 15 protocol fields
 (see `protocol.md`). The same object is what gets saved in `localStorage` and put in share links,
 so keep it JSON-serialisable and versioned.
 
 Numeric settings are stored as **raw field values**, so encoding is a direct copy. Helpers in
-`src/core/scales.js` convert them for display (°C, seconds, level numbers, sensitivity).
+`site/src/core/scales.js` convert them for display (°C, seconds, level numbers, sensitivity).
 
 ```js
 {
@@ -90,7 +90,7 @@ memory = 'hybrid', protection = true, stretch = true, everything else 'keep'
 
 ## Share links
 
-New links are `/#s=` + a 22-character short code (`src/core/share-code.js`). Older links are
+New links are `/#s=` + a 22-character short code (`site/src/core/share-code.js`). Older links are
 `/#c=` + base64url(JSON of the config); they still open. Both decode through `normalizeConfig`; a
 link that fails to decode shows the "bad link" toast.
 
