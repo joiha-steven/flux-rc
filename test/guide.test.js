@@ -76,9 +76,8 @@ test('SEO basics: one h1, canonical, indexable, title and description sized, JSO
   assert.deepEqual(ld['@graph'].map((n) => n['@type']), ['HowTo', 'FAQPage']);
 });
 
-test('the name 371D appears only in the v1 description, the title, the meta tags and the header tagline', () => {
-  // The header tagline is the programmer's own (same wrapping, so the header does not move between the pages) and names the light engines.
-  const allowed = /<title>|og:title|name="description"|also sold as the 371D|<p class="tagline">/;
+test('the name 371D appears only in the v1 description, the title and the meta tags', () => {
+  const allowed = /<title>|og:title|name="description"|also sold as the 371D/;
   const lines = html.split('\n').filter((line) => line.includes('371D'));
   assert.ok(lines.length >= 3);
   for (const line of lines) assert.match(line, allowed, line.trim().slice(0, 80));

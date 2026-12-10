@@ -95,9 +95,6 @@ function footer(s, home) {
   </footer>`;
 }
 
-/** The header tagline: the programmer's own tagline (main locale `topbar.tagline`), so the header wraps and measures exactly like the programmer's and nothing moves between the two pages. */
-export const taglineHtml = (main) => `<p class="tagline">${esc(main['topbar.tagline'])}</p>`;
-
 /** Everything inside <main>. `home` is the programmer page in the same language ('/' for English, '/vi/' ...). */
 export function mainHtml(s, home = '/') {
   return [

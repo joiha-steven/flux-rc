@@ -185,28 +185,25 @@
 </head>
 <body>
 <div id="app">
+  <!-- site-header:start -->
   <header class="topbar">
     <div class="page topbar-inner">
       <div class="brand">
         <a class="wordmark" href="/ja/">flux-rc</a>
-        <!-- guide-tagline:start -->
-<p class="tagline">Lux-RC 371D・371 v2.0・372 v2.0 ライトエンジンを積んだカスタムライト用のプログラマー。Oveready TorchLAB BOSS 35/70、Future BOSS、Lux-RC Minion など。</p>
-<!-- guide-tagline:end -->
+      </div>
+      <div class="topbar-nav">
+        <a class="nav-link" id="btn-guide" href="/ja/guide/" aria-current="page" aria-label="PIN ヘルプ" data-i18n-attr="aria-label:topbar.help"><span class="l" data-i18n="topbar.help">PIN ヘルプ</span><span class="s" data-i18n="topbar.helpShort">PIN</span></a>
+        <a class="nav-link" id="btn-serial" href="/ja/serial/" aria-label="シリアル読み取り" data-i18n-attr="aria-label:topbar.serial"><span class="l" data-i18n="topbar.serial">シリアル読み取り</span><span class="s" data-i18n="topbar.serialShort">シリアル</span></a>
       </div>
       <div class="topbar-tools">
         <div class="menu-wrap lang-wrap">
-          <button type="button" class="btn btn-outline lang-btn" id="btn-lang" aria-label="言語" title="言語" aria-haspopup="menu" aria-expanded="false">日本語</button>
+          <button type="button" class="btn btn-outline lang-btn" id="btn-lang" aria-label="言語" title="言語" data-i18n-attr="aria-label:lang.label;title:lang.label" aria-haspopup="menu" aria-expanded="false">日本語</button>
         </div>
         <button type="button" class="btn btn-outline btn-icon" id="btn-theme" aria-label="ライトテーマに切り替え" title="ライトテーマに切り替え"></button>
       </div>
-      <div class="topbar-actions">
-        <a class="btn btn-outline" id="btn-program" href="/ja/" aria-label="書き込む" title="Program">
-          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M8 5l11 7-11 7z"/></svg>
-          <span class="btn-label">書き込む</span>
-        </a>
-      </div>
     </div>
   </header>
+<!-- site-header:end -->
   <main class="page main g-main" id="main" data-board="v2">
   <!-- guide-main:start -->
   <section class="g-hero"><h1>Lux-RC 371 の PIN コード</h1><p class="g-lead">PIN は、テール側のクリックスイッチ（クリッキー）でライトを点けたり消したりして入力します。電子式のボタンのライトは、代わりにボタンのショートカット操作を使います。</p></section>

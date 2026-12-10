@@ -96,28 +96,25 @@
 </head>
 <body>
 <div id="app">
+  <!-- site-header:start -->
   <header class="topbar">
     <div class="page topbar-inner">
       <div class="brand">
         <a class="wordmark" href="/">flux-rc</a>
-        <!-- serial-tagline:start -->
-<p class="tagline">Programmer for custom flashlights with a Lux-RC 371D, 371 v2.0 or 372 v2.0 light engine, such as the Oveready TorchLAB BOSS 35/70, Future BOSS and Lux-RC Minion.</p>
-<!-- serial-tagline:end -->
+      </div>
+      <div class="topbar-nav">
+        <a class="nav-link" id="btn-guide" href="/guide/" aria-label="PIN help" data-i18n-attr="aria-label:topbar.help"><span class="l" data-i18n="topbar.help">PIN help</span><span class="s" data-i18n="topbar.helpShort">PIN</span></a>
+        <a class="nav-link" id="btn-serial" href="/serial/" aria-current="page" aria-label="Read serial" data-i18n-attr="aria-label:topbar.serial"><span class="l" data-i18n="topbar.serial">Read serial</span><span class="s" data-i18n="topbar.serialShort">Serial</span></a>
       </div>
       <div class="topbar-tools">
         <div class="menu-wrap lang-wrap">
-          <button type="button" class="btn btn-outline lang-btn" id="btn-lang" aria-label="Language" title="Language" aria-haspopup="menu" aria-expanded="false">EN</button>
+          <button type="button" class="btn btn-outline lang-btn" id="btn-lang" aria-label="Language" title="Language" data-i18n-attr="aria-label:lang.label;title:lang.label" aria-haspopup="menu" aria-expanded="false">EN</button>
         </div>
         <button type="button" class="btn btn-outline btn-icon" id="btn-theme" aria-label="Switch to light theme" title="Switch to light theme"></button>
       </div>
-      <div class="topbar-actions">
-        <a class="btn btn-outline" id="btn-program" href="/" aria-label="Program" title="Program">
-          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M8 5l11 7-11 7z"/></svg>
-          <span class="btn-label">Program</span>
-        </a>
-      </div>
     </div>
   </header>
+<!-- site-header:end -->
   <main class="page main g-main" id="main">
   <!-- serial-main:start -->
   <section class="g-hero"><h1>Read the serial number of a Lux-RC light</h1><p class="g-lead">A Lux-RC light can tell you its serial number with flashes. This page counts them for you: tap along, or type the digits you wrote down. Nothing is stored or sent.</p></section>

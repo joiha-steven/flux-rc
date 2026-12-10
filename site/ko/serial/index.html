@@ -78,28 +78,25 @@
 </head>
 <body>
 <div id="app">
+  <!-- site-header:start -->
   <header class="topbar">
     <div class="page topbar-inner">
       <div class="brand">
         <a class="wordmark" href="/ko/">flux-rc</a>
-        <!-- serial-tagline:start -->
-<p class="tagline">Lux-RC 371D, 371 v2.0, 372 v2.0 LED 모듈이 들어간 커스텀 손전등용 프로그래머예요. Oveready TorchLAB BOSS 35/70, Future BOSS, Lux-RC Minion 등.</p>
-<!-- serial-tagline:end -->
+      </div>
+      <div class="topbar-nav">
+        <a class="nav-link" id="btn-guide" href="/ko/guide/" aria-label="PIN 도움말" data-i18n-attr="aria-label:topbar.help"><span class="l" data-i18n="topbar.help">PIN 도움말</span><span class="s" data-i18n="topbar.helpShort">PIN</span></a>
+        <a class="nav-link" id="btn-serial" href="/ko/serial/" aria-current="page" aria-label="시리얼 읽기" data-i18n-attr="aria-label:topbar.serial"><span class="l" data-i18n="topbar.serial">시리얼 읽기</span><span class="s" data-i18n="topbar.serialShort">시리얼</span></a>
       </div>
       <div class="topbar-tools">
         <div class="menu-wrap lang-wrap">
-          <button type="button" class="btn btn-outline lang-btn" id="btn-lang" aria-label="언어" title="언어" aria-haspopup="menu" aria-expanded="false">한국어</button>
+          <button type="button" class="btn btn-outline lang-btn" id="btn-lang" aria-label="언어" title="언어" data-i18n-attr="aria-label:lang.label;title:lang.label" aria-haspopup="menu" aria-expanded="false">한국어</button>
         </div>
         <button type="button" class="btn btn-outline btn-icon" id="btn-theme" aria-label="밝은 테마로 전환" title="밝은 테마로 전환"></button>
       </div>
-      <div class="topbar-actions">
-        <a class="btn btn-outline" id="btn-program" href="/ko/" aria-label="프로그래밍" title="Program">
-          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M8 5l11 7-11 7z"/></svg>
-          <span class="btn-label">프로그래밍</span>
-        </a>
-      </div>
     </div>
   </header>
+<!-- site-header:end -->
   <main class="page main g-main" id="main">
   <!-- serial-main:start -->
   <section class="g-hero"><h1>Lux-RC 손전등 시리얼 번호 읽기</h1><p class="g-lead">Lux-RC 라이트는 깜빡임으로 시리얼 번호를 알려 줘요. 이 페이지가 대신 세어 주니, 깜빡임에 맞춰 탭하거나 적어 둔 숫자를 입력하세요. 저장하거나 전송하는 건 없어요.</p></section>
