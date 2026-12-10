@@ -201,7 +201,7 @@ export default {
   'groups.tile.atFirst': '이미 첫 번째 옵션이에요',
   'groups.tile.withRuntime': '{text}. 런타임: {runtime}',
   'picker.withRuntime': '{text} · {runtime}',
-  'runtime.label': '런타임 기준',
+  'runtime.label': '예상 사용 시간',
   'runtime.cell': '런타임 추정에 쓸 셀',
   'runtime.cell.option': '{name} · {mAh} mAh',
   'runtime.cell.customOption': 'mAh 직접 입력',

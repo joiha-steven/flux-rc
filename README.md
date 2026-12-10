@@ -20,7 +20,7 @@ This is a fan project. It is not affiliated with, endorsed by or connected to Lu
 ## How you use it
 
 1. Optionally start from a template (Everyday, Tactical, Gentle, Camp, Simple or Power), or load one of the makers' presets or a setup you saved earlier.
-2. Pick the modes for one cell and, if you want, for two cells. The picker shows every level with its brightness and power.
+2. Pick the modes for one cell and, if you want, for two cells. The picker shows every level with its brightness, power and a rough runtime for the cell you chose. For S.O.S., strobe, beacon and custom signals you can preview the rhythm first.
 3. Change behaviour options if you like: memory, Li-ion protection, battery stretch, bounce sensor.
 4. Press Program and say which switch the light has: a McClicky, or a MOFF e-switch.
 5. Put the light into programming mode. With a PIN, the page beeps a rhythm and shows the clicks on a timeline. With a button-port e-switch you can use the tailcap method instead.
@@ -28,22 +28,29 @@ This is a fan project. It is not affiliated with, endorsed by or connected to Lu
 
 Stuck on the PIN? The [PIN guide](https://flux-rc.stevensdesk.com/guide/) covers the PINs for the 371 v1 and v2 boards and what to do when the light does not respond.
 
-![Three phones: the page, the mode picker, and the PIN rhythm step](docs/screenshots/phone.jpg)
+![Three phones: the page with a runtime line on each brightness tile, the mode picker with the S.O.S. rhythm preview, and the share dialog with a QR code](docs/screenshots/phone.jpg)
 
 ## What it can do
 
 - Four modes for one 3.7 V Li-ion cell and four for two cells in series (or 2 x CR123A).
 - Six quick templates, plus the presets from the original page.
 - Memory, Li-ion protection, battery stretch and bounce sensor. The vendor safety settings (thermal limit, output limits, PIN, switch timeout) are there too and default to "keep what the light has".
-- Saved setups and share links.
+- A runtime estimate for each brightness level on 18350, 18500, 18650, 21700, CR123A or your own mAh. It is a range, not a promise: Lux-RC does not publish the driver's efficiency, and heat dims the light at high power. How it is worked out, and from which sources, is in [docs/design.md](docs/design.md) under "Runtime estimate".
+- A rhythm preview for the blinking modes. Fast rhythms like the 10 Hz strobe only play slowed down, and nothing blinks if your device asks for less motion.
+- Saved setups, and short share links with a QR code: set things up on a computer, scan with your phone.
+- A printable card of your setup with its QR code, to keep with the light. The PIN stays off it unless you tick the box.
+- A list of the setups you programmed on this device, so you can check what is on your light.
+- Works offline once you have opened it, and can be added to your phone's home screen.
 - Nine languages, each on its own URL: English, Vietnamese, German, Japanese, Simplified and Traditional Chinese, Russian, Korean and Spanish.
 - Dark and light themes. It follows the browser until you press the theme button.
+
+![The share dialog with a QR code on a desktop in the light theme, and the red beacon rhythm preview in the mode picker on a phone in the dark theme](docs/screenshots/features.jpg)
 
 ![The PIN guide page in the light theme](docs/screenshots/guide.jpg)
 
 ![The page in Vietnamese, German, Japanese and Chinese](docs/screenshots/languages.jpg)
 
-It is one static page. No account, no server code, no cookies. Your current setup, saved setups, language, theme and switch type are kept in the browser's local storage and go nowhere. [CHANGELOG.md](CHANGELOG.md) lists what changed and when.
+It is one static page. No account, no server code, no cookies. Your current setup, saved setups, programming history, cell size, language, theme and switch type are kept in the browser's local storage and go nowhere. [CHANGELOG.md](CHANGELOG.md) lists what changed and when.
 
 ## Run it locally
 
@@ -77,13 +84,13 @@ Other branches get a preview build (`npx wrangler preview`, which needs the empt
 | `scripts/` | The page generators, the icon generator (`npm run icons`) and the optional QR decode check (`docs/qr.md`); not deployed |
 | `sw.js`, `manifest.webmanifest` | Offline support and add to home screen, see "Offline" in `docs/design.md` |
 | `styles/` | CSS |
-| `src/core/` | The protocol: config to fields, fields to frames, frames to GIF, validation. No DOM |
+| `src/core/` | The protocol (config to fields, fields to frames, frames to GIF, validation), plus short share codes, the QR encoder, runtime estimates and blink rhythms. No DOM |
 | `src/data/` | Quick templates, vendor presets, PIN data |
 | `src/ui/` | Page logic: rendering, state, storage, the program steps and the PIN rhythm guide |
 | `locales/` | Every user-visible string. `en.js` is the source, see `locales/README.md` |
 | `test/` | Node tests. `test/fixtures/` holds GIFs recorded from the original programmer |
 | `docs/` | `protocol.md` (the optical protocol), `config-model.md` (the config object the UI edits), `design.md` (layout and behaviour), `qr.md` (QR encoder and how it was verified) |
-| `docs/screenshots/` | The images in this README: `hero`, `phone`, `guide` and `languages` (not deployed) |
+| `docs/screenshots/` | The images in this README: `hero`, `phone`, `features`, `guide` and `languages` (not deployed) |
 | `wrangler.jsonc`, `.assetsignore`, `_headers` | Cloudflare deploy settings |
 | `LICENSE` | MIT License for the code |
 | `robots.txt`, `sitemap.xml`, `assets/og.jpg` | Search engines and link previews |
@@ -97,6 +104,7 @@ The light reads how long each white pulse lasts: 40 ms is a 0, 140 ms is a 1, 24
 - The encoder matches all ten GIFs recorded from the original, byte for byte.
 - It has programmed a real flashlight, and the PIN rhythm guide has been used on a real light.
 - The advanced settings (thermal limit, output limits, PIN, switch timeout) come from vendor presets and have not been tried on a light yet.
+- The runtime estimates come from Lux-RC's datasheets and typical cell capacities, not from timing a real light. Measured runtimes are welcome.
 
 ## License
 

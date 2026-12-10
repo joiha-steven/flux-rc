@@ -201,7 +201,7 @@ export default {
   'groups.tile.atFirst': '已經是第一個選項',
   'groups.tile.withRuntime': '{text}。續航：{runtime}',
   'picker.withRuntime': '{text} · {runtime}',
-  'runtime.label': '續航按',
+  'runtime.label': '續航估算',
   'runtime.cell': '用於估算續航的電池',
   'runtime.cell.option': '{name} · {mAh} mAh',
   'runtime.cell.customOption': '自訂 mAh',
