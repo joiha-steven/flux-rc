@@ -3,6 +3,22 @@
 What changed on https://flux-rc.stevensdesk.com/, newest first. Dates are when the change went live.
 The full history is in the git log.
 
+## 2026-12-10
+
+### Changed
+- Top of the page regrouped by job: the topbar keeps only the language and theme keys and a PIN help
+  link (a globe marks the language key). Presets and Saved left the topbar: a "Start from a template"
+  block above the modes holds the six quick templates, a hint line, and links to the light makers'
+  presets and to your saved setups (with their count). The presets dialog lists only the makers'
+  presets; tap a card to load it.
+- The bar with the Program key stays at the bottom of the screen at every width, desktop included.
+  Its time label now says how long one round of flashing takes.
+- The battery group switch reads "Own modes", so it says what it does before you flip it.
+- Program dialog: Next is clearly the main key, and every step has a close key.
+- Wider content column from 1440 px, so the mode tiles are larger.
+- Phones: the PIN help link sits at the end of the intro line instead of a row of its own.
+- Translations in all nine languages reviewed for natural, native wording; new strings translated.
+
 ## 2026-10-31
 
 ### Added
