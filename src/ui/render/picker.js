@@ -111,7 +111,20 @@ export function openPicker(store, key, i) {
       bar,
     ];
   }, { className: 'picker', initialFocus: '.pick[tabindex="0"]' });
-  const off = store.subscribe(() => { const m = store.get()[key].modes[i]; if (BLINKING.includes(m?.type)) preview.setMode(m); });
+  const off = store.subscribe(() => {
+    const m = store.get()[key].modes[i];
+    if (BLINKING.includes(m?.type)) preview.setMode(m);
+    // Signal controls change the mode without re-rendering the grid: refresh the picked cell's text and the bar.
+    const picked = dlg.querySelector('.pick[aria-current="true"]');
+    if (m?.type !== 'signal' || !picked) return;
+    const text = entryFull(m);
+    picked.dataset.text = text;
+    picked.setAttribute('aria-label', text.replaceAll(' · ', t('a11y.listSeparator')));
+    const detail = picked.querySelector('.pick-detail');
+    if (detail) detail.textContent = entryDetail(m);
+    const bar = dlg.querySelector('.pick-detailbar');
+    if (bar) bar.textContent = text;
+  });
   dlg.addEventListener('close', () => { off(); preview.destroy(); });
   dlg.addEventListener('close', () => document.querySelector(`[data-k="${key}.modes.${i}:open"]`)?.focus());
   dlg.querySelector('[aria-current="true"]')?.scrollIntoView({ block: 'nearest' });
