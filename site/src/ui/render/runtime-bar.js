@@ -15,6 +15,20 @@ function sizeLabel(group, cells, id) {
   return t('runtime.cell.option', { name: id === 'cr123a' ? t('runtime.cell.cr123a') : id, mAh });
 }
 
+// Switching to a custom capacity starts from the cell picked before, so the field never opens empty with an error under it.
+function pickSize(group, cells, choice, size) {
+  if (size === 'custom' && !/^\d{1,5}$/.test(choice.custom) && choice.size !== 'custom') {
+    const type = group === 'dual' ? cells : 'li-ion';
+    saveCustomMah(group, cells, String(CELL_SIZES[type].find((c) => c.id === choice.size).mAh));
+  }
+  saveCellSize(group, cells, size);
+}
+
+function focusMah(key) {
+  const input = document.querySelector(`[data-k="${key}-mah"]`);
+  if (input) { input.focus(); input.select(); }
+}
+
 /** `redraw` re-renders the groups (the choice changes every tile's line). */
 export function runtimeBar(group, cells, redraw) {
   const choice = cellChoice(group, cells);
@@ -38,7 +52,7 @@ export function runtimeBar(group, cells, redraw) {
       selectField({
         key: `${key}-cell`, label: t('runtime.cell'), hideLabel: true, value: choice.size,
         options: sizeChoices(group, cells).map((c) => ({ value: c.id, label: sizeLabel(group, cells, c.id) })),
-        onChange: (v) => { saveCellSize(group, cells, v); redraw(); },
+        onChange: (v) => { pickSize(group, cells, choice, v); redraw(); if (v === 'custom') focusMah(key); },
       }),
       custom, toggle),
     !choice.valid && h('p', { class: 'hint runtime-err', id: `${key}-err`, role: 'status' }, t('runtime.mah.invalid', { min: MAH_RANGE.min, max: MAH_RANGE.max })),
