@@ -5,7 +5,7 @@
 ![Dependencies: none](https://img.shields.io/badge/dependencies-none-20211f?style=flat-square)
 ![No build step](https://img.shields.io/badge/build_step-none-20211f?style=flat-square)
 ![Languages: 9](https://img.shields.io/badge/languages-9-20211f?style=flat-square)
-![No tracking](https://img.shields.io/badge/tracking-none-20211f?style=flat-square)
+![No cookies](https://img.shields.io/badge/cookies-none-20211f?style=flat-square)
 
 A web page that programs Lux-RC flashlights. You set up the modes on screen, hold the light against the screen, and a flashing square does the rest.
 
@@ -43,7 +43,7 @@ Stuck on the PIN? The [PIN guide](https://flux-rc.stevensdesk.com/guide/) covers
 
 ![The page in Vietnamese, German, Japanese and Chinese](docs/screenshots/languages.jpg)
 
-It is one static page. No account, no server code, no analytics, no external requests. Your current setup, saved setups, language, theme and switch type are kept in the browser's local storage and go nowhere. [CHANGELOG.md](CHANGELOG.md) lists what changed and when.
+It is one static page. No account, no server code, no cookies. Your current setup, saved setups, language, theme and switch type are kept in the browser's local storage and go nowhere. [CHANGELOG.md](CHANGELOG.md) lists what changed and when.
 
 ## Run it locally
 
@@ -100,3 +100,7 @@ The light reads how long each white pulse lasts: 40 ms is a 0, 140 ms is a 1, 24
 ## License
 
 The code is under the [MIT License](LICENSE): use it, change it, share it. The bundled Plum Sans and Plum Mono fonts (based on Inter and JetBrains Mono) are under the SIL Open Font License, see `assets/fonts/`. Lux-RC, NXS, Oveready, TorchLAB and BOSS are names of their owners and are only used to say which lights this works with.
+
+## Visitor counts
+
+Visits to https://flux-rc.stevensdesk.com/ are counted by Cloudflare Web Analytics. Cloudflare adds its small script to the page when it serves it; it uses no cookies and does not follow you across sites. The code in this repo makes no other outside requests.

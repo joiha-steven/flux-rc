@@ -16,7 +16,8 @@ file names, test names. No exceptions.
   never the generated files, and rerun the script (a test fails when they are stale).
   The PIN guide pages (`guide/` is English and the template; `*/guide/` are generated) come from `guide/index.html` and
   `locales/guide/` by `npm run guide`: same rule, edit the sources and rerun.
-- No external requests at runtime: no CDNs, web fonts, analytics or trackers.
+- No external requests at runtime: no CDNs, web fonts, analytics or trackers. The one exception is the
+  Cloudflare Web Analytics script, which Cloudflare injects at the edge; never add it to the source.
 - `src/core/` has no DOM access and is fully covered by tests.
 - Keep files small (aim for under 300 lines). Split by responsibility.
 - User-visible text lives in locales/en.js; never hard-code UI strings.
