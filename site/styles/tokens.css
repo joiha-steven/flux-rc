@@ -169,5 +169,5 @@ html:lang(ja), html:lang(zh-Hans), html:lang(zh-Hant), html:lang(ko) { line-brea
 html:lang(ja) { word-break: auto-phrase; }
 /* Korean has spaces between words, so break there rather than between syllables. */
 html:lang(ko) { word-break: keep-all; }
-/* German compounds in the small uppercase option labels hyphenate instead of breaking mid-word. */
+/* German compounds in the small option labels hyphenate instead of breaking mid-word. */
 html:lang(de) .option-label { hyphens: auto; }
