@@ -3,7 +3,9 @@
 export const HISTORY_KEY = 'flux-rc:history';
 export const HISTORY_MAX = 10;
 
-const valid = (e) => e && typeof e === 'object' && Number.isFinite(e.at) && e.config && typeof e.config === 'object';
+const group = (g) => g && typeof g === 'object' && Array.isArray(g.modes);
+const valid = (e) => e && typeof e === 'object' && Number.isFinite(e.at) && e.config && typeof e.config === 'object'
+  && group(e.config.single) && group(e.config.dual);
 
 /** Entries, newest first. Anything damaged is dropped; a storage failure gives []. */
 export function readHistory(storage) {

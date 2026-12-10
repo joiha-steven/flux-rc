@@ -87,8 +87,8 @@ const floorTo = (x, step) => Math.floor(x / step + 1e-9) * step;
 const ceilTo = (x, step) => Math.ceil(x / step - 1e-9) * step;
 
 /**
- * Round an estimate so it does not look more exact than it is. Minutes under 1 h (steps of 5),
- * hours up to 48 h (steps of 0.5 under 5 h, else 1), days once the middle of the range reaches 48 h (steps of 0.5 under 5 days, 1, or 7 from 14 days).
+ * Round an estimate so it does not look more exact than it is. Minutes under 2 h (steps of 5, 10 above an hour),
+ * hours up to 48 h (steps of 0.5 under 5 h, else 1), days once the middle of the range reaches 48 h (steps of 0.5 under 5 days, 1, or 7 from 28 days).
  * The low end rounds down and the high end up, so the range only gets wider.
  * Returns { unit: 'min' | 'h' | 'd', min, max } (min === max when both round to one value).
  */

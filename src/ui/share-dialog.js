@@ -2,19 +2,12 @@
 import { h } from './dom.js';
 import { openDialog } from './dialog.js';
 import { shareUrl } from './share.js';
-import { defaultConfig } from '../core/index.js';
+import { cardConfig } from './card-config.js';
 import { showToast } from './toast.js';
 import { qrSvg } from './qr-svg.js';
 import { printCard } from './print-card.js';
 import { t } from './i18n.js';
 
-/** Without "Include PIN" the card's QR and link must not carry the PIN either: they get a copy whose PIN is left unchanged. */
-export function cardSource(config, url, includePin) {
-  if (includePin || config.pin.action !== 'set') return [config, url];
-  // The short code stores digits even for "keep", so the digits go back to the defaults too.
-  const safe = { ...config, pin: { action: 'keep', digits: [...defaultConfig().pin.digits] } };
-  return [safe, shareUrl(safe)];
-}
 
 async function copy(url) {
   try {
@@ -41,7 +34,7 @@ export function shareLink(config) {
         h('input', { type: 'checkbox', checked: ui.includePin, 'data-k': 'include-pin', onchange: (e) => { ui.includePin = e.target.checked; } }),
         h('span', {}, t('share.includePin'))),
       hasPin && h('p', { class: 'hint' }, t('share.includePinHint')),
-      h('button', { type: 'button', class: 'btn', 'data-k': 'print', onclick: () => printCard(...cardSource(config, url, ui.includePin), { includePin: ui.includePin }) }, t('share.print'))),
+      h('button', { type: 'button', class: 'btn', 'data-k': 'print', onclick: () => { const c = cardConfig(config, ui.includePin); printCard(c, c === config ? url : shareUrl(c), { includePin: ui.includePin }); } }, t('share.print'))),
   ], { initialFocus: 'input', className: 'dlg-share' });
   copy(url);
   return dlg;

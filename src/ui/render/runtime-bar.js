@@ -28,7 +28,7 @@ export function runtimeBar(group, cells, redraw) {
   const custom = choice.size === 'custom' && h('div', { class: 'runtime-mah' },
     h('input', {
       type: 'text', inputmode: 'numeric', autocomplete: 'off', maxlength: 5, class: 'text-input mono', 'data-k': `${key}-mah`, value: choice.custom,
-      'aria-label': t('runtime.mah'), 'aria-invalid': choice.valid ? null : 'true', 'aria-describedby': `${key}-err`,
+      'aria-label': t('runtime.mah'), 'aria-invalid': choice.valid ? null : 'true', 'aria-describedby': choice.valid ? null : `${key}-err`,
       onchange: (e) => { saveCustomMah(group, cells, e.target.value.trim()); redraw(); },
     }),
     h('span', { class: 'runtime-unit' }, 'mAh'));

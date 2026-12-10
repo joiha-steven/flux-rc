@@ -9,7 +9,6 @@
 const VERSION = '2026-12-10.1';
 const CACHE = `flux-rc-${VERSION}`;
 const NAVIGATION_TIMEOUT = 3000;
-const ASSET_TIMEOUT = 5000;
 
 // The app shell, fetched on install. Large beam images are cached on first use only.
 const PRECACHE = [
@@ -70,6 +69,7 @@ const PRECACHE = [
   '/src/ui/app.js',
   '/src/ui/beeper.js',
   '/src/ui/boot.js',
+  '/src/ui/card-config.js',
   '/src/ui/cell-pref.js',
   '/src/ui/config-summary.js',
   '/src/ui/controls.js',
@@ -173,14 +173,20 @@ async function networkFirst(event) {
   const cached = () => cache.match(key);
 
   const network = fetch(request).then(async (response) => {
-    if (response.ok && response.type === 'basic') await cache.put(key, await storable(response.clone()));
+    // A failed cache write (quota, odd response) must not turn a good network answer into a failure.
+    if (response.ok && response.type === 'basic') {
+      await storable(response.clone()).then((copy) => cache.put(key, copy)).catch((error) => console.warn('flux-rc sw: cache write failed', error));
+    }
     return response;
   });
   // Whatever answers first, let the network finish so the cache gets the fresh copy.
   event.waitUntil(network.catch(() => {}));
 
   let timer;
-  const slow = new Promise((resolve) => { timer = setTimeout(resolve, navigate ? NAVIGATION_TIMEOUT : ASSET_TIMEOUT); });
+  // Only pages switch to the cache on a slow network. A module from the cache next to newer modules from the
+  // network could import an export that no longer exists, so assets wait for the network and use the cache
+  // only when the network fails.
+  const slow = new Promise((resolve) => { if (navigate) timer = setTimeout(resolve, NAVIGATION_TIMEOUT); });
   try {
     const first = await Promise.race([network, slow.then(() => null)]);
     if (first) return first;

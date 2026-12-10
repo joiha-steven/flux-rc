@@ -549,7 +549,8 @@ load event, never on `file:`, and a failed registration only logs a warning.
 
 - Network first for every same-origin GET, so an online visitor runs exactly what the server has,
   with the same HTTP caching as without the worker (`_headers`). The cache is only the fallback: when
-  the network fails, or answers slower than 3 s for a page (5 s for a file) and the cache has a copy.
+  the network fails, or a page takes longer than 3 s and the cache has a copy. Other files never switch on a timer, only on a network
+  failure, so one page load cannot mix cached modules with newer ones. A failed cache write is logged and ignored.
   Every good response refreshes the cache.
 - Cross-origin requests (the Cloudflare analytics beacon) and non-GET requests are not touched. The
   boot guard in `index.html` ignores failed scripts from other origins, so a beacon that cannot load
