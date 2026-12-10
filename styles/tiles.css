@@ -125,6 +125,11 @@
   .tile-code b { font-size: 20px; }
 }
 @media (max-width: 767px) { .tile-code b { font-size: 22px; } }
+/* Mode names ("Afterburning", "Стробоскоп") must not split mid-word next to the number badge: a size that fits the ~92 px of a phone or
+   tablet tile. On the narrowest phones (~64 px) a long name cannot fit, so it hyphenates; wider than that, hyphenation
+   would split words that simply move to the next line. */
+@media (max-width: 1023px) { .tile-name { font-size: 13px; line-height: 18px; } }
+@media (max-width: 359px) { .tile-name { hyphens: auto; } }
 
 @media (min-width: 768px) {
   .tiles { grid-template-columns: repeat(4, 1fr); gap: var(--sp-3); }

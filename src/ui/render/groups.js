@@ -31,7 +31,7 @@ function describe(mode, n, runtime) {
 /** Top-left text: primary line (power or name) and an optional secondary line (percent). */
 function tileLabel(mode, runtime) {
   const { primary, secondary } = tileText(mode);
-  return h('span', { class: 'tile-label' }, h('span', { class: 'tile-primary' }, primary), secondary && h('span', { class: 'tile-secondary' }, secondary),
+  return h('span', { class: 'tile-label' }, h('span', { class: mode.type === 'level' ? 'tile-primary' : 'tile-primary tile-name' }, primary), secondary && h('span', { class: 'tile-secondary' }, secondary),
     runtime && h('span', { class: 'tile-runtime' }, runtime.short));
 }
 

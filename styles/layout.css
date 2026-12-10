@@ -110,6 +110,8 @@ html[data-ready] .boot-failed { display: none; }
 .option-text { display: grid; gap: 2px; min-width: 0; }
 /* Device label: small all-caps, set in CSS so the locale strings stay normal case. */
 .option-label { font-size: var(--fs-caption); line-height: var(--lh-caption); font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); overflow-wrap: anywhere; }
+/* The two-column option cards leave ~82 px of text on a 320 px phone: hyphenate there instead of breaking mid-word. */
+@media (max-width: 359px) { .option-label { hyphens: auto; } }
 .option-value { display: flex; align-items: center; gap: 6px; font-weight: 500; color: var(--text); min-width: 0; }
 .dot { flex: none; box-sizing: content-box; width: 6px; height: 6px; border-radius: 50%; }
 .dot-on { background: var(--accent); border: 1px solid var(--accent-edge); }
