@@ -19,6 +19,7 @@ The full history is in the git log.
 - Phones: the PIN help link sits at the end of the intro line instead of a row of its own.
 - The bottom bar grows instead of spilling over when its label wraps on small phones (German, Spanish at 320 px).
 - Translations in all nine languages reviewed for natural, native wording; new strings translated.
+- New link preview image (`og.jpg`) showing the current page.
 
 ## 2026-10-31
 

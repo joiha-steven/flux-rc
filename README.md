@@ -1,5 +1,12 @@
 # flux-rc
 
+[![Live site](https://img.shields.io/badge/live-flux--rc.stevensdesk.com-eba43b?style=flat-square)](https://flux-rc.stevensdesk.com/)
+[![License: MIT](https://img.shields.io/badge/license-MIT-20211f?style=flat-square)](LICENSE)
+![Dependencies: none](https://img.shields.io/badge/dependencies-none-20211f?style=flat-square)
+![No build step](https://img.shields.io/badge/build_step-none-20211f?style=flat-square)
+![Languages: 9](https://img.shields.io/badge/languages-9-20211f?style=flat-square)
+![No tracking](https://img.shields.io/badge/tracking-none-20211f?style=flat-square)
+
 A web page that programs Lux-RC flashlights. You set up the modes on screen, hold the light against the screen, and a flashing square does the rest.
 
 **https://flux-rc.stevensdesk.com/**
@@ -77,6 +84,7 @@ Other branches get a preview build (`npx wrangler preview`, which needs the empt
 | `docs/` | `protocol.md` (the optical protocol), `config-model.md` (the config object the UI edits), `design.md` (layout and behaviour) |
 | `docs/screenshots/` | The images in this README: `hero`, `phone`, `guide` and `languages` (not deployed) |
 | `wrangler.jsonc`, `.assetsignore`, `_headers` | Cloudflare deploy settings |
+| `LICENSE` | MIT License for the code |
 | `robots.txt`, `sitemap.xml`, `assets/og.jpg` | Search engines and link previews |
 
 ## How it works
@@ -88,3 +96,7 @@ The light reads how long each white pulse lasts: 40 ms is a 0, 140 ms is a 1, 24
 - The encoder matches all ten GIFs recorded from the original, byte for byte.
 - It has programmed a real flashlight, and the PIN rhythm guide has been used on a real light.
 - The advanced settings (thermal limit, output limits, PIN, switch timeout) come from vendor presets and have not been tried on a light yet.
+
+## License
+
+The code is under the [MIT License](LICENSE): use it, change it, share it. The bundled Plum Sans and Plum Mono fonts (based on Inter and JetBrains Mono) are under the SIL Open Font License, see `assets/fonts/`. Lux-RC, NXS, Oveready, TorchLAB and BOSS are names of their owners and are only used to say which lights this works with.

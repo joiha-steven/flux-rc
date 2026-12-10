@@ -1,5 +1,6 @@
 {
   "name": "flux-rc",
+  "license": "MIT",
   "version": "0.1.0",
   "private": true,
   "description": "Optical programmer for NXS R1 flashlight drivers. Static web page, no server.",
