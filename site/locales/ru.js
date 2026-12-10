@@ -167,7 +167,7 @@ export default {
   'mode.detail.beacon': 'Редкие красные вспышки',
   'mode.detail.signal': 'Выберите цвет и тайминг',
   // Short codes on the mode tiles
-  'mode.code.level': 'УР',
+  'mode.code.level': 'Уровень',
   'mode.code.afterburning': 'ТБ',
   'mode.code.moonlight': 'КМ',
   'mode.code.sos': 'SOS',
@@ -221,6 +221,8 @@ export default {
   'runtime.range': '{min}–{max} {unit}',
   'runtime.about': '≈ {range}',
   'runtime.atMost': 'до {range}',
+  'runtime.pre.about': 'около',
+  'runtime.pre.atMost': 'до',
   'runtime.tooLow': 'от дней до недель',
   'runtime.cellLimit': 'выше лимита элемента',
   'runtime.about.detail': 'Около {range} на {cell}',

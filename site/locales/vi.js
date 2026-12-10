@@ -166,7 +166,7 @@ export default {
   'mode.detail.beacon': 'Chớp đỏ chậm',
   'mode.detail.signal': 'Chọn màu và nhịp',
   // Short codes on the mode tiles
-  'mode.code.level': 'LVL',
+  'mode.code.level': 'Mức',
   'mode.code.afterburning': 'TB',
   'mode.code.moonlight': 'RM',
   'mode.code.sos': 'SOS',
@@ -220,6 +220,8 @@ export default {
   'runtime.range': '{min}–{max} {unit}',
   'runtime.about': '≈ {range}',
   'runtime.atMost': 'tối đa {range}',
+  'runtime.pre.about': 'khoảng',
+  'runtime.pre.atMost': 'tối đa',
   'runtime.tooLow': 'vài ngày đến vài tuần',
   'runtime.cellLimit': 'quá giới hạn pin',
   'runtime.about.detail': 'Khoảng {range} với {cell}',

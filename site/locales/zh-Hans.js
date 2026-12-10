@@ -220,6 +220,8 @@ export default {
   'runtime.range': '{min}–{max} {unit}',
   'runtime.about': '≈ {range}',
   'runtime.atMost': '最多 {range}',
+  'runtime.pre.about': '约',
+  'runtime.pre.atMost': '最多',
   'runtime.tooLow': '几天到几周',
   'runtime.cellLimit': '超出电池上限',
   'runtime.about.detail': '用 {cell} 约 {range}',

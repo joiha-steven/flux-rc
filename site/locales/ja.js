@@ -166,7 +166,7 @@ export default {
   'mode.detail.beacon': 'ゆっくり赤く点滅',
   'mode.detail.signal': '色とタイミングを選択',
   // Short codes on the mode tiles
-  'mode.code.level': 'LVL',
+  'mode.code.level': 'レベル',
   'mode.code.afterburning': 'TBO',
   'mode.code.moonlight': 'RM',
   'mode.code.sos': 'SOS',
@@ -220,6 +220,8 @@ export default {
   'runtime.range': '{min}–{max} {unit}',
   'runtime.about': '≈ {range}',
   'runtime.atMost': '最大 {range}',
+  'runtime.pre.about': '約',
+  'runtime.pre.atMost': '最大',
   'runtime.tooLow': '数日〜数週間',
   'runtime.cellLimit': 'セルの上限超え',
   'runtime.about.detail': '{cell} で約 {range}',

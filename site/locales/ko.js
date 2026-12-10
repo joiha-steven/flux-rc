@@ -166,7 +166,7 @@ export default {
   'mode.detail.beacon': '느린 빨간 점멸',
   'mode.detail.signal': '색상과 타이밍 선택',
   // Short codes on the mode tiles
-  'mode.code.level': 'LVL',
+  'mode.code.level': '레벨',
   'mode.code.afterburning': 'TBO',
   'mode.code.moonlight': 'RM',
   'mode.code.sos': 'SOS',
@@ -220,6 +220,8 @@ export default {
   'runtime.range': '{min}–{max} {unit}',
   'runtime.about': '≈ {range}',
   'runtime.atMost': '최대 {range}',
+  'runtime.pre.about': '약',
+  'runtime.pre.atMost': '최대',
   'runtime.tooLow': '며칠~몇 주',
   'runtime.cellLimit': '셀 한계 초과',
   'runtime.about.detail': '{cell} 기준 약 {range}',
