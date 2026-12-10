@@ -5,11 +5,11 @@
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
-import en from '../locales/en.js';
-import { LANGUAGES, guidePath } from '../src/ui/i18n.js';
+import en from '../site/locales/en.js';
+import { LANGUAGES, guidePath } from '../site/src/ui/i18n.js';
 
 export const ORIGIN = 'https://flux-rc.stevensdesk.com';
-const root = join(dirname(fileURLToPath(import.meta.url)), '..');
+const root = join(dirname(fileURLToPath(import.meta.url)), '..', 'site');
 
 /** The language pages to generate: every language except English (index.html is hand-written). */
 export const PAGE_LANGUAGES = LANGUAGES.filter((l) => l.path);
@@ -71,7 +71,7 @@ export function renderPage(html, language, strings) {
   return note + page;
 }
 
-/** Every generated page as { file, text }, file relative to the repo root. */
+/** Every generated page as { file, text }, file relative to site/. */
 export async function renderAll() {
   const html = readFileSync(join(root, 'index.html'), 'utf8');
   return Promise.all(PAGE_LANGUAGES.map(async (language) => ({

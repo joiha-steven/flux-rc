@@ -2,10 +2,10 @@
 //   node scripts/qr-samples.mjs | swift scripts/qr-check.swift
 // Covers short share links, every version 1-10 at its exact byte capacity and one byte over,
 // each EC level, and every forced mask.
-import { defaultConfig } from '../src/core/index.js';
-import { encodeShareCode } from '../src/core/share-code.js';
-import { encodeQr, byteCapacity, EC_LEVELS, MAX_VERSION, qrToText } from '../src/core/qr.js';
-import { QUICK_PRESETS } from '../src/data/quick-presets.js';
+import { defaultConfig } from '../site/src/core/index.js';
+import { encodeShareCode } from '../site/src/core/share-code.js';
+import { encodeQr, byteCapacity, EC_LEVELS, MAX_VERSION, qrToText } from '../site/src/core/qr.js';
+import { QUICK_PRESETS } from '../site/src/data/quick-presets.js';
 
 const ORIGIN = 'https://flux-rc.stevensdesk.com/#s=';
 const filler = (n) => Array.from({ length: n }, (_, i) => String.fromCharCode(33 + ((i * 7) % 94))).join('');

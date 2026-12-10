@@ -7,19 +7,19 @@
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
-import en from '../locales/guide/en.js';
-import mainEn from '../locales/en.js';
-import { LANGUAGES, languagePath, guidePath } from '../src/ui/i18n.js';
-import { mainHtml, jsonLd, taglineHtml } from '../src/ui/guide-html.js';
-import { esc } from '../src/ui/guide-svg.js';
+import en from '../site/locales/guide/en.js';
+import mainEn from '../site/locales/en.js';
+import { LANGUAGES, languagePath, guidePath } from '../site/src/ui/i18n.js';
+import { mainHtml, jsonLd, taglineHtml } from '../site/src/ui/guide-html.js';
+import { esc } from '../site/src/ui/guide-svg.js';
 import { loadStrings, ORIGIN } from './build-pages.mjs';
 
-const root = join(dirname(fileURLToPath(import.meta.url)), '..');
+const root = join(dirname(fileURLToPath(import.meta.url)), '..', 'site');
 const file = join(root, 'guide', 'index.html');
 
 /** Absolute URL of a language's guide page. */
 export const guideUrl = (language) => `${ORIGIN}${guidePath(language.code)}`;
-/** Path of a language's generated (or, for English, template) file, relative to the repo root. */
+/** Path of a language's generated (or, for English, template) file, relative to site/. */
 export const guideFile = (language) => `${language.path ? `${language.path}/` : ''}guide/index.html`;
 
 /**
@@ -70,7 +70,7 @@ export async function loadGuideStrings(code) {
   return existsSync(path) ? (await import(pathToFileURL(path).href)).default : null;
 }
 
-/** Every guide page that can be built now as { file, text } (file relative to the repo root); languages without a guide locale are left out. */
+/** Every guide page that can be built now as { file, text } (file relative to site/); languages without a guide locale are left out. */
 export async function renderAll(template = readFileSync(file, 'utf8')) {
   const pages = [];
   for (const language of LANGUAGES) {

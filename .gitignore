@@ -16,8 +16,10 @@ coverage/
 *.log
 /tmp/
 
-# Original generated artwork (large, non-English file names); optimised copies live in assets/
-assets/raw/
+# Original generated artwork (large, non-English file names); optimised copies live in site/assets/
+site/assets/raw/
+# Its old place, before the site moved into site/
+/assets/raw/
 
 # Local editor/agent config with machine paths
 .claude/

@@ -7,7 +7,7 @@
   "type": "module",
   "scripts": {
     "test": "node --test test/*.test.js",
-    "serve": "python3 -m http.server 8080",
+    "serve": "python3 -m http.server 8080 --directory site",
     "pages": "node scripts/build-pages.mjs",
     "guide": "node scripts/build-guide.mjs",
     "icons": "node scripts/build-icons.mjs"

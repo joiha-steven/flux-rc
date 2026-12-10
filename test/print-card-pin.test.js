@@ -1,9 +1,9 @@
 // The printed card leaves the PIN out unless "Include PIN" is ticked, and its QR code and link must not carry it.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { cardConfig } from '../src/ui/card-config.js';
-import { encodeShareCode, decodeShareCode } from '../src/core/share-code.js';
-import { normalizeConfig, defaultConfig } from '../src/core/index.js';
+import { cardConfig } from '../site/src/ui/card-config.js';
+import { encodeShareCode, decodeShareCode } from '../site/src/core/share-code.js';
+import { normalizeConfig, defaultConfig } from '../site/src/core/index.js';
 
 const DEFAULT_DIGITS = defaultConfig().pin.digits;
 

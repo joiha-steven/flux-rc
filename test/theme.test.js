@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { parseTheme, nextTheme, themeLabel, themeColor, themeSupported } from '../src/ui/theme.js';
+import { parseTheme, nextTheme, themeLabel, themeColor, themeSupported } from '../site/src/ui/theme.js';
 
 test('parseTheme keeps light and treats everything else, including an old "auto", as dark', () => {
   assert.equal(parseTheme('light'), 'light');

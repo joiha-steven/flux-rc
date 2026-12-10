@@ -6,10 +6,10 @@ import assert from 'node:assert/strict';
 import { readFileSync, existsSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { LANGUAGES, guidePath } from '../src/ui/i18n.js';
+import { LANGUAGES, guidePath } from '../site/src/ui/i18n.js';
 import { renderAll, loadStrings, ORIGIN } from '../scripts/build-pages.mjs';
 
-const root = join(dirname(fileURLToPath(import.meta.url)), '..');
+const root = join(dirname(fileURLToPath(import.meta.url)), '..', 'site');
 const read = (file) => readFileSync(join(root, file), 'utf8');
 const urlOf = (language) => (language.path ? `${ORIGIN}/${language.path}/` : `${ORIGIN}/`);
 const fileOf = (language) => (language.path ? `${language.path}/index.html` : 'index.html');

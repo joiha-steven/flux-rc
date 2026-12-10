@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { configToFields, normalizeConfig, validateConfig } from '../src/core/index.js';
-import { QUICK_PRESETS } from '../src/data/quick-presets.js';
+import { configToFields, normalizeConfig, validateConfig } from '../site/src/core/index.js';
+import { QUICK_PRESETS } from '../site/src/data/quick-presets.js';
 
 test('there are exactly six quick presets with unique ids', () => {
   assert.equal(QUICK_PRESETS.length, 6);

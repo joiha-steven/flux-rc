@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { describeMode, LEVELS, AFTERBURNING } from '../src/core/index.js';
-import { entryDetail, entryFull, tileText } from '../src/ui/modes-list.js';
+import { describeMode, LEVELS, AFTERBURNING } from '../site/src/core/index.js';
+import { entryDetail, entryFull, tileText } from '../site/src/ui/modes-list.js';
 
 const signal = { type: 'signal', color: 'red', double: false, onMs: 64, offMs: 1000 };
 

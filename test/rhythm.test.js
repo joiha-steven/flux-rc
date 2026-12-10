@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { rhythmSegments, rhythmColor, cycleMs, isFastFlashing, maxFlashesPerSecond, stateAt } from '../src/core/index.js';
+import { rhythmSegments, rhythmColor, cycleMs, isFastFlashing, maxFlashesPerSecond, stateAt } from '../site/src/core/index.js';
 
 const near = (a, b) => assert.ok(Math.abs(a - b) < 1e-6, `${a} != ${b}`);
 const signal = (color, double, onMs, offMs) => ({ type: 'signal', color, double, onMs, offMs });

@@ -1,8 +1,8 @@
 // The PIN metronome schedule must stay inside the timing limits of the Lux-RC 371/372 v2 manual.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { buildPinSchedule, parsePin, isTooLate, MAX_LATE_MS, LIMITS, SPEEDS, timelineSegments, segmentAt } from '../src/ui/pin-rhythm.js';
-import { isValidPin } from '../src/core/index.js';
+import { buildPinSchedule, parsePin, isTooLate, MAX_LATE_MS, LIMITS, SPEEDS, timelineSegments, segmentAt } from '../site/src/ui/pin-rhythm.js';
+import { isValidPin } from '../site/src/core/index.js';
 
 const SPEED_NAMES = Object.keys(SPEEDS);
 const PINS = [[2, 2, 2], [1, 1, 2], [3, 7, 5], [4, 8, 7], [1, 1, 1], [4, 1, 8]];

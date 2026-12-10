@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readHistory, recordHistory, HISTORY_KEY, HISTORY_MAX } from '../src/ui/history-store.js';
-import { defaultConfig } from '../src/core/index.js';
+import { readHistory, recordHistory, HISTORY_KEY, HISTORY_MAX } from '../site/src/ui/history-store.js';
+import { defaultConfig } from '../site/src/core/index.js';
 
 function fakeStorage(initial = {}) {
   const data = { ...initial };

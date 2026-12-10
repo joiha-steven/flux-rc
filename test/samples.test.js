@@ -1,8 +1,8 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { configToFields, encodeFrames, framesToGif, parseSource } from '../src/core/index.js';
-import { PRESETS } from '../src/data/presets.js';
+import { configToFields, encodeFrames, framesToGif, parseSource } from '../site/src/core/index.js';
+import { PRESETS } from '../site/src/data/presets.js';
 
 const dir = new URL('./fixtures/', import.meta.url);
 const data = JSON.parse(readFileSync(new URL('samples.json', dir), 'utf8'));

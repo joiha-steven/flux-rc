@@ -4,13 +4,13 @@ import assert from 'node:assert/strict';
 import { readFileSync, existsSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import s from '../locales/guide/en.js';
-import { PINS } from '../src/data/pins.js';
-import { LANGUAGES } from '../src/ui/i18n.js';
+import s from '../site/locales/guide/en.js';
+import { PINS } from '../site/src/data/pins.js';
+import { LANGUAGES } from '../site/src/ui/i18n.js';
 import { renderAll, guideFile, guideUrl, loadGuideStrings } from '../scripts/build-guide.mjs';
 import { ORIGIN } from '../scripts/build-pages.mjs';
 
-const root = join(dirname(fileURLToPath(import.meta.url)), '..');
+const root = join(dirname(fileURLToPath(import.meta.url)), '..', 'site');
 const html = readFileSync(join(root, 'guide/index.html'), 'utf8');
 
 const read = (file) => readFileSync(join(root, file), 'utf8');

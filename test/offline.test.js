@@ -8,7 +8,7 @@ import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import { dirname, join, normalize, relative, posix } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-const root = join(dirname(fileURLToPath(import.meta.url)), '..');
+const root = join(dirname(fileURLToPath(import.meta.url)), '..', 'site');
 const read = (file) => readFileSync(join(root, file), 'utf8');
 const sw = read('sw.js');
 
@@ -29,7 +29,7 @@ function pages() {
   return out;
 }
 
-/** Repo files a module imports, static or dynamic. A template path (`locales/${lang}.js`) matches every file it can name. */
+/** Site files a module imports, static or dynamic. A template path (`locales/${lang}.js`) matches every file it can name. */
 function importsOf(file) {
   const source = read(file);
   const specifiers = [...source.matchAll(/^\s*(?:import|export)\s[^'"]*?from\s*['"](\.[^'"]+)['"]/gm)]
@@ -45,7 +45,7 @@ function importsOf(file) {
   });
 }
 
-/** Every repo file the pages need to work offline, as root-absolute URL paths. */
+/** Every site file the pages need to work offline, as root-absolute URL paths. */
 function needed() {
   const files = new Set();
   const modules = [];

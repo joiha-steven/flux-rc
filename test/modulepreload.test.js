@@ -8,13 +8,13 @@ import { readFileSync, existsSync } from 'node:fs';
 import { dirname, join, normalize, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-const root = join(dirname(fileURLToPath(import.meta.url)), '..');
+const root = join(dirname(fileURLToPath(import.meta.url)), '..', 'site');
 const html = readFileSync(join(root, 'index.html'), 'utf8');
 // Paths in the page are root-absolute (/src/ui/app.js) so the pages in vi/, de/... work too.
 const fromRoot = (href) => href.replace(/^\//, '');
 
 /**
- * Imports of one module, as repo-relative paths: static imports, plus dynamic import() with a literal path
+ * Imports of one module, as paths relative to site/: static imports, plus dynamic import() with a literal path
  * (boot.js starts app.js that way, so app.js is still part of startup). A template path such as the
  * locale import in i18n.js is not followed.
  */

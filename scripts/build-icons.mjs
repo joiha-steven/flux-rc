@@ -6,7 +6,7 @@ import { deflateSync } from 'node:zlib';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-const root = join(dirname(fileURLToPath(import.meta.url)), '..');
+const root = join(dirname(fileURLToPath(import.meta.url)), '..', 'site');
 const DARK = [0x20, 0x21, 0x1f];
 const ORANGE = [0xeb, 0xa4, 0x3b];
 

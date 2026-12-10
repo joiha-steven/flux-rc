@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import {
   encodeQr, qrToText, formatBits, versionBits, byteCapacity, alignmentPositions, EC_LEVELS, MAX_VERSION,
-} from '../src/core/qr.js';
+} from '../site/src/core/qr.js';
 
 const dir = new URL('./fixtures/qr/', import.meta.url);
 const samples = JSON.parse(readFileSync(new URL('samples.json', dir), 'utf8'));

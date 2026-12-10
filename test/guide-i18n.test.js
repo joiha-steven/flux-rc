@@ -6,10 +6,10 @@ import assert from 'node:assert/strict';
 import { existsSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
-import en from '../locales/guide/en.js';
-import { LANGUAGES } from '../src/ui/i18n.js';
+import en from '../site/locales/guide/en.js';
+import { LANGUAGES } from '../site/src/ui/i18n.js';
 
-const dir = join(dirname(fileURLToPath(import.meta.url)), '..', 'locales', 'guide');
+const dir = join(dirname(fileURLToPath(import.meta.url)), '..', 'site', 'locales', 'guide');
 const placeholders = (s) => [...s.matchAll(/\{(\w+)\}/g)].map((m) => m[1]).sort().join();
 
 /** Problems of `value` against the shape of `base`, each prefixed with its key path. */

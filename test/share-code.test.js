@@ -1,10 +1,10 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { defaultConfig, normalizeConfig, parseSource } from '../src/core/index.js';
-import { encodeShareCode, decodeShareCode, SHARE_CODE_LENGTH } from '../src/core/share-code.js';
-import { encodeShare, decodeShare, hasShare } from '../src/ui/share.js';
-import { QUICK_PRESETS } from '../src/data/quick-presets.js';
-import { PRESETS } from '../src/data/presets.js';
+import { defaultConfig, normalizeConfig, parseSource } from '../site/src/core/index.js';
+import { encodeShareCode, decodeShareCode, SHARE_CODE_LENGTH } from '../site/src/core/share-code.js';
+import { encodeShare, decodeShare, hasShare } from '../site/src/ui/share.js';
+import { QUICK_PRESETS } from '../site/src/data/quick-presets.js';
+import { PRESETS } from '../site/src/data/presets.js';
 
 const roundTrip = (c) => decodeShareCode(encodeShareCode(c));
 

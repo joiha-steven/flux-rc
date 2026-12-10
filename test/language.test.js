@@ -5,9 +5,9 @@ import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { pickLanguage, languagePath, guidePath, LANGUAGES, LANG_KEY } from '../src/ui/i18n.js';
+import { pickLanguage, languagePath, guidePath, LANGUAGES, LANG_KEY } from '../site/src/ui/i18n.js';
 
-const root = join(dirname(fileURLToPath(import.meta.url)), '..');
+const root = join(dirname(fileURLToPath(import.meta.url)), '..', 'site');
 const localeFiles = readdirSync(join(root, 'locales')).filter((f) => f.endsWith('.js')).map((f) => f.replace(/\.js$/, ''));
 
 test('LANGUAGES lists exactly the locale files, in the agreed order, each with a name and short label', () => {

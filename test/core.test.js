@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {
   defaultConfig, normalizeConfig, ConfigError, configToFields, encodeFrames, checksum, ProtocolError,
   framesToGif, buildProgram, validateConfig, parseSource, modeCode, describeMode, LEVELS, FIELD_NAMES, scales,
-} from '../src/core/index.js';
+} from '../site/src/core/index.js';
 
 const signal = (color, double, onMs, offMs) => ({ type: 'signal', color, double, onMs, offMs });
 const withConfig = (patch) => {

@@ -1,0 +1,4 @@
+# Not uploaded to Cloudflare (see wrangler.jsonc). Only site/ is uploaded; this guards against local clutter.
+.assetsignore
+.DS_Store
+assets/raw

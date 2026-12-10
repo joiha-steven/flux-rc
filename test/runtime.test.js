@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { estimateRuntime, roundRuntime, cellCapacity, modeWatts, LEVELS } from '../src/core/index.js';
+import { estimateRuntime, roundRuntime, cellCapacity, modeWatts, LEVELS } from '../site/src/core/index.js';
 
 const level = (n) => ({ type: 'level', level: n });
 const single = (size, mAh) => ({ group: 'single', size, mAh });
