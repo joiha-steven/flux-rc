@@ -28,12 +28,12 @@ export default {
   timingWait: 'espera 1 s',
   timingOn: 'se queda encendida',
   enterSteps: [
-    'Cada dígito son tantos destellos cortos como indica. Cada destello debe durar menos de medio segundo, unos 0.2 s. En un PIN de un solo dígito, 0.25 s o menos por destello.',
-    'Entre dígitos deja la linterna apagada unos 1 s. Sirve cualquier pausa de 0.5 s a 1.25 s; si pasa de 1.25 s se borran los dígitos que ya marcaste.',
+    'Cada dígito se marca con ese número de destellos cortos. Cada destello debe durar menos de medio segundo, unos 0.2 s. En un PIN de un solo dígito, 0.25 s o menos por destello.',
+    'Entre dígitos deja la linterna apagada alrededor de 1 s. Sirve cualquier pausa de 0.5 s a 1.25 s; si pasa de 1.25 s se borran los dígitos que ya marcaste.',
     'Después del último dígito espera 1 s, luego enciende la linterna y déjala encendida.',
   ],
   enterExample: 'Ejemplo: el PIN 1-1-2 es un destello, pausa, un destello, pausa, dos destellos, pausa y luego encendida.',
-  enterTip: 'Consejo: apunta la linterna lejos de tus ojos y cuenta tus clics. No cuentes con ver los destellos.',
+  enterTip: 'Consejo: apunta la linterna lejos de tus ojos y cuenta tus clics. No te fíes de ver los destellos.',
 
   pinsTitle: 'Códigos PIN',
   groups: {

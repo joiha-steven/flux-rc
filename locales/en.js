@@ -97,7 +97,7 @@ export default {
   // Presets dialog
   'presets.title': 'From the light makers',
   'presets.vendorHeading': 'Presets from the light makers',
-  'presets.vendorHint': 'Settings recorded from the original programmer. Loading one replaces your current setup.',
+  'presets.vendorHint': 'Settings recorded from the original programmer. Loading a preset replaces your current setup.',
   'presets.loadPreset': 'Load preset {name}',
   'presets.loadError': 'That preset could not be loaded.',
 
@@ -220,13 +220,13 @@ export default {
   'behaviour.protection.on.desc': 'Stops the light before the cell is over-discharged.',
   'behaviour.protection.off.desc': 'Use this only with protected cells.',
   'behaviour.stretch.title': 'Battery stretch',
-  'behaviour.stretch.on.desc': 'Greatly extends runtime and battery life.',
+  'behaviour.stretch.on.desc': 'Greatly extends runtime and cell life.',
   'behaviour.stretch.off.desc': 'Shorter runtime, but constant output.',
   'behaviour.bounce.title': 'Bounce sensor',
   'behaviour.bounce.keep': 'Keep current',
   'behaviour.bounce.keep.desc': 'Leave the sensor as it is',
   'behaviour.bounce.off': 'Not in use',
-  'behaviour.bounce.off.desc': 'The bounce switch is not active',
+  'behaviour.bounce.off.desc': 'The bounce sensor is switched off',
   'behaviour.bounce.set': 'Set sensitivity',
   'behaviour.bounce.set.desc': 'Low is 50, high is 100; normal is about 85',
   'behaviour.bounce.slider': 'Bounce sensitivity',
@@ -237,7 +237,7 @@ export default {
 
   // Advanced (vendor safety settings)
   'advanced.careful': 'Careful.',
-  'advanced.warning': "{careful} The original programmer only lets vendors change these. Wrong values can overheat the light or damage the battery. Leave them on Keep current unless you know what you're doing.",
+  'advanced.warning': "{careful} The original programmer only lets vendors change these. Wrong values can overheat the light or damage the cell. Leave them on Keep current unless you know what you're doing.",
   'advanced.keep': 'Keep current',
   'advanced.set': 'Set',
   'advanced.none': 'No limit',
@@ -260,7 +260,7 @@ export default {
   'advanced.pin.title': 'Programming PIN',
   'advanced.pin.setting': 'Programming PIN setting',
   'advanced.pin.keepHint': 'Leave the PIN as it is.',
-  'advanced.pin.setHint': 'The PIN you click in before each programming.',
+  'advanced.pin.setHint': 'The PIN you click in each time before programming.',
   'advanced.pin.digit': 'Digit {n}',
   'advanced.pin.value': 'PIN {pin}',
 
@@ -397,7 +397,7 @@ export default {
 
   // Program step 3: tailcap method
   'program.tailcap.title': 'Tailcap method',
-  'program.tailcap.hint': "For lights whose button doesn't cut the power (an electronic switch on the driver), so the PIN can't be clicked in.",
+  'program.tailcap.hint': "For lights whose button doesn't cut the power (an electronic switch on the driver), so you can't click in a PIN.",
   'program.tailcap.step1': 'Unscrew the tailcap a little to disconnect the battery, and wait a few seconds.',
   'program.tailcap.step2': 'Press and hold the button.',
   'program.tailcap.step3': 'Keep holding while you screw the tailcap back on.',
@@ -422,7 +422,7 @@ export default {
   'program.stillRed.brightness': 'Set the screen brightness to maximum.',
   'program.stillRed.closer': 'Hold the light closer, right against the square.',
   'program.stillRed.darker': 'Make the room darker.',
-  'program.stillRed.second': 'Sometimes it takes a second try.',
+  'program.stillRed.second': 'Sometimes it only works on the second try.',
   'program.stillRed.again': 'Try again',
   // Screen-reader only: joins items in spoken lists (mode picker cell names, the rhythm description).
   'a11y.listSeparator': ', ',

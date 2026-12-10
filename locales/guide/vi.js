@@ -28,19 +28,19 @@ export default {
   timingWait: 'chờ 1 s',
   timingOn: 'bật luôn',
   enterSteps: [
-    'Chữ số mấy thì bật đèn nhanh bấy nhiêu lần. Mỗi lần sáng dưới nửa giây, khoảng 0.2 s. Với PIN một chữ số, mỗi lần sáng tối đa 0.25 s.',
-    'Giữa hai chữ số để đèn tắt khoảng 1 s. Từ 0.5 s đến 1.25 s đều được; quá 1.25 s thì các chữ số đã nhập bị xoá.',
-    'Sau chữ số cuối, chờ 1 s rồi bật đèn và để sáng luôn.',
+    'Số mấy thì chớp đèn bấy nhiêu lần. Mỗi lần sáng dưới nửa giây, khoảng 0.2 s. PIN chỉ có một số thì mỗi lần sáng tối đa 0.25 s.',
+    'Giữa hai số để đèn tắt khoảng 1 s. Từ 0.5 s đến 1.25 s đều được; quá 1.25 s thì các số đã nhập bị xoá.',
+    'Sau số cuối, chờ 1 s rồi bật đèn và để sáng luôn.',
   ],
   enterExample: 'Ví dụ: PIN 1-1-2 là nháy một lần, nghỉ, nháy một lần, nghỉ, nháy hai lần, nghỉ, rồi bật.',
-  enterTip: 'Mẹo: hướng đèn ra xa mắt và đếm số lần click. Đừng dựa vào ánh đèn nháy.',
+  enterTip: 'Mẹo: chĩa đèn ra xa mặt rồi đếm click, đừng trông vào ánh đèn.',
 
   pinsTitle: 'Các mã PIN',
   groups: {
     programming: { name: 'Nạp chương trình', blurb: 'Đưa đèn vào chế độ nạp bằng ánh sáng, sẵn sàng cho màn hình nháy.' },
-    information: { name: 'Thông tin', blurb: 'Xem tình trạng pin và cài đặt. Không thay đổi gì.' },
+    information: { name: 'Thông tin', blurb: 'Hỏi đèn về pin và cài đặt. Không đổi gì cả.' },
     memory: { name: 'File mode', blurb: 'Chọn đèn dùng file nào trong 4 file, mỗi file 8 mode.' },
-    settings: { name: 'Cài đặt', blurb: 'Mỗi PIN bật hoặc tắt một trong 7 công tắc offline. Đèn xác nhận bằng số lần nháy đúng bằng số công tắc: trắng là công tắc vừa bật, đỏ là vừa tắt. Nhập lại cùng PIN để đảo lại, và dùng PIN 311 để xem cả bảy công tắc.' },
+    settings: { name: 'Cài đặt', blurb: 'Mỗi PIN bật hoặc tắt một trong 7 công tắc offline. Đèn báo lại bằng số lần nháy đúng bằng số công tắc: trắng là công tắc vừa bật, đỏ là vừa tắt. Nhập lại cùng PIN để đảo lại, và dùng PIN 311 để xem cả bảy công tắc.' },
   },
   answerLabel: 'Đèn trả lời:',
   switchDots: 'Công tắc {n}/7',
@@ -63,7 +63,7 @@ export default {
   manualLead: 'Nguồn: hướng dẫn Lux-RC 371 / 372 v2 (tiếng Anh):',
   manualLinkText: 'LUXRC-371-372-V2-EN.pdf',
   manualUrl: 'https://lux-rc.com/data/files/pdf/LUXRC-371-372-V2-EN.pdf',
-  disclaimer: 'Trang do người chơi tự làm, không liên quan đến Lux-RC. Hãy đối chiếu hướng dẫn chính thức trước khi tin một PIN, và tự chịu rủi ro khi dùng.',
+  disclaimer: 'Trang do người chơi tự làm, không liên quan đến Lux-RC. Nên đối chiếu hướng dẫn chính thức trước khi dùng một PIN, rủi ro tự chịu.',
   backToProgrammer: 'Mở chương trình nạp',
 
   howtoName: 'Cách nhập mã PIN cho đèn pin Lux-RC 371',
@@ -74,7 +74,7 @@ export default {
   pins: {
     p112: { does: 'Bắt đầu nạp bằng ánh sáng.', answer: 'Đèn đỏ mờ: đèn đang chờ màn hình nháy.' },
     p222: { does: 'Cũng bắt đầu nạp bằng ánh sáng.', answer: 'Đèn đỏ mờ: đèn đang chờ màn hình nháy.' },
-    p111: { does: 'Đo điện áp. Báo điện áp pin bằng số lần nháy.', answer: 'Nháy trắng đếm số vôn nguyên, nháy đỏ đếm phần mười. 3.6 V là 3 nháy trắng rồi 6 nháy đỏ. Pin đầy khoảng 4.2 V, hết pin là dưới 3.0 V. Với hai pin thì đèn báo mức trung bình của mỗi pin.' },
+    p111: { does: 'Đo điện áp. Báo điện áp pin bằng số lần nháy.', answer: 'Nháy trắng là số vôn nguyên, nháy đỏ là số lẻ. 3.6 V là 3 nháy trắng rồi 6 nháy đỏ. Pin đầy khoảng 4.2 V, hết pin là dưới 3.0 V. Với hai pin thì đèn báo điện áp trung bình mỗi pin.' },
     p113: { does: 'Kiểm tra pin, dùng cho 1 pin vừa sạc đầy.', answer: 'Đèn sáng dần lên rồi chấm pin từ 1 đến 5 sao. Nháy đỏ nhanh là pin không đạt: sạc đầy rồi thử lại.' },
     p311: { does: 'Xem trạng thái cả 7 công tắc offline.', answer: '7 lần nháy, mỗi công tắc một lần. Đỏ là tắt, trắng là bật.' },
     p4: { does: 'Chọn file mode.', answer: 'Đèn nháy báo số file đang dùng, rồi lần lượt chuyển qua 4 file. Tới file bạn muốn thì tắt đèn.' },

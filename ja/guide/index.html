@@ -90,7 +90,7 @@
      "name": "Lux-RC 371 v1 と v2の PIN 111 は何をしますか？",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "電圧メーター。バッテリー電圧を点滅で表示します。 白い点滅が整数の V、赤い点滅が小数第 1 位です。3.6 V なら白 3 回のあと赤 6 回。満充電は約 4.2 V、空は 3.0 V 未満です。2 セルの場合は 1 セルあたりの平均を表示します。"
+      "text": "電圧メーター。バッテリー電圧を点滅で表示します。 白い点滅が整数部（V）、赤い点滅が小数第 1 位です。3.6 V なら白 3 回のあと赤 6 回。満充電は約 4.2 V、空は 3.0 V 未満です。2 セルの場合は 1 セルあたりの平均を表示します。"
      }
     },
     {
@@ -98,7 +98,7 @@
      "name": "Lux-RC 371 v2（v2 のみ）の PIN 113 は何をしますか？",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "満充電の 1 セル用のバッテリーテスト。 ライトが徐々に明るくなり、そのあとバッテリーを 5 段階の星 1〜5 で評価します。赤い点滅が速いときはテスト失敗です。充電してからやり直してください。"
+      "text": "満充電の 1 セル用のバッテリーテスト。 ライトが徐々に明るくなり、そのあとバッテリーを星 1〜5 の 5 段階で評価します。赤い点滅が速いときはテスト失敗です。充電してからやり直してください。"
      }
     },
     {
@@ -231,7 +231,7 @@
       <div class="g-strip"><svg class="timing-svg" viewBox="0 0 340 100" role="img" aria-label="PIN 1-1-2 のタイミング：1回点灯、間、1回点灯、間、2回点灯、少し長めの間、そして点灯。"><line x1="10" y1="70" x2="330" y2="70" class="timing-base"/><path d="M10 70 V30 H22 V70 H82 V30 H94 V70 H154 V30 H166 V70 H178 V30 H190 V70 H250 V30 H330" class="timing-wave"/><text x="16" y="20" class="timing-digit" text-anchor="middle">1桁目</text><text x="88" y="20" class="timing-digit" text-anchor="middle">2桁目</text><text x="172" y="20" class="timing-digit" text-anchor="middle">3桁目</text><text x="52" y="92" class="timing-gap" text-anchor="middle">1 s 消灯</text><text x="124" y="92" class="timing-gap" text-anchor="middle">1 s 消灯</text><text x="220" y="92" class="timing-gap" text-anchor="middle">1 s 待つ</text><text x="290" y="20" class="timing-gap" text-anchor="middle">点灯のまま</text></svg></div>
       <ol class="g-steps"><li>各桁は、その数だけ短く点灯させます。1回の点灯は 0.5 秒未満、目安は 0.2 s です。1桁だけの PIN では、1回の点灯を 0.25 s 以下にします。</li><li>桁と桁のあいだは、約 1 s 消灯します。0.5 s から 1.25 s なら問題ありません。1.25 s を超えると、そこまでに入力した桁が消えます。</li><li>最後の桁のあと 1 s 待ってから、ライトを点けたままにします。</li></ol>
       <p class="g-muted">例：PIN 1-1-2 は、1回点灯、間、1回点灯、間、2回点灯、間、点灯のままです。</p>
-      <p class="g-tip">ヒント：ライトを目から離して向け、クリックの回数を数えてください。点滅を目で追うのはおすすめしません。</p>
+      <p class="g-tip">ヒント：ライトを目から離して向け、クリックの回数を数えてください。点滅を目で見て数えるのはおすすめしません。</p>
     </div>
   </section>
   <section class="g-section" aria-labelledby="g-pins">
@@ -277,7 +277,7 @@
       <p class="g-does">電圧メーター。バッテリー電圧を点滅で表示します。</p>
       <div class="g-answer"><strong>ライトの反応：</strong>
         <div class="g-flash" aria-hidden="true"><span class="g-row"><span class="g-dotset"><span class="fl fl-white"></span><span class="fl fl-white"></span><span class="fl fl-white"></span><span class="g-sep"></span><span class="fl fl-red"></span><span class="fl fl-red"></span><span class="fl fl-red"></span><span class="fl fl-red"></span><span class="fl fl-red"></span><span class="fl fl-red"></span></span><span class="g-cap">例：3.6 V</span></span></div>
-        <p>白い点滅が整数の V、赤い点滅が小数第 1 位です。3.6 V なら白 3 回のあと赤 6 回。満充電は約 4.2 V、空は 3.0 V 未満です。2 セルの場合は 1 セルあたりの平均を表示します。</p></div>
+        <p>白い点滅が整数部（V）、赤い点滅が小数第 1 位です。3.6 V なら白 3 回のあと赤 6 回。満充電は約 4.2 V、空は 3.0 V 未満です。2 セルの場合は 1 セルあたりの平均を表示します。</p></div>
     </article>
       <article class="g-card g-pin" id="p113" data-boards="v2">
       <div class="g-pin-head"><h4 class="g-pin-digits">1 · 1 · 3</h4><span class="g-badge is-v2">v2 のみ</span></div>
@@ -288,7 +288,7 @@
       <p class="g-does">満充電の 1 セル用のバッテリーテスト。</p>
       <div class="g-answer"><strong>ライトの反応：</strong>
         <div class="g-flash" aria-hidden="true"><span class="g-row"><span class="g-dotset"><svg class="g-star is-on" viewBox="0 0 24 24" width="18" height="18"><path d="M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 16.8 6.6 19.7l1.1-6.1L3.2 9.4l6.1-.8z"/></svg><svg class="g-star is-on" viewBox="0 0 24 24" width="18" height="18"><path d="M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 16.8 6.6 19.7l1.1-6.1L3.2 9.4l6.1-.8z"/></svg><svg class="g-star is-on" viewBox="0 0 24 24" width="18" height="18"><path d="M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 16.8 6.6 19.7l1.1-6.1L3.2 9.4l6.1-.8z"/></svg><svg class="g-star is-on" viewBox="0 0 24 24" width="18" height="18"><path d="M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 16.8 6.6 19.7l1.1-6.1L3.2 9.4l6.1-.8z"/></svg><svg class="g-star" viewBox="0 0 24 24" width="18" height="18"><path d="M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 16.8 6.6 19.7l1.1-6.1L3.2 9.4l6.1-.8z"/></svg></span><span class="g-cap">例：5 つ星中 4</span></span></div>
-        <p>ライトが徐々に明るくなり、そのあとバッテリーを 5 段階の星 1〜5 で評価します。赤い点滅が速いときはテスト失敗です。充電してからやり直してください。</p></div>
+        <p>ライトが徐々に明るくなり、そのあとバッテリーを星 1〜5 の 5 段階で評価します。赤い点滅が速いときはテスト失敗です。充電してからやり直してください。</p></div>
     </article>
       <article class="g-card g-pin" id="p311" data-boards="v2">
       <div class="g-pin-head"><h4 class="g-pin-digits">3 · 1 · 1</h4><span class="g-badge is-v2">v2 のみ</span></div>

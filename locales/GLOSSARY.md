@@ -70,6 +70,7 @@ Quotes: „…“ where English has “…”.
 | Saved | Gespeichert | Short enough; "Save" button is "Speichern" |
 | Load | Laden | Shortest natural word |
 | Quick start | Schnellstart | Natural |
+| template (quick-start heading) | Vorlage | Plain word; "Presets" stays for the vendors' programs. Help link: PIN-Hilfe; own modes: Eigene Modi |
 | memory (modes) | Speicher | Forum Anduril manual |
 | afterburning | Afterburning | No native word; kept English like Turbo |
 | red moonlight | Rotes Moonlight | Moonlight stays English in forum; no source for the red variant |
@@ -135,6 +136,8 @@ Quotes: „…“ where English has “…”.
 | Programming / program | 書き込む / 書き込み | "program the light" reads as writing to it; プログラミング only in "プログラミング PIN" |
 | Clicky switch | クリックスイッチ / リバースクリッキー | katakana |
 | Decimals | dot, half-width digits, "17 W" with space | per lead's decision |
+| Seconds in sentences | 秒 (10〜20秒, {seconds} 秒); "s" stays in setting values | Same rule as ko; a bare "s" in a sentence reads like a typo |
+| One loop / own modes | 1周 / 専用モード | 1ループ was a katakana chain; 専用 says the set has its own modes |
 | Guide: PIN | PIN (title: PIN コード) | Latin letters, as on the page |
 | Guide: tail switch | テール側のクリックスイッチ（クリッキー） | Spells out where the switch is; クリッキー as hobby sites say |
 | Guide: voltage meter | 電圧メーター | Katakana ーメーター as in shop copy |
@@ -180,6 +183,8 @@ Quotes: „…“ where English has “…”.
 | punctuation | full-width in Chinese, half-width around digits/units | Spaces kept between Chinese text and numbers or Latin for readability. |
 | PIN (guide) | PIN 码 in titles, PIN kept Latin | Same as the main page; 密码 would suggest a lock. |
 | voltage meter | 电压表 | Short, what hobbyists call the battery readout. |
+| template / vendor presets (quick start) | 模板 / 厂家预设 | Template for the starter pills; 厂家预设 for the light makers' own settings. |
+| own modes (switch label) | 独立模式 | The group has its own modes instead of copying the other cell group. |
 | locator beacon | 定位信标 | 信标 is already the beacon word; 定位 says it is for finding the light. |
 | motion sensing | 运动感应 | Matches 震动感应 style on the main page. |
 | standby | 待机 | Standard. |
@@ -206,7 +211,7 @@ Quotes: «…» where English has “…”. No plurals in code: counts go after
 | Program step (step indicator) | Запись | "Программирование" is too long for the step strip at 375 px; "запись" (writing the settings) is plain and short |
 | programmer | программатор | Same word as the original Lux-RC tool on the forum |
 | preset | пресет | Hobby loan word |
-| Presets / Saved | Пресеты / Сохранённые | Short for the topbar |
+| Presets / Saved | Пресеты / Сохранённые | Short for the topbar. Dialog title «От производителей»; quick links «Пресеты производителей», «Мои сохранённые»; help link «Справка по PIN»; template heading «С чего начать»; own modes «Свои режимы» |
 | afterburning | Турбо (tile code ТБ) | No native word; Russian lights call the top mode Турбо |
 | red moonlight | Красный мунлайт (code КМ) | Мунлайт is the forum word (iXBT, fonarevka) |
 | beacon | Красный маяк (code МАЯК) | Маяк is standard; the whole word is 4 letters, clearer than a cut code |
@@ -306,11 +311,13 @@ Address: 你. Quotes: 「…」. Full-width punctuation in Chinese text; units, 
 | offline switch | 離線開關 | 离线开关 | Settings changed without the programmer |
 | tail (clicky) switch / electronic button | 尾蓋的機械開關（clicky） / 電子開關 | 尾按开关 / 电子开关 | Follows the 尾蓋 and 機械開關 / 電子開關 decisions above; 尾按 kept for reverse clicky only |
 | PIN rhythm clicks | 按的次數 | 点击 | Plain Taiwan wording, avoids 點擊 (mouse click) |
+| template / vendor presets (quick start) | 範本 / 原廠設定 | 模板 / 厂家预设 | 範本 is the Taiwan word for template |
+| own modes (switch label) | 獨立模式 | 独立模式 | The group has its own modes instead of copying the other cell group |
 
 Notes:
 - "seconds": visible text keeps "s" ("3 s 後開始閃爍") per the units decision; the screen-reader-only `program.run.announceHold` says 秒 so it is read aloud naturally.
 - `program.switch.*.verb` is 按一下 / 放開一下, so the run announcement reads "每聽到一聲嗶就按一下 / 放開一下".
-- `program.pin.oldPin` and `advanced.pin.setHint` follow the English meaning (enter the old PIN here; the new one works after this programming). The zh-Hans text says something different there and may need a check.
+- `program.pin.oldPin` and `advanced.pin.setHint` follow the English meaning (enter the old PIN here; the new one works after this programming). The zh-Hans text now follows the same meaning.
 
 ## Korean (ko)
 
@@ -358,6 +365,7 @@ Vendor preset names stay in English, like every other locale.
 | Share link | 링크 공유 | Standard |
 | frames | 프레임 ("{frames}프레임") | No plural needed |
 | Quick start names | 데일리 / 택티컬 / 은은하게 | 데일리 and 택티컬 are how Korean EDC users name these; 은은하게 says "soft, never too bright" |
+| One loop / own modes | 한 바퀴 / 전용 모드 | 루프 is jargon; 전용 says the set has its own modes |
 | PIN progress | 자리 {digit}/{digits} · 클릭 {click}/{clicks} | Works for any number and stays short on a phone |
 | Guide: tail switch | 테일 클리키 스위치 | Loanwords as in the tailcap and clicky rows |
 | Guide: voltage meter | 전압계 | Standard word for a meter |
@@ -386,6 +394,7 @@ Vendor preset names stay in English, as in de.
 | setup | configuración | Neutral |
 | Load | Cargar | Standard |
 | Quick start | Inicio rápido | Standard |
+| template (quick-start heading) | plantilla | Plain word; "Presets" stays for the vendors' programs. Help link: Ayuda con el PIN; own modes: Modos propios |
 | Share link | Compartir enlace | Neutral ("link" is LatAm-only colloquial) |
 | mode / level | modo / nivel | Hobby standard; tile code NIV |
 | afterburning | Turbo (tile code TB) | Research: Spanish manuals call the top mode Turbo; no native word |

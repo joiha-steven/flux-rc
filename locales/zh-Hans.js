@@ -4,6 +4,12 @@ export default {
   'meta.title': 'flux-rc — Lux-RC 371D / 372 编程器：BOSS 35、BOSS 70、Minion（爱好者自制）',
   'meta.description': '免费开源的编程工具，适用于装有 Lux-RC 371D、371 v2.0 或 372 v2.0 灯芯的定制手电，例如 Oveready BOSS 35/70、Future BOSS 和 Lux-RC Minion。选好模式和选项，把手电贴在屏幕上，闪烁的方块就会给手电编程。',
   'topbar.tagline': '适用于装有 Lux-RC 371D、371 v2.0 或 372 v2.0 灯芯的定制手电，例如 Oveready TorchLAB BOSS 35/70、Future BOSS 和 Lux-RC Minion。',
+  'topbar.help': 'PIN 指南',
+  'quick.title': '从模板开始',
+  'quick.hint': '先选一个，再逐个调整下面的模式。',
+  'quick.more': '更多厂家预设',
+  'quick.saved': '我保存的设置',
+  'quick.savedCount': '我保存的设置（{n}）',
   'behaviour.title': '功能设置',
   'program.dialogLabel': '给手电编程',
 
@@ -88,10 +94,10 @@ export default {
   'vendorPreset.fast-switch-timing.description': '把模式切换超时设为约 0.4 s，其他全部不变。',
 
   // Presets dialog
-  'presets.title': '预设',
+  'presets.title': '厂家预设',
   'presets.vendorHeading': '厂家预设',
   'presets.vendorHint': '这些设置录自原版编程器。载入后会替换你当前的设置。',
-  'presets.loadPreset': '载入预设 {name}',
+  'presets.loadPreset': '载入厂家预设 {name}',
   'presets.loadError': '无法载入这个预设。',
 
   // Saved dialog
@@ -169,7 +175,7 @@ export default {
   'groups.dual.use': '使用双节串联',
   'groups.dual.offCopies': '不使用。这一组沿用单节的模式。',
   'groups.offKeep': '手电里的模式保持不变。',
-  'groups.use': '使用',
+  'groups.use': '独立模式',
   'groups.cellType': '电池类型',
   'groups.cells.liIon': '2 × Li-ion',
   'groups.cells.cr123a': '2 × CR123A',
@@ -339,7 +345,7 @@ export default {
   // Program step 2: get ready
   'program.ready.title': '准备',
   'program.ready.brightness': '把屏幕亮度调到最大。',
-  'program.ready.dark': '找个暗的房间：日光或明亮的室内灯会盖过屏幕的闪光，让感光元件读不出来。',
+  'program.ready.dark': '找个暗点的房间：日光或明亮的室内灯会盖过屏幕的闪光，手电就读不到信号。',
   'program.ready.close': '把手电的镜片平贴在屏幕上，对准闪烁方块的中央。',
   'program.ready.phone': '用手机时：把手机平放在桌上，手电头朝下立在方块正中。',
   'program.ready.button': '准备好了',

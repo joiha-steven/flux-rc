@@ -4,6 +4,12 @@ export default {
   'meta.title': 'flux-rc — Lux-RC 371D / 372 寫入工具：BOSS 35、BOSS 70、Minion（玩家自製）',
   'meta.description': '免費、開源的寫入工具，適用於裝有 Lux-RC 371D、371 v2.0 或 372 v2.0 LED 模組的訂製手電筒，例如 Oveready BOSS 35/70、Future BOSS 和 Lux-RC Minion。選好模式和選項，把手電筒貼在螢幕上，閃爍的方塊就會把設定寫進燈裡。',
   'topbar.tagline': '適用於裝有 Lux-RC 371D、371 v2.0 或 372 v2.0 LED 模組的訂製手電筒，例如 Oveready TorchLAB BOSS 35/70、Future BOSS 和 Lux-RC Minion。',
+  'topbar.help': 'PIN 指南',
+  'quick.title': '從範本開始',
+  'quick.hint': '先選一個，再微調下方的各個模式。',
+  'quick.more': '更多原廠設定',
+  'quick.saved': '我儲存的設定',
+  'quick.savedCount': '我儲存的設定（{n}）',
   'behaviour.title': '功能設定',
   'program.dialogLabel': '寫入設定',
 
@@ -88,7 +94,7 @@ export default {
   'vendorPreset.fast-switch-timing.description': '把模式切換逾時設為約 0.4 s，其他都不變。',
 
   // Presets dialog
-  'presets.title': '預設組合',
+  'presets.title': '原廠設定',
   'presets.vendorHeading': '原廠設定',
   'presets.vendorHint': '這些設定錄自原版寫入工具。載入後會取代你目前的設定。',
   'presets.loadPreset': '載入原廠設定「{name}」',
@@ -169,7 +175,7 @@ export default {
   'groups.dual.use': '使用兩顆電池串聯',
   'groups.dual.offCopies': '不使用。這組沿用單顆電池的模式。',
   'groups.offKeep': '燈裡現有的模式保持不變。',
-  'groups.use': '使用',
+  'groups.use': '獨立模式',
   'groups.cellType': '電池類型',
   'groups.cells.liIon': '2 × Li-ion',
   'groups.cells.cr123a': '2 × CR123A',
@@ -339,7 +345,7 @@ export default {
   // Program step 2: get ready
   'program.ready.title': '準備',
   'program.ready.brightness': '把螢幕亮度調到最高。',
-  'program.ready.dark': '找暗一點的房間：日光或明亮的室內燈會蓋過感光元件。',
+  'program.ready.dark': '找暗一點的房間：日光或明亮的室內燈會蓋過螢幕的閃光，燈就讀不到訊號。',
   'program.ready.close': '把燈頭鏡片平貼在螢幕上，對準閃爍方塊的中央。',
   'program.ready.phone': '用手機時：把手機平放在桌上，手電筒燈頭朝下立在方塊正中央。',
   'program.ready.button': '準備好了',

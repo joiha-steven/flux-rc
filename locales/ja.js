@@ -4,6 +4,12 @@ export default {
   'meta.title': 'flux-rc — Lux-RC 371D / 372 プログラマー（BOSS 35・BOSS 70・Minion 対応、ファン製作）',
   'meta.description': 'Lux-RC 371D・371 v2.0・372 v2.0 ライトエンジンを積んだカスタムライト（Oveready BOSS 35/70、Future BOSS、Lux-RC Minion など）用の無料・オープンソースのプログラマー。モードとオプションを選び、ライトを画面に当てると、点滅する四角がライトにプログラムを書き込みます。',
   'topbar.tagline': 'Lux-RC 371D・371 v2.0・372 v2.0 ライトエンジンを積んだカスタムライト用のプログラマー。Oveready TorchLAB BOSS 35/70、Future BOSS、Lux-RC Minion など。',
+  'topbar.help': 'PIN ヘルプ',
+  'quick.title': 'テンプレートから始める',
+  'quick.hint': '1つ選んで始め、下で各モードを細かく調整できます。',
+  'quick.more': 'メーカー提供のプリセットをもっと見る',
+  'quick.saved': '保存した設定',
+  'quick.savedCount': '保存した設定（{n}）',
   'behaviour.title': '動作設定',
   'program.dialogLabel': 'ライトに書き込む',
 
@@ -88,8 +94,8 @@ export default {
   'vendorPreset.fast-switch-timing.description': '切替受付時間を約0.4 s に設定します。それ以外は変更しません。',
 
   // Presets dialog
-  'presets.title': 'プリセット',
-  'presets.vendorHeading': 'メーカープリセット',
+  'presets.title': 'メーカー提供',
+  'presets.vendorHeading': 'メーカー提供のプリセット',
   'presets.vendorHint': '純正プログラマーから記録した設定です。読み込むと、現在の設定は置き換わります。',
   'presets.loadPreset': 'プリセット「{name}」を読み込む',
   'presets.loadError': 'このプリセットを読み込めませんでした。',
@@ -169,7 +175,7 @@ export default {
   'groups.dual.use': '2セル直列を使う',
   'groups.dual.offCopies': '未使用です。1セルのモードをそのままコピーします。',
   'groups.offKeep': 'ライト側のモードはそのまま残ります。',
-  'groups.use': '使用',
+  'groups.use': '専用モード',
   'groups.cellType': 'セルの種類',
   'groups.cells.liIon': 'リチウムイオン × 2',
   'groups.cells.cr123a': 'CR123A × 2',
@@ -260,7 +266,7 @@ export default {
   // Footer, More menu and packet details
   'footer.advanced': '詳細設定{note}',
   'footer.advancedNote': '（メーカー向けの安全設定）',
-  'footer.perLoop': '1ループ {loop}',
+  'footer.perLoop': '1周 {loop}',
   'footer.fixErrors': 'エラーを直すと書き込めます',
   'footer.more': 'その他',
   'footer.save': '保存',
@@ -378,7 +384,7 @@ export default {
   'program.run.progress': '{digit}/{digits}桁目 · クリック {click}/{clicks}',
   'program.run.wait': '待機',
   'program.run.waitHint': 'PIN を入力しました。次は{next}。',
-  'program.run.startsIn': '点滅開始まで {seconds} s',
+  'program.run.startsIn': '点滅開始まで {seconds} 秒',
   'program.run.announceHold': '{cue}。点滅開始まで {seconds} 秒。',
 
   // Program step 3: the rhythm timeline (setup preview and run)
@@ -403,8 +409,8 @@ export default {
   'program.flash.alt': 'ライトに書き込む点滅する四角',
   'program.flash.announce': '{cue}。{hint}',
   'program.flash.seen': '赤色光が見えます',
-  'program.flash.tryAgain': '赤色光が見えない？やり直す',
-  'program.flash.keepHolding': '赤色光が消えるまで、そのまま当て続けてください（10〜20 s）。',
+  'program.flash.tryAgain': '赤色光が見えない場合はやり直す',
+  'program.flash.keepHolding': '赤色光が消えるまで、そのまま当て続けてください（10〜20秒）。',
   'program.flash.wentOff': '消えた',
   'program.flash.stillRed': 'まだ赤い',
   'program.success.title': '書き込み完了',
@@ -416,7 +422,7 @@ export default {
   'program.stillRed.closer': 'ライトを四角にもっと近づけて、ぴったり当てます。',
   'program.stillRed.darker': '部屋をもっと暗くします。',
   'program.stillRed.second': '2回目でうまくいくこともあります。',
-  'program.stillRed.again': 'もう一度',
+  'program.stillRed.again': 'もう一度試す',
   // Screen-reader only: joins items in spoken lists (mode picker cell names, the rhythm description).
   'a11y.listSeparator': '、',
 };
