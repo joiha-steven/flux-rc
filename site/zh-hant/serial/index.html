@@ -78,28 +78,25 @@
 </head>
 <body>
 <div id="app">
+  <!-- site-header:start -->
   <header class="topbar">
     <div class="page topbar-inner">
       <div class="brand">
         <a class="wordmark" href="/zh-hant/">flux-rc</a>
-        <!-- serial-tagline:start -->
-<p class="tagline">適用於裝有 Lux-RC 371D、371 v2.0 或 372 v2.0 LED 模組的訂製手電筒，例如 Oveready TorchLAB BOSS 35/70、Future BOSS 和 Lux-RC Minion。</p>
-<!-- serial-tagline:end -->
+      </div>
+      <div class="topbar-nav">
+        <a class="nav-link" id="btn-guide" href="/zh-hant/guide/" aria-label="PIN 指南" data-i18n-attr="aria-label:topbar.help"><span class="l" data-i18n="topbar.help">PIN 指南</span><span class="s" data-i18n="topbar.helpShort">PIN</span></a>
+        <a class="nav-link" id="btn-serial" href="/zh-hant/serial/" aria-current="page" aria-label="讀取序號" data-i18n-attr="aria-label:topbar.serial"><span class="l" data-i18n="topbar.serial">讀取序號</span><span class="s" data-i18n="topbar.serialShort">序號</span></a>
       </div>
       <div class="topbar-tools">
         <div class="menu-wrap lang-wrap">
-          <button type="button" class="btn btn-outline lang-btn" id="btn-lang" aria-label="語言" title="語言" aria-haspopup="menu" aria-expanded="false">繁中</button>
+          <button type="button" class="btn btn-outline lang-btn" id="btn-lang" aria-label="語言" title="語言" data-i18n-attr="aria-label:lang.label;title:lang.label" aria-haspopup="menu" aria-expanded="false">繁中</button>
         </div>
         <button type="button" class="btn btn-outline btn-icon" id="btn-theme" aria-label="切換成淺色主題" title="切換成淺色主題"></button>
       </div>
-      <div class="topbar-actions">
-        <a class="btn btn-outline" id="btn-program" href="/zh-hant/" aria-label="寫入" title="Program">
-          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M8 5l11 7-11 7z"/></svg>
-          <span class="btn-label">寫入</span>
-        </a>
-      </div>
     </div>
   </header>
+<!-- site-header:end -->
   <main class="page main g-main" id="main">
   <!-- serial-main:start -->
   <section class="g-hero"><h1>讀取 Lux-RC 手電筒的序號</h1><p class="g-lead">Lux-RC 手電筒可以用閃光告訴你它的序號。這個頁面幫你數：跟著閃光點按，或輸入你記下的數字。不儲存，也不上傳任何內容。</p></section>

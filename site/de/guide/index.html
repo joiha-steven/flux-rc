@@ -185,28 +185,25 @@
 </head>
 <body>
 <div id="app">
+  <!-- site-header:start -->
   <header class="topbar">
     <div class="page topbar-inner">
       <div class="brand">
         <a class="wordmark" href="/de/">flux-rc</a>
-        <!-- guide-tagline:start -->
-<p class="tagline">Programmer für Custom-Taschenlampen mit einem Lux-RC-LED-Modul 371D, 371 v2.0 oder 372 v2.0, etwa Oveready TorchLAB BOSS 35/70, Future BOSS und Lux-RC Minion.</p>
-<!-- guide-tagline:end -->
+      </div>
+      <div class="topbar-nav">
+        <a class="nav-link" id="btn-guide" href="/de/guide/" aria-current="page" aria-label="PIN-Hilfe" data-i18n-attr="aria-label:topbar.help"><span class="l" data-i18n="topbar.help">PIN-Hilfe</span><span class="s" data-i18n="topbar.helpShort">PIN</span></a>
+        <a class="nav-link" id="btn-serial" href="/de/serial/" aria-label="Seriennummer lesen" data-i18n-attr="aria-label:topbar.serial"><span class="l" data-i18n="topbar.serial">Seriennummer lesen</span><span class="s" data-i18n="topbar.serialShort">Serien-Nr.</span></a>
       </div>
       <div class="topbar-tools">
         <div class="menu-wrap lang-wrap">
-          <button type="button" class="btn btn-outline lang-btn" id="btn-lang" aria-label="Sprache" title="Sprache" aria-haspopup="menu" aria-expanded="false">DE</button>
+          <button type="button" class="btn btn-outline lang-btn" id="btn-lang" aria-label="Sprache" title="Sprache" data-i18n-attr="aria-label:lang.label;title:lang.label" aria-haspopup="menu" aria-expanded="false">DE</button>
         </div>
         <button type="button" class="btn btn-outline btn-icon" id="btn-theme" aria-label="Zum hellen Design wechseln" title="Zum hellen Design wechseln"></button>
       </div>
-      <div class="topbar-actions">
-        <a class="btn btn-outline" id="btn-program" href="/de/" aria-label="Programmieren" title="Program">
-          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M8 5l11 7-11 7z"/></svg>
-          <span class="btn-label">Programmieren</span>
-        </a>
-      </div>
     </div>
   </header>
+<!-- site-header:end -->
   <main class="page main g-main" id="main" data-board="v2">
   <!-- guide-main:start -->
   <section class="g-hero"><h1>Lux-RC 371 PIN-Codes</h1><p class="g-lead">Eine PIN gibst du ein, indem du die Lampe mit dem Schalter in der Endkappe (Clicky) ein- und ausschaltest. Lampen mit elektronischem Taster nutzen stattdessen Tastenkürzel.</p></section>

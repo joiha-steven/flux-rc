@@ -185,28 +185,25 @@
 </head>
 <body>
 <div id="app">
+  <!-- site-header:start -->
   <header class="topbar">
     <div class="page topbar-inner">
       <div class="brand">
         <a class="wordmark" href="/es/">flux-rc</a>
-        <!-- guide-tagline:start -->
-<p class="tagline">Programador para linternas custom con un módulo LED Lux-RC 371D, 371 v2.0 o 372 v2.0, como la Oveready TorchLAB BOSS 35/70, la Future BOSS y la Lux-RC Minion.</p>
-<!-- guide-tagline:end -->
+      </div>
+      <div class="topbar-nav">
+        <a class="nav-link" id="btn-guide" href="/es/guide/" aria-current="page" aria-label="Ayuda con el PIN" data-i18n-attr="aria-label:topbar.help"><span class="l" data-i18n="topbar.help">Ayuda con el PIN</span><span class="s" data-i18n="topbar.helpShort">PIN</span></a>
+        <a class="nav-link" id="btn-serial" href="/es/serial/" aria-label="Leer número de serie" data-i18n-attr="aria-label:topbar.serial"><span class="l" data-i18n="topbar.serial">Leer número de serie</span><span class="s" data-i18n="topbar.serialShort">Serie</span></a>
       </div>
       <div class="topbar-tools">
         <div class="menu-wrap lang-wrap">
-          <button type="button" class="btn btn-outline lang-btn" id="btn-lang" aria-label="Idioma" title="Idioma" aria-haspopup="menu" aria-expanded="false">ES</button>
+          <button type="button" class="btn btn-outline lang-btn" id="btn-lang" aria-label="Idioma" title="Idioma" data-i18n-attr="aria-label:lang.label;title:lang.label" aria-haspopup="menu" aria-expanded="false">ES</button>
         </div>
         <button type="button" class="btn btn-outline btn-icon" id="btn-theme" aria-label="Cambiar a tema claro" title="Cambiar a tema claro"></button>
       </div>
-      <div class="topbar-actions">
-        <a class="btn btn-outline" id="btn-program" href="/es/" aria-label="Programar" title="Program">
-          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M8 5l11 7-11 7z"/></svg>
-          <span class="btn-label">Programar</span>
-        </a>
-      </div>
     </div>
   </header>
+<!-- site-header:end -->
   <main class="page main g-main" id="main" data-board="v2">
   <!-- guide-main:start -->
   <section class="g-hero"><h1>Códigos PIN del Lux-RC 371</h1><p class="g-lead">Un PIN se marca encendiendo y apagando la linterna con el interruptor de la tapa trasera (clicky). Las linternas con botón electrónico usan atajos de botón en su lugar.</p></section>

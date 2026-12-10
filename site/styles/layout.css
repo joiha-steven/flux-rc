@@ -2,35 +2,56 @@
 :root { --page-max: 1080px; }
 @media (min-width: 1440px) { :root { --page-max: 1200px; } }
 .page { max-width: var(--page-max); margin: 0 auto; padding-left: var(--gutter); padding-right: var(--gutter); }
-/* Topbar grid. Phones (two rows): wordmark, then the language/theme pair and the Help key on the same row; the tagline
-   under them at full width. From 720 px the tagline still runs full width under the wordmark row (so it is not squeezed
-   into a narrow column); from 1200 px it sits under the wordmark and the keys use the whole height.
-   .brand is display: contents so its wordmark and tagline are placed by this grid. */
+/* Header bar, identical on the programmer, the PIN guide and the serial page (same markup, same boxes at every width, so
+   moving between pages shifts nothing): wordmark left, the PIN help / Read serial links, the language + theme pair, a hairline
+   under it. The bar is a fixed height (--tap keys plus padding). The current page's link is marked with aria-current="page".
+   Only the programmer adds the step strip (.hero, frame.css) below the hairline. */
 .topbar-inner {
+  position: relative;
   display: grid;
   grid-template-columns: minmax(min-content, 1fr) auto auto;
-  grid-template-areas: "mark tools acts" "tag tag tag";
+  grid-template-areas: "mark nav tools";
   align-items: center;
   column-gap: var(--sp-1);
   padding-top: var(--sp-2);
-  padding-bottom: var(--sp-2);
+  padding-bottom: var(--sp-1);
 }
+.topbar-inner::after { content: ""; position: absolute; left: var(--gutter); right: var(--gutter); bottom: 0; height: 1px; background: var(--hair); }
 .brand { display: contents; }
 .wordmark { grid-area: mark; white-space: nowrap; font: 600 28px/32px var(--mono); letter-spacing: 0.02em; color: var(--accent-strong); }
-.tagline { grid-area: tag; max-width: 72ch; margin-top: 4px; color: var(--muted); font-size: var(--fs-small); line-height: var(--lh-small); }
-.topbar-tools { grid-area: tools; }
 a.wordmark { position: relative; text-decoration: none; }
-a.wordmark::after { content: ""; position: absolute; inset: calc((32px - var(--tap)) / 2) 0; } /* tap area of --tap without changing the box */ /* the guide's wordmark is a link home; same box as the programmer's h1 */
-.topbar-actions { grid-area: acts; display: flex; gap: var(--sp-1); }
-@media (min-width: 720px) {
-  .topbar-inner { column-gap: var(--sp-2); padding-top: var(--sp-3); padding-bottom: var(--sp-3); }
+a.wordmark::after { content: ""; position: absolute; inset: calc((32px - var(--tap)) / 2) 0; } /* tap area of --tap without changing the box; the subpages' wordmark is a link home */
+.topbar-nav { grid-area: nav; display: flex; gap: 2px; margin-right: var(--sp-1); }
+.nav-link { position: relative; display: inline-flex; align-items: center; min-height: var(--tap); padding: 0 12px; border-radius: var(--radius-s); color: var(--text); font-size: var(--fs-small); text-decoration: none; white-space: nowrap; transition: background var(--press); }
+.nav-link:hover { background: var(--key); }
+.nav-link[aria-current="page"]::after { content: ""; position: absolute; left: 12px; right: 12px; bottom: 6px; height: 2px; border-radius: 1px; background: var(--accent-strong); }
+.nav-link .s { display: none; }
+@media (max-width: 600px) {
+  .nav-link .l { display: none; }
+  .nav-link .s { display: inline; }
+  .nav-link { padding: 0 10px; }
+  .nav-link[aria-current="page"]::after { left: 10px; right: 10px; }
+  .wordmark { font-size: 22px; }
+  .topbar-tools .lang-btn { min-width: var(--tap); }
 }
-@media (min-width: 1200px) {
-  .topbar-inner { grid-template-areas: "mark tools acts" "tag tools acts"; }
+/* Narrow phones: a smaller wordmark and tighter links keep the bar on one row in every language down to 320 px. */
+@media (max-width: 400px) {
+  .wordmark { font-size: 20px; }
+  .topbar-inner { column-gap: 4px; }
+  .topbar-nav { margin-right: 0; }
+  .nav-link { justify-content: center; min-width: var(--tap); padding: 0 6px; font-size: var(--fs-caption); }
+  .nav-link[aria-current="page"]::after { left: 6px; right: 6px; }
 }
-/* Language and theme are page settings, not actions: one joined pair of keys, set apart from the Help key.
+@media (max-width: 340px) {
+  .wordmark { font-size: 15px; letter-spacing: 0; }
+  .topbar-inner { column-gap: 2px; }
+  .nav-link { padding: 0 4px; }
+  .nav-link[aria-current="page"]::after { left: 4px; right: 4px; }
+  .topbar-tools .lang-btn { padding: 0 4px; font-size: var(--fs-caption); }
+}
+/* Language and theme are page settings, not actions: one joined pair of keys, set apart from the links.
    The pair is the menu's anchor, so the language menu drops down right-aligned under it and stays on screen on phones. */
-.topbar-tools { position: relative; display: flex; }
+.topbar-tools { grid-area: tools; position: relative; display: flex; }
 .topbar-tools .lang-wrap { position: static; display: flex; }
 .topbar-tools .btn { box-shadow: inset 0 1px 0 var(--key-hi); }
 .topbar-tools .lang-btn { display: inline-flex; align-items: center; justify-content: center; gap: 4px; min-width: 52px; padding: 0 var(--sp-1); border-radius: var(--radius-s) 0 0 var(--radius-s); font-size: var(--fs-small); white-space: nowrap; }

@@ -26,7 +26,7 @@
 
 /* Sticky board switch: stays under the top edge while the lists scroll. */
 .g-bar { position: sticky; top: 0; z-index: 5; display: flex; align-items: center; gap: var(--sp-2); padding: var(--sp-1) 0; background: var(--bg); border-bottom: 1px solid var(--line); }
-.g-bar-label { flex: none; color: var(--muted); font-size: var(--fs-small); }
+.g-bar-label { flex: none; color: var(--muted); font-size: var(--fs-small); line-height: var(--lh-small); }
 .g-bar .seg { flex: 1; max-width: 320px; }
 
 /* How to enter */
@@ -90,7 +90,3 @@
   .g-main { padding-top: calc(var(--sp-4) + var(--sp-2)); }
 }
 .g-board-body .g-muted { flex: 1 1 160px; }
-.g-bar { margin-top: calc(-1 * var(--sp-2)); }
-
-/* Guide header: same grid as the programmer's. Below 480 px the Program key is icon-only, as there is no room for its name beside the pair. */
-@media (max-width: 479px) { #btn-program .btn-label { display: none; } }

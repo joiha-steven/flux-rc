@@ -78,28 +78,25 @@
 </head>
 <body>
 <div id="app">
+  <!-- site-header:start -->
   <header class="topbar">
     <div class="page topbar-inner">
       <div class="brand">
         <a class="wordmark" href="/ru/">flux-rc</a>
-        <!-- serial-tagline:start -->
-<p class="tagline">Программатор для кастомных фонарей с модулем Lux-RC 371D, 371 v2.0 или 372 v2.0, например Oveready TorchLAB BOSS 35/70, Future BOSS и Lux-RC Minion.</p>
-<!-- serial-tagline:end -->
+      </div>
+      <div class="topbar-nav">
+        <a class="nav-link" id="btn-guide" href="/ru/guide/" aria-label="Справка по PIN" data-i18n-attr="aria-label:topbar.help"><span class="l" data-i18n="topbar.help">Справка по PIN</span><span class="s" data-i18n="topbar.helpShort">PIN</span></a>
+        <a class="nav-link" id="btn-serial" href="/ru/serial/" aria-current="page" aria-label="Серийный номер" data-i18n-attr="aria-label:topbar.serial"><span class="l" data-i18n="topbar.serial">Серийный номер</span><span class="s" data-i18n="topbar.serialShort">Серийный</span></a>
       </div>
       <div class="topbar-tools">
         <div class="menu-wrap lang-wrap">
-          <button type="button" class="btn btn-outline lang-btn" id="btn-lang" aria-label="Язык" title="Язык" aria-haspopup="menu" aria-expanded="false">RU</button>
+          <button type="button" class="btn btn-outline lang-btn" id="btn-lang" aria-label="Язык" title="Язык" data-i18n-attr="aria-label:lang.label;title:lang.label" aria-haspopup="menu" aria-expanded="false">RU</button>
         </div>
         <button type="button" class="btn btn-outline btn-icon" id="btn-theme" aria-label="Включить светлую тему" title="Включить светлую тему"></button>
       </div>
-      <div class="topbar-actions">
-        <a class="btn btn-outline" id="btn-program" href="/ru/" aria-label="Программировать" title="Program">
-          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M8 5l11 7-11 7z"/></svg>
-          <span class="btn-label">Программировать</span>
-        </a>
-      </div>
     </div>
   </header>
+<!-- site-header:end -->
   <main class="page main g-main" id="main">
   <!-- serial-main:start -->
   <section class="g-hero"><h1>Как узнать серийный номер фонаря Lux-RC</h1><p class="g-lead">Фонарь Lux-RC умеет сообщать свой серийный номер вспышками. Эта страница считает их за вас: нажимайте в такт или введите цифры, которые записали. Ничего не сохраняется и не отправляется.</p></section>

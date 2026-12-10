@@ -78,28 +78,25 @@
 </head>
 <body>
 <div id="app">
+  <!-- site-header:start -->
   <header class="topbar">
     <div class="page topbar-inner">
       <div class="brand">
         <a class="wordmark" href="/vi/">flux-rc</a>
-        <!-- serial-tagline:start -->
-<p class="tagline">Nạp mode cho đèn custom dùng module Lux-RC 371D, 371 v2.0 hoặc 372 v2.0, như Oveready TorchLAB BOSS 35/70, Future BOSS và Lux-RC Minion.</p>
-<!-- serial-tagline:end -->
+      </div>
+      <div class="topbar-nav">
+        <a class="nav-link" id="btn-guide" href="/vi/guide/" aria-label="Hướng dẫn PIN" data-i18n-attr="aria-label:topbar.help"><span class="l" data-i18n="topbar.help">Hướng dẫn PIN</span><span class="s" data-i18n="topbar.helpShort">PIN</span></a>
+        <a class="nav-link" id="btn-serial" href="/vi/serial/" aria-current="page" aria-label="Đọc serial" data-i18n-attr="aria-label:topbar.serial"><span class="l" data-i18n="topbar.serial">Đọc serial</span><span class="s" data-i18n="topbar.serialShort">Serial</span></a>
       </div>
       <div class="topbar-tools">
         <div class="menu-wrap lang-wrap">
-          <button type="button" class="btn btn-outline lang-btn" id="btn-lang" aria-label="Ngôn ngữ" title="Ngôn ngữ" aria-haspopup="menu" aria-expanded="false">VI</button>
+          <button type="button" class="btn btn-outline lang-btn" id="btn-lang" aria-label="Ngôn ngữ" title="Ngôn ngữ" data-i18n-attr="aria-label:lang.label;title:lang.label" aria-haspopup="menu" aria-expanded="false">VI</button>
         </div>
         <button type="button" class="btn btn-outline btn-icon" id="btn-theme" aria-label="Chuyển sang giao diện sáng" title="Chuyển sang giao diện sáng"></button>
       </div>
-      <div class="topbar-actions">
-        <a class="btn btn-outline" id="btn-program" href="/vi/" aria-label="Nạp" title="Program">
-          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M8 5l11 7-11 7z"/></svg>
-          <span class="btn-label">Nạp</span>
-        </a>
-      </div>
     </div>
   </header>
+<!-- site-header:end -->
   <main class="page main g-main" id="main">
   <!-- serial-main:start -->
   <section class="g-hero"><h1>Đọc số serial của đèn Lux-RC</h1><p class="g-lead">Đèn Lux-RC có thể báo số serial bằng nhịp nháy. Trang này đếm giúp bạn: bấm theo từng lần nháy, hoặc gõ các số bạn đã ghi lại. Không lưu hay gửi gì đi.</p></section>

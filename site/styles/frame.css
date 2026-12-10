@@ -1,19 +1,5 @@
-/* Programmer page frame: header nav, step strip, numbered sections on hairlines, template keys in one recessed
+/* Programmer page frame: step strip, numbered sections on hairlines, template keys in one recessed
    housing, and the collapsed "off" cell group. Colours come from tokens.css; no gradients (the dot grille is a texture on <body>). */
-
-/* Header: wordmark left, PIN help / Read serial, language + theme keys, hairline underneath. */
-.topbar-inner.topbar-main { grid-template-columns: minmax(min-content, 1fr) auto auto; grid-template-areas: "mark nav tools"; padding-top: var(--sp-2); padding-bottom: var(--sp-1); }
-.topbar-nav { grid-area: nav; display: flex; gap: 2px; margin-right: var(--sp-1); }
-.nav-link { display: inline-flex; align-items: center; min-height: var(--tap); padding: 0 12px; border-radius: var(--radius-s); color: var(--text); font-size: var(--fs-small); text-decoration: none; white-space: nowrap; transition: background var(--press); }
-.nav-link:hover { background: var(--key); }
-.nav-link .s { display: none; }
-@media (max-width: 600px) {
-  .nav-link .l { display: none; }
-  .nav-link .s { display: inline; }
-  .nav-link { padding: 0 10px; }
-  .topbar-main .wordmark { font-size: 22px; }
-  .topbar-main .lang-btn { min-width: var(--tap); }
-}
 
 /* Steps strip and the supported-lights line. */
 .hero { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px var(--sp-3); padding-top: var(--sp-1); padding-bottom: var(--sp-1); }
@@ -25,9 +11,10 @@
 .flow .on .n { background: var(--accent); border-color: var(--accent-edge); color: var(--on-accent); }
 .fits { color: var(--muted); font-size: var(--fs-small); line-height: var(--lh-small); }
 @media (max-width: 600px) {
-  .flow { flex-wrap: nowrap; }
-  .flow li { gap: 6px; font-size: var(--fs-caption); line-height: var(--lh-caption); white-space: nowrap; }
-  .flow li + li::before { width: 8px; margin: 0 6px; }
+  /* Steps wrap as whole items (never overflow, any language); the connectors would dangle at a line start, so they go. */
+  .flow { column-gap: var(--sp-2); row-gap: 4px; }
+  .flow li { gap: 6px; font-size: var(--fs-caption); line-height: var(--lh-caption); }
+  .flow li + li::before { display: none; }
   .flow .x { display: none; }
 }
 
