@@ -22,7 +22,7 @@ const $ = (id) => document.getElementById(id);
 // index.html carries English as the no-JS fallback; put the current locale's text in first.
 applyStatic();
 
-/** Reads and strips a #c= share link. Returns { config } or { error }, or null when there is none. */
+/** Reads and strips a share link (#s=, or the older #c=). Returns { config } or { error }, or null when there is none. */
 function takeShare() {
   if (!hasShare(location.hash)) return null;
   const hash = location.hash;
@@ -79,7 +79,7 @@ paint();
 // Tells the boot guard in index.html that the first render worked.
 document.documentElement.setAttribute('data-ready', '');
 
-// A config that came from a share link is saved straight away: the #c= part is already gone from
+// A config that came from a share link is saved straight away: the share part is already gone from
 // the address bar, so without this a reload would bring back the previous config.
 if (firstShare?.config) autosave(firstShare.config);
 if (firstShare?.error) showToast(t('toast.badLink'));

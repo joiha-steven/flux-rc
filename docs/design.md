@@ -374,8 +374,8 @@ Timing (manual limits in brackets):
   replaces the config with an Undo toast.
 - **Saved** dialog: list from `localStorage` (name, date), Load, Rename, Delete with confirm,
   "Save current". Long names truncate with an ellipsis. Empty state: "Nothing saved yet".
-- **Share link**: copies a URL with `#c=` + base64url JSON; opening it loads the config through
-  `normalizeConfig`; a bad link shows "This link could not be read". Clipboard failure shows the
+- **Share link**: copies a URL with `#s=` + the 22-character short code (`docs/config-model.md`);
+  older `#c=` + base64url JSON links still open. Both load the config through `normalizeConfig`; a bad link shows "This link could not be read". Clipboard failure shows the
   link in a read-only field.
 - If `localStorage` is unavailable, Saved explains it and everything else keeps working.
 
