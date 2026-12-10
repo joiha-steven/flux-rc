@@ -23,6 +23,8 @@
 .modes-section { display: grid; gap: var(--sp-2); }
 .sec-head .side { display: flex; flex-wrap: wrap; margin-left: auto; gap: 4px; }
 .sec-head .side .btn { font-size: var(--fs-small); padding: 0 12px; }
+/* Phones: the quiet keys get their own row, their text lined up with the page column. */
+@media (max-width: 639px) { .sec-head .side { flex-basis: 100%; margin-left: 0; gap: var(--sp-2); } .sec-head .side .btn { padding: 0; } }
 
 /* Template keys: one recessed housing, keys side by side. Each key shows an LED ladder, one column per mode. */
 .quick { gap: var(--sp-1); }
