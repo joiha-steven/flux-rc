@@ -14,6 +14,11 @@ The full history is in the git log.
 - Typed digits: if you wrote each round as a group (31125 31125), the page uses that to know where the serial starts.
 
 ### Changed
+- New look in both finishes: graphite with a fine dot texture in dark, warm beige in light, with a 3-step strip under the header and numbered sections.
+  "PIN help" and "Read serial" are now plain links in the header. Mode tiles show the runtime first, then power and percent, with a tuning scale and
+  a "Level" readout; stepping a level animates the number, the needle and the photo (not with reduced motion). Templates sit in one recessed housing with a
+  brightness preview for each mode. The unused cell group collapses to one line, and the footer says how long programming takes.
+- Serial reader: the digits are laid out by round (one round per row, with the repeat underlined), the tap area flashes on each tap, and the result has no box.
 - Serial reader: a repeat now needs at least three digits coming back. Two recurring digits are common in real serials (123412), so tapping 1 2 3 4 1 2 and stopping now shows 123412, not a 4-digit guess.
 - Serial reader: a "Stop and see result" key shows an answer whenever you want. One round tapped from the start of the serial
   gives "the digits you tapped" with a lookup link; a repeat that is not yet certain lists the possible starts. The page also
