@@ -203,6 +203,18 @@ export default {
   'picker.flashes.double': 'Double',
   'picker.onTime': 'On time',
   'picker.offTime': 'Off time',
+  'preview.title': 'Preview the rhythm',
+  'preview.desc.sos': 'Standard S.O.S. rhythm in Morse: three short flashes, three long flashes, three short flashes, then a pause. One cycle lasts {len}.',
+  'preview.desc.single': 'One flash of {on}, then dark for {off}. One cycle lasts {len}.',
+  'preview.desc.double': 'Two flashes of {on} with {gap} of dark between them, then dark for {off}. One cycle lasts {len}.',
+  'preview.start': 'Show it blinking',
+  'preview.startSlow': 'Show it blinking, slowed down',
+  'preview.stop': 'Stop',
+  'preview.slowTag': 'Slowed down to 1/10 speed',
+  'preview.fastNote': 'This rhythm flashes more than 3 times a second, so it is only shown slowed down to 1/10 speed.',
+  'preview.reducedNote': 'Your device asks for less motion, so nothing blinks here. The timeline above shows the rhythm.',
+  'preview.running': 'Preview running',
+  'preview.stopped': 'Preview stopped',
   'picker.quarterSecond': '1/4 s',
 
   // Behaviour cards and dialogs

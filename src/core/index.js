@@ -6,5 +6,6 @@ export { buildProgram } from './program.js';
 export { validateConfig } from './validate.js';
 export { parseSource } from './source.js';
 export { modeCode, describeMode } from './modes.js';
+export { rhythmSegments, rhythmColor, cycleMs, isFastFlashing, maxFlashesPerSecond, stateAt } from './rhythm.js';
 export { LEVELS, AFTERBURNING } from './levels.js';
 export { scales } from './scales.js';

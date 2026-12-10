@@ -5,6 +5,9 @@ The full history is in the git log.
 
 ## 2026-12-10
 
+### Added
+- Mode picker: a rhythm preview for S.O.S., the strobe, the beacon and custom signals. A timeline of one cycle is always there; a small swatch can blink in real time on request. Fast rhythms only run slowed down to 1/10 speed, and nothing blinks if your device asks for less motion.
+
 ### Changed
 - Top of the page regrouped by job: the topbar keeps only the language and theme keys and a PIN help
   link (a globe marks the language key). Presets and Saved left the topbar: a "Start from a template"

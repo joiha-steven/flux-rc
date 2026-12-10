@@ -86,3 +86,22 @@ dialog.picker[open] { animation: pick-in 160ms ease-out; }
 .danger-text { color: var(--danger); font-size: var(--fs-small); line-height: var(--lh-small); font-weight: 500; }
 .pin-row select { font-family: var(--mono); }
 .pin-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--sp-1); }
+
+/* Rhythm preview in the picker: timeline of one cycle, plus a small live swatch (never larger than 48 px). */
+.rp { display: grid; gap: var(--sp-1); padding-top: var(--sp-2); border-top: 1px solid var(--line); }
+.rp[hidden] { display: none; }
+.rp-drawing { display: grid; gap: 4px; }
+.rp-bar { position: relative; height: 28px; background: var(--well); border-radius: var(--radius-plate); box-shadow: var(--well-shade); overflow: hidden; }
+.rp-flash { position: absolute; top: 0; bottom: 0; min-width: 2px; background: var(--accent-strong); }
+.rp-ticks { position: relative; height: 4px; border-top: 1px solid var(--line); }
+.rp-tick { position: absolute; top: 0; width: 1px; height: 4px; background: var(--muted); }
+.rp-scale { display: flex; justify-content: space-between; font-size: var(--fs-caption); line-height: var(--lh-caption); color: var(--muted); font-variant-numeric: tabular-nums; }
+.rp-live { display: flex; gap: var(--sp-2); align-items: center; }
+.rp-live-body { display: grid; gap: 4px; min-width: 0; flex: 1; }
+.rp-actions { display: flex; flex-wrap: wrap; gap: var(--sp-1); align-items: center; }
+.rp-swatch { flex: none; width: 40px; height: 40px; border-radius: var(--radius-s); background: var(--well); border: 1px solid var(--well-edge); box-shadow: var(--well-shade); }
+.rp-swatch[hidden] { display: none; }
+.rp-swatch[data-on="true"][data-color="red"] { background: #d23a22; }
+.rp-swatch[data-on="true"][data-color="white"] { background: #ffe6b8; }
+.rp-slow { font-size: var(--fs-caption); line-height: var(--lh-caption); font-weight: 600; color: var(--accent-strong); }
+.rp-slow[hidden], .rp-note[hidden] { display: none; }

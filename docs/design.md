@@ -379,6 +379,33 @@ Timing (manual limits in brackets):
   link in a read-only field.
 - If `localStorage` is unavailable, Saved explains it and everything else keeps working.
 
+### Rhythm preview
+
+Choosing S.O.S., the strobe, the beacon or a custom signal keeps the picker open and shows a
+"Preview the rhythm" block above Done (`src/ui/rhythm-preview.js`; timing in `src/core/rhythm.js`).
+
+- **Timeline, always:** one cycle drawn as amber flashes on a recessed bar, like a bar code, with a
+  scale (0 to cycle length, a minor tick per second for cycles of 2 s or more). The drawing is
+  `aria-hidden`; a sentence in screen-reader text describes the same cycle.
+- **Live swatch, only on request:** a 40 x 40 px swatch (red, or warm white `#ffe6b8`; never larger
+  than about 48 px, never full screen) blinks in real time from `requestAnimationFrame`. It starts
+  only when the user presses "Show it blinking" and ends with "Stop", after 3 cycles (at least 8 s
+  and at most 30 s on screen), when the dialog closes, when the tab is hidden, or if the program
+  screen is open. It is not the programming square: no black field, no full-screen white.
+- **Photosensitivity:** a rhythm with more than 3 flashes starting inside any 1 s window (strobe,
+  64 ms on + 32 ms off, 64 ms on + 250 ms off, double flashes that exceed it) never runs at real
+  speed. Its button reads "Show it blinking, slowed down" and runs at 1/10 speed, labelled
+  "Slowed down to 1/10 speed". With `prefers-reduced-motion: reduce` there is no live swatch and no
+  button: timeline and a note only.
+- **Timing sources:** custom signal: on 64 or 250 ms, off 32, 250, 1000 or 3000 ms, "double" sends
+  each flash twice. Red beacon = red, double, 64 ms on, 3 s off. 10 Hz strobe = white, single, 64 ms
+  on, 32 ms off. S.O.S. is the standard S.O.S. rhythm of the US Coast Guard pattern in
+  46 CFR 161.013-7: short flash 1/3 s, long flash 1 s, dark 1/3 s between flashes, 2 s between
+  letters, 3 s between signals (cycle 14 s). Whether the light's firmware matches it exactly is not
+  published.
+- **Assumption:** the dark gap inside a double flash is not documented; the preview uses a gap equal
+  to the on time (`doubleFlashGap` in `src/core/rhythm.js`). Change it there if it is ever measured.
+
 ## Accessibility
 
 Tap targets at least 44 px, visible amber focus ring, labels on every control, dialogs with

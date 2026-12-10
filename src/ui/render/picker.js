@@ -5,6 +5,7 @@ import { segmented } from '../controls.js';
 import { LEVELS } from '../../core/index.js';
 import { t } from '../i18n.js';
 import { durationText, modePercent } from '../mode-text.js';
+import { rhythmPreview } from '../rhythm-preview.js';
 import { ENTRIES, entryIndex, entryMode, beam, entryName, entryDetail, entryFull } from '../modes-list.js';
 
 function signalControls(store, key, i, mode) {
@@ -77,13 +78,15 @@ function detailBar(root, bar) {
 }
 
 export function openPicker(store, key, i) {
+  const preview = rhythmPreview();
+  const BLINKING = ['sos', 'strobe', 'beacon', 'signal'];
   const title = t(`picker.title.${key}`, { n: i + 1 });
   const dlg = openDialog(title, (render, d) => {
     const mode = store.get()[key].modes[i];
     const current = entryIndex(mode);
     const pick = (index) => {
       store.update((n) => { n[key].modes[i] = entryMode(index, n[key].modes[i]); });
-      if (ENTRIES[index]?.type === 'signal') render(); else d.close();
+      if (BLINKING.includes(ENTRIES[index]?.type)) render(); else d.close();
     };
     const bar = h('div', { class: 'pick-detailbar', 'aria-hidden': 'true' });
     const levels = h('div', { class: 'pick-grid pick-levels', role: 'group', 'aria-label': t('picker.levels') }, LEVEL_INDEXES.map((x) => cell(x, current, mode, pick)));
@@ -93,14 +96,19 @@ export function openPicker(store, key, i) {
     (grids.querySelector('[aria-current="true"]') ?? grids.querySelector('.pick')).tabIndex = 0;
     arrowKeys(grids);
     detailBar(grids, bar);
+    const blinking = BLINKING.includes(mode?.type);
+    preview.setMode(blinking ? mode : null);
     return [
       grids,
       mode?.type === 'signal' && h('div', { class: 'pick-signal' }, h('h3', { class: 'card-title' }, t('picker.signal')), signalControls(store, key, i, mode),
-        h('div', { class: 'issues', 'data-issues': `${key}.modes.${i}` }),
-        h('button', { type: 'button', class: 'btn btn-primary', onclick: () => d.close() }, t('common.done'))),
+        h('div', { class: 'issues', 'data-issues': `${key}.modes.${i}` })),
+      blinking && preview.el,
+      blinking && h('button', { type: 'button', class: 'btn btn-primary', onclick: () => d.close() }, t('common.done')),
       bar,
     ];
   }, { className: 'picker', initialFocus: '.pick[tabindex="0"]' });
+  const off = store.subscribe(() => { const m = store.get()[key].modes[i]; if (BLINKING.includes(m?.type)) preview.setMode(m); });
+  dlg.addEventListener('close', () => { off(); preview.destroy(); });
   dlg.addEventListener('close', () => document.querySelector(`[data-k="${key}.modes.${i}:open"]`)?.focus());
   dlg.querySelector('[aria-current="true"]')?.scrollIntoView({ block: 'nearest' });
   return dlg;
