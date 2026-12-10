@@ -181,7 +181,7 @@ export default {
   'mode.detail.beacon': 'Langsames rotes Blinken',
   'mode.detail.signal': 'Farbe und Takt wählen',
   // Short codes on the mode tiles
-  'mode.code.level': 'LVL',
+  'mode.code.level': 'Stufe',
   'mode.code.afterburning': 'AB',
   'mode.code.moonlight': 'RM',
   'mode.code.sos': 'SOS',
@@ -236,6 +236,8 @@ export default {
   'runtime.range': '{min}–{max} {unit}',
   'runtime.about': '≈ {range}',
   'runtime.atMost': 'bis zu {range}',
+  'runtime.pre.about': 'etwa',
+  'runtime.pre.atMost': 'bis zu',
   'runtime.tooLow': 'Tage bis Wochen',
   'runtime.cellLimit': 'über dem Zellenlimit',
   'runtime.about.detail': 'Etwa {range} mit {cell}',

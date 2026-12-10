@@ -185,7 +185,7 @@ export default {
   'mode.detail.beacon': 'Slow red flash',
   'mode.detail.signal': 'Choose colour and timing',
   // Short codes on the mode tiles
-  'mode.code.level': 'LVL',
+  'mode.code.level': 'Level',
   'mode.code.afterburning': 'AB',
   'mode.code.moonlight': 'RM',
   'mode.code.sos': 'SOS',
@@ -240,6 +240,8 @@ export default {
   'runtime.range': '{min}–{max} {unit}',
   'runtime.about': '≈ {range}',
   'runtime.atMost': 'up to {range}',
+  'runtime.pre.about': 'about',
+  'runtime.pre.atMost': 'up to',
   'runtime.tooLow': 'days to weeks',
   'runtime.cellLimit': 'over cell limit',
   'runtime.about.detail': 'About {range} on {cell}',

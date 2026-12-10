@@ -182,7 +182,7 @@ export default {
   'mode.detail.beacon': 'Destello rojo lento',
   'mode.detail.signal': 'Elige color y ritmo',
   // Short codes on the mode tiles
-  'mode.code.level': 'NIV',
+  'mode.code.level': 'Nivel',
   'mode.code.afterburning': 'TB',
   'mode.code.moonlight': 'LR',
   'mode.code.sos': 'SOS',
@@ -237,6 +237,8 @@ export default {
   'runtime.range': '{min}–{max} {unit}',
   'runtime.about': '≈ {range}',
   'runtime.atMost': 'hasta {range}',
+  'runtime.pre.about': 'aprox.',
+  'runtime.pre.atMost': 'hasta',
   'runtime.tooLow': 'de días a semanas',
   'runtime.cellLimit': 'supera el límite de la celda',
   'runtime.about.detail': 'Cerca de {range} con {cell}',

@@ -235,6 +235,8 @@ export default {
   'runtime.range': '{min}–{max} {unit}',
   'runtime.about': '≈ {range}',
   'runtime.atMost': '最多 {range}',
+  'runtime.pre.about': '約',
+  'runtime.pre.atMost': '最多',
   'runtime.tooLow': '幾天到幾週',
   'runtime.cellLimit': '超出電池上限',
   'runtime.about.detail': '用 {cell} 約 {range}',
