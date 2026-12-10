@@ -26,14 +26,21 @@ async function main() {
   const program = document.getElementById('program');
   program.setAttribute('aria-label', t('serial.h1'));
   const screen = createProgramScreen(program, document.getElementById('app'));
-  const start = h('button', { type: 'button', class: 'btn btn-primary', 'data-start': '', onclick: () => screen.open(null, null, serialMode()) }, t('serial.read.start'));
-  document.getElementById('serial-app').replaceChildren(tabs({
+  const typed = textReader();
+  const start = h('button', { type: 'button', class: 'btn btn-primary', 'data-start': '', onclick: () => screen.open(null, null, serialMode(keepDigits)) }, t('serial.read.start'));
+  const view = tabs({
     label: t('serial.tabs.label'),
     items: [
       { id: 'read', label: t('serial.tab.read'), panel: h('div', { class: 'serial-read' }, h('p', {}, t('serial.read.intro')), start) },
-      { id: 'type', label: t('serial.tab.type'), panel: textReader() },
+      { id: 'type', label: t('serial.tab.type'), panel: typed.el },
     ],
-  }));
+  });
+  // Leaving the tap reader keeps what was read: the digits go into the typed tab, which is shown.
+  function keepDigits(text) {
+    typed.setDigits(text);
+    view.querySelector('[data-tab="type"]').click();
+  }
+  document.getElementById('serial-app').replaceChildren(view);
 }
 
 main().catch((error) => console.error('flux-rc: the serial page failed to start', error));

@@ -13,6 +13,11 @@ The full history is in the git log.
   or sent. Linked from "Read serial" above the modes and from the PIN guide.
 - Typed digits: if you wrote each round as a group (31125 31125), the page uses that to know where the serial starts.
 
+### Changed
+- Serial reader: a "Stop and see result" key shows an answer whenever you want. One round tapped from the start of the serial
+  gives "the digits you tapped" with a lookup link; a repeat that is not yet certain lists the possible starts. The page also
+  says how many digits it has read and about how many more it needs, and keeps your digits (in the typed tab) when you go back or close.
+
 ## 2026-12-10
 
 ### Added

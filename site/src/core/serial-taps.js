@@ -5,7 +5,9 @@ import { digitsFromTaps, digitsFromText, findSerial } from './serial-read.js';
 /** A cycle gap seen once may only be a pause of the reader (undo, a look at the status), so one start is not trusted. */
 const MIN_CYCLE_STARTS = 2;
 
-const sum = (xs) => xs.reduce((a, b) => a + b, 0);
+/** Beyond this many digits with no repeat, the taps do not look like one serial. */
+const MAX_RAW = 12;
+const MIN_RAW = 3;
 
 /**
  * What a digit stream says: { state, length?, serial?, candidates?, cycles? } with state 'collecting', 'likely',
@@ -14,6 +16,19 @@ const sum = (xs) => xs.reduce((a, b) => a + b, 0);
 export function readState(digits, { cycleStarts = [], error } = {}) {
   if (error) return { state: 'tooMany' };
   return findSerial(digits, { cycleStarts: cycleStarts.length >= MIN_CYCLE_STARTS ? cycleStarts : [] });
+}
+
+/**
+ * What to show when the reader stops: { kind: 'confirmed', result } | { kind: 'likely', length, candidates } (repeat seen, not
+ * sure) | { kind: 'raw', serial } (no repeat: the digits tapped, right if tapping began at the start of the serial) |
+ * { kind: 'inconsistent' } | { kind: 'notEnough' }.
+ */
+export function stopOutcome(digits, result) {
+  if (result.state === 'confirmed') return { kind: 'confirmed', result };
+  if (result.state === 'likely') return { kind: 'likely', length: result.length, candidates: result.candidates };
+  if (result.state === 'tooMany' || digits.length > MAX_RAW) return { kind: 'inconsistent' };
+  if (digits.length < MIN_RAW) return { kind: 'notEnough' };
+  return { kind: 'raw', serial: digits.join('') };
 }
 
 /** Typed text: the digits, the ignored characters, and the reading. No reading (null) while any character is ignored: a 0 typed for a missed digit would give a wrong result. */
@@ -38,16 +53,18 @@ function startFromGroups(result, text) {
 /** Taps are times in ms on any one clock. `now` is passed in so a timer can settle the last digit. */
 export function createTapSession() {
   let taps = [];
+  let stopped = false;
 
   function view(now) {
-    const read = digitsFromTaps(taps, now);
+    const read = digitsFromTaps(taps, now, { settle: stopped });
+    const result = readState(read.digits, read);
     return {
       taps: taps.length,
       digits: read.digits,
       pending: read.pending,
-      result: readState(read.digits, read),
-      // Taps of the dropped first run, which belong to no digit.
-      skippedTaps: taps.length - sum(read.digits) - read.pending,
+      result,
+      stopped,
+      outcome: stopped ? stopOutcome(read.digits, result) : null,
     };
   }
 
@@ -56,12 +73,16 @@ export function createTapSession() {
     tap(at) { taps.push(at); },
     /** Removes the last tap. */
     undo() { taps.pop(); },
-    /** Removes the digit being tapped, or else the last finished digit (never the dropped first run). */
+    /** Removes the digit being tapped, or else the last finished digit. */
     deleteLastDigit(now) {
       const { digits, pending } = view(now);
       const count = pending > 0 ? pending : (digits.at(-1) ?? 0);
       taps = taps.slice(0, taps.length - count);
     },
-    reset() { taps = []; },
+    reset() { taps = []; stopped = false; },
+    /** Settles the digit in progress and shows an outcome; the taps are kept. */
+    stop() { stopped = true; },
+    /** Listens for taps again; the same taps carry on. */
+    resume() { stopped = false; },
   };
 }

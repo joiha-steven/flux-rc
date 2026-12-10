@@ -15,8 +15,7 @@ function prng(seed) { // mulberry32
 const between = (rng, lo, hi) => lo + rng() * (hi - lo);
 
 /**
- * Simulated tapping. The reader joins at a random tap of a random digit (maybe mid-digit; that
- * first run is dropped by the reader), then `cycles` x length complete digits follow, then one
+ * Simulated tapping. The reader joins at a random tap of a random digit (maybe mid-digit: the first run may be too small), then `cycles` x length complete digits follow, then one
  * tap of the next digit to close the last one. Digit gaps are at least `ratio` x the flash gap: 2.5, or 3.5 in the error tests because an extra tap also shortens the next gap.
  */
 function simulate(rng, serial, { cycles = 2, cycleGap = rng() < 0.5, error = null, jitter = 0.25, startsAtDigit = false, ratio = 2.5 } = {}) {
@@ -40,7 +39,7 @@ function simulate(rng, serial, { cycles = 2, cycleGap = rng() < 0.5, error = nul
     runStart.push(times.length);
     for (let k = 0; k < run.n; k++) { if (k) at += jit(flash); times.push(at); }
   });
-  const expected = runs.slice(startsAtDigit ? 0 : 1, -1).map((r) => r.n);
+  const expected = runs.slice(0, -1).map((r) => r.n); // the first run may be a partial digit
   if (error) { // only inside the complete digits, on a run of 2+ taps
     const r = 1 + Math.floor(rng() * count);
     const pick = [...Array(count).keys()].map((k) => k + 1).filter((k) => runs[k].n >= 2);
@@ -72,10 +71,10 @@ test('repeated digits split correctly and startsAtDigit keeps the first run', ()
   const rng = prng(2);
   for (let k = 0; k < 20; k++) {
     const sim = simulate(rng, '11225', { cycles: 2, startsAtDigit: true });
-    assert.deepEqual(digitsFromTaps(sim.times, undefined, { startsAtDigit: true }).digits, sim.expected);
+    assert.deepEqual(digitsFromTaps(sim.times).digits, sim.expected);
   }
   const t = [0, 400, 1800, 2200, 3600, 4000, 5400, 5800, 7200]; // 2,2,2,2 with a one-tap tail
-  assert.deepEqual(digitsFromTaps(t, undefined, { startsAtDigit: true }).digits, [2, 2, 2, 2]);
+  assert.deepEqual(digitsFromTaps(t).digits, [2, 2, 2, 2]);
 });
 
 test('works after 2-3 completed digits', () => {
@@ -89,16 +88,15 @@ test('works after 2-3 completed digits', () => {
   }
   at += 1200;
   taps.push(at);
-  assert.deepEqual(digitsFromTaps(taps, undefined, { startsAtDigit: true }).digits, [1, 7, 3]);
-  assert.deepEqual(digitsFromTaps(taps).digits, [7, 3]);
+  assert.deepEqual(digitsFromTaps(taps).digits, [1, 7, 3]);
 });
 
 test('single flashes only: every gap is a digit gap', () => {
-  const out = digitsFromTaps([0, 1300, 2500, 3900], undefined, { startsAtDigit: true });
+  const out = digitsFromTaps([0, 1300, 2500, 3900]);
   assert.deepEqual(out.digits, [1, 1, 1]);
   assert.equal(out.pending, 1);
   assert.deepEqual(new Set(out.gaps.map((g) => g.kind)), new Set(['digit']));
-  assert.deepEqual(digitsFromTaps([0, 300, 600, 900], undefined, { startsAtDigit: true }).digits, []); // one run of 4
+  assert.deepEqual(digitsFromTaps([0, 300, 600, 900]).digits, []); // one run of 4
 });
 
 test('too few taps', () => {
@@ -111,15 +109,15 @@ test('too few taps', () => {
 test('a run over 9 taps is an error', () => {
   const taps = [...Array(12).keys()].map((k) => k * 300);
   taps.push(taps.at(-1) + 1500, taps.at(-1) + 1800);
-  const out = digitsFromTaps(taps, undefined, { startsAtDigit: true });
+  const out = digitsFromTaps(taps);
   assert.equal(out.error, 'tooMany');
   assert.equal(out.digits[0], 12);
 });
 
 test('nowMs settles the last digit after a clear pause, not before', () => {
   const taps = [0, 1200, 1500, 1800, 3000, 3300]; // 1, 3, then 2 pending
-  assert.deepEqual(digitsFromTaps(taps, 3400, { startsAtDigit: true }).digits, [1, 3]);
-  const done = digitsFromTaps(taps, 3300 + 1300, { startsAtDigit: true });
+  assert.deepEqual(digitsFromTaps(taps, 3400).digits, [1, 3]);
+  const done = digitsFromTaps(taps, 3300 + 1300);
   assert.deepEqual([done.digits, done.pending], [[1, 3, 2], 0]);
   assert.equal(digitsFromTaps([0, 300, 600], 900).pending, 3); // only flash gaps seen: short silence waits
   assert.equal(digitsFromTaps([0, 300, 600], 600 + 1500).pending, 0);
@@ -151,8 +149,11 @@ test('findSerial: collecting, likely, confirmed, mismatch', () => {
   assert.equal(findSerial([]).state, 'collecting');
   assert.equal(findSerial(d('3112')).state, 'collecting');
   assert.equal(findSerial(d('1111111111')).state, 'collecting'); // one digit repeated is never a serial
-  assert.deepEqual(findSerial(d('2531125')), { state: 'likely', length: 5 });
-  assert.deepEqual(findSerial(d('25311253112')), { state: 'likely', length: 5 }); // 11 digits: too early to confirm
+  const early = findSerial(d('2531125'));
+  assert.deepEqual([early.state, early.length, early.more], ['likely', 5, 5]);
+  assert.deepEqual(early.candidates, rotations('31125'));
+  const eleven = findSerial(d('25311253112')); // 11 digits: too early to confirm
+  assert.deepEqual([eleven.state, eleven.length, eleven.more], ['likely', 5, 1]);
   const ok = findSerial(d('253112531125'));
   assert.equal(ok.state, 'confirmed');
   assert.equal(ok.serial, null);
@@ -228,7 +229,9 @@ test('one missed or extra tap: mismatch at 2 cycles, confirmed again at 3', () =
       for (let k = 0; k < 10; k++) {
         const tag = `${serial} ${error} #${k}`;
         const two = digitsFromTaps(simulate(rng, serial, { cycles: 2, error, ratio: 3.5 }).times);
-        assert.equal(findSerial(two.digits, { cycleStarts: two.cycleStarts }).state, 'mismatch', tag);
+        // A wrong first digit that is too small looks like a partial first digit and is mended: 'likely' with the right rotations is fine.
+        const r2 = findSerial(two.digits, { cycleStarts: two.cycleStarts });
+        assert.ok(r2.state === 'mismatch' || (r2.state === 'likely' && r2.length === serial.length && r2.candidates.join() === rotations(serial).join()), `${tag} ${two.digits} ${r2.state}`);
         const sim3 = simulate(rng, serial, { cycles: 3, error, ratio: 3.5 });
         const three = digitsFromTaps(sim3.times);
         const r = findSerial(three.digits, { cycleStarts: three.cycleStarts });
@@ -265,3 +268,31 @@ test('random serials of 3-8 digits: success rate is at least 99 %', () => {
 });
 
 const MIN_PERIOD = 3;
+
+test('one round tapped from the start of the serial is kept as the digits tapped', () => {
+  let at = 0;
+  const times = [];
+  for (const n of [1, 7, 3, 1, 2, 4]) { for (let k = 0; k < n; k++) { times.push(at); at += 300; } at += 900; }
+  const out = digitsFromTaps(times, undefined, { settle: true });
+  assert.deepEqual(out.digits, [1, 7, 3, 1, 2, 4]);
+  assert.equal(findSerial(out.digits).state, 'collecting');
+});
+
+test('a too-small first digit (joined mid-digit) is mended when the stream repeats', () => {
+  // true 31125; first run 2 of the 3 flashes
+  assert.equal(findSerial(d('21125311253')).state, 'likely');
+  const ok = findSerial(d('211253112531125'));
+  assert.equal(ok.state, 'confirmed');
+  assert.deepEqual(ok.candidates, rotations('31125'));
+  // a first digit that is too large cannot be a partial digit: no repeat
+  assert.notEqual(findSerial(d('411253112531')).state, 'confirmed');
+  // only the first digit may differ
+  assert.notEqual(findSerial(d('212253112531')).state, 'confirmed');
+});
+
+test('digitsFromTaps settle: pending digit counts as done', () => {
+  const out = digitsFromTaps([0, 300, 1500, 1800, 2100], undefined, { settle: true });
+  assert.deepEqual(out.digits, [2, 3]);
+  assert.equal(out.pending, 0);
+  assert.equal(digitsFromTaps([0, 300, 1500, 1800, 2100]).pending, 3);
+});

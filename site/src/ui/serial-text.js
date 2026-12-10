@@ -4,6 +4,7 @@ import { t } from './i18n.js';
 import { readText } from '../core/serial-taps.js';
 import { resultView, statusText } from './serial-result.js';
 
+/** Returns the element and `setDigits(text)`, which fills the field (used when the tap reader closes). */
 export function textReader() {
   const id = uid('serial-text');
   const field = h('input', {
@@ -20,12 +21,13 @@ export function textReader() {
     invalid.textContent = bad.length ? t('serial.text.invalid', { chars: bad.join(' ') }) : '';
     field.toggleAttribute('aria-invalid', bad.length > 0);
     count.textContent = digits.length ? t('serial.text.count', { n: digits.length }) : '';
-    status.textContent = result && digits.length ? statusText(result, 'text') : '';
+    status.textContent = result && digits.length ? statusText(result, 'text', digits.length) : '';
     resultEl.replaceChildren(...(result?.state === 'confirmed' ? [resultView(result)] : []));
   }
 
-  return h('div', { class: 'serial-text' },
+  const el = h('div', { class: 'serial-text' },
     h('label', { class: 'field-label', for: id }, t('serial.text.label')),
     h('p', { class: 'hint', id: `${id}-hint` }, t('serial.text.hint')),
     field, invalid, count, status, resultEl);
+  return { el, setDigits(text) { field.value = text; update(); } };
 }

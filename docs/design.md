@@ -312,7 +312,15 @@ The page strings reach `t()` at runtime through `addStrings()` in `src/ui/i18n.j
   removes the digit in progress or else the last finished one, "Start over" clears. Finished digits are chips, the digit in progress
   is a faded chip of dots. A 200 ms timer settles the last digit (`digitsFromTaps(times, now)`). The status line is a polite live
   region: keep tapping, "Looks like N digits", "Done, you can stop" (plus two short beeps when sound is on), rounds don't match,
-  more than 9 flashes. The first, partly seen digit is dropped by `digitsFromTaps`.
+  more than 9 flashes. Progress wording: "Digits read: N, no repeat yet. Serials are usually 5-6 digits; seeing one twice takes about
+  12 digits", then "Looks like a N-digit serial. About K more to be sure" (K = digits still needed: max(12, 2 x length) minus read).
+- **Stop and see result** (primary button under the tap area, full width on phones, enabled from 1 digit): `session.stop()` settles
+  the digit in progress and stops listening for taps; the button turns into a quiet "Keep tapping" (`resume()`, same taps).
+  `stopOutcome` (`serial-taps.js`) picks the result: confirmed = the normal result; likely = the rotations titled "Not certain yet", each
+  with a lookup link; no repeat and 3-12 digits = "The digits you tapped" big with Copy, a lookup link and the note that it is right
+  if tapping began at the start of the serial (otherwise tap one more round); over 12 digits with no repeat (or a run over 9) =
+  "taps look inconsistent, Start over"; under 3 digits = "Not enough digits yet". Back and Close keep the taps: the settled
+  digits are put into the "Type what you wrote down" field and that tab is selected (`serialMode(onDigits)`, called on leaving the step).
 - **Cycle starts** are passed to `findSerial` only when two or more were seen (`digitsFromTaps` already requires two recurring
   long gaps): one long gap may just be the reader pausing, and would wrongly pick the start of the serial. Without them the page
   lists the candidates. The status text is written only when it changes (live region).
@@ -485,10 +493,13 @@ or typed (`digitsFromText`), then `findSerial` and `lookupUrl`. Pure, no DOM, no
   set aside. With one class only, a prior decides: median under 700 ms is flash, else digit (so
   a start of single flashes works). `nowMs` settles the last digit once the silence passes the
   midpoint between the longest flash gap and the shortest digit gap.
-- **First run is dropped** by default: the reader usually joins mid-digit. Pass
-  `{ startsAtDigit: true }` when the user starts right after a pause. A run over 9 is `tooMany`.
+- **First run is kept:** the reader may join mid-digit (or at the start of the serial), so no run is dropped. A run over 9 is
+  `tooMany`. `digitsFromTaps(..., { settle: true })` counts the digit in progress as done (used by Stop).
+- **Partial first digit:** the first run can only be equal to or smaller than the true digit (its start was missed). `findSerial`
+  takes digit[0] as digit[p] when the stream repeats with period p except that digit[0] < digit[p] (only there). With just 2 digits
+  of overlap (the weak "likely" case) this is not applied, so chance matches stay rare.
 - **findSerial:** shortest period of 3-12 that fits. Confirmed needs two full matching cycles and at least 12 digits read (a serial with an internal
-  repeat, 12312345, looks like 123 after 6 digits; "likely" may show earlier);
+  repeat, 12312345, looks like 123 after 6 digits; "likely" may show earlier, with `candidates` and `more`, the digits still needed);
   with 3+ cycles a per-position majority vote tolerates one wrong digit per three cycles. A stream
   of one repeated digit never confirms. `cycleStarts` (digits after a cycle gap) pick which rotation
   is the serial; without them `serial` is null and `candidates` lists the distinct rotations.

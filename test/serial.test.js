@@ -8,7 +8,7 @@ import en from '../site/locales/serial/en.js';
 import { LANGUAGES, serialPath } from '../site/src/ui/i18n.js';
 import { renderAll, serialFile, serialUrl, loadSerialStrings } from '../scripts/build-serial.mjs';
 import { ORIGIN } from '../scripts/build-pages.mjs';
-import { createTapSession, readState, readText } from '../site/src/core/serial-taps.js';
+import { createTapSession, readState, readText, stopOutcome } from '../site/src/core/serial-taps.js';
 import { digitsFromText } from '../site/src/core/serial-read.js';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..', 'site');
@@ -90,11 +90,11 @@ test('undo removes the last tap, delete removes the last digit or the one in pro
   const times = tapsFor([2, 3, 1, 4, 2]);
   times.forEach((at) => session.tap(at));
   const end = times.at(-1) + 3000;
-  assert.deepEqual(session.view(end).digits, [3, 1, 4, 2]); // the first run (2 taps) is dropped
+  assert.deepEqual(session.view(end).digits, [2, 3, 1, 4, 2]);
   session.undo();
-  assert.deepEqual(session.view(end).digits, [3, 1, 4, 1]);
+  assert.deepEqual(session.view(end).digits, [2, 3, 1, 4, 1]);
   session.deleteLastDigit(end);
-  assert.deepEqual(session.view(end).digits, [3, 1, 4]);
+  assert.deepEqual(session.view(end).digits, [2, 3, 1, 4]);
   session.tap(end + 1500);
   session.tap(end + 1850);
   assert.equal(session.view(end + 1900).pending, 2);
@@ -191,4 +191,55 @@ test('typed groups: a whole group that is one rotation names the serial', async 
   assert.equal(readText('173124 241731 173124').result.serial ?? null, null);
   // No grouping: the start stays unknown.
   assert.equal(readText('2417312417312417').result.serial, null);
+});
+
+/** A session that tapped `digits` and then stopped right after the last tap (nothing settled by silence). */
+function stopAfter(digits, opts) {
+  const session = createTapSession();
+  const times = tapsFor(digits, opts);
+  times.forEach((at) => session.tap(at));
+  const before = session.view(times.at(-1) + 100);
+  session.stop();
+  return { before, after: session.view(times.at(-1) + 100), session, times };
+}
+
+test('stop settles the digit in progress and resume keeps the same taps', () => {
+  const { before, after, session, times } = stopAfter([1, 7, 3, 1, 2, 4]);
+  assert.deepEqual([before.digits.length, before.pending], [5, 4]);
+  assert.deepEqual([after.digits.join(''), after.pending, after.stopped], ['173124', 0, true]);
+  session.resume();
+  const back = session.view(times.at(-1) + 100);
+  assert.deepEqual([back.digits.length, back.pending, back.stopped], [5, 4, false]);
+});
+
+test('stop after one round from the start: the digits tapped, with no repeat yet', () => {
+  assert.deepEqual(stopAfter([1, 7, 3, 1, 2, 4]).after.outcome, { kind: 'raw', serial: '173124' });
+});
+
+test('stop with a repeat but under 12 digits: the rotations as "likely"', () => {
+  const o = stopAfter([...'221136221'].map(Number)).after.outcome; // 9 digits: 221136 and 221
+  assert.equal(o.kind, 'likely');
+  assert.equal(o.length, 6);
+  assert.deepEqual([...o.candidates], ['113622', '136221', '211362', '221136', '362211', '622113']);
+});
+
+test('stop at 2.5 rounds from mid-digit: confirmed', () => {
+  // joined after 2 of the 3 flashes of the first 3
+  const o = stopAfter([...'2' + '1125' + '31125'.repeat(2)].map(Number)).after.outcome;
+  assert.equal(o.kind, 'confirmed');
+  assert.deepEqual([...o.result.candidates].sort(), ['11253', '12531', '25311', '31125', '53112']);
+});
+
+test('stop outcomes for too few, too many and inconsistent digits', () => {
+  assert.deepEqual(stopOutcome([1, 2], readState([1, 2])), { kind: 'notEnough' });
+  assert.equal(stopOutcome([1, 2, 3], readState([1, 2, 3])).kind, 'raw');
+  const long = [1, 2, 3, 4, 5, 6, 7, 8, 9, 1, 2, 3, 5];
+  assert.equal(stopOutcome(long, readState(long)).kind, 'inconsistent');
+  assert.equal(stopOutcome([1, 2, 3], { state: 'tooMany' }).kind, 'inconsistent');
+});
+
+test('reset also clears the stopped state', () => {
+  const { session, times } = stopAfter([1, 7, 3, 1]);
+  session.reset();
+  assert.equal(session.view(times.at(-1)).stopped, false);
 });

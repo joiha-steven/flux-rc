@@ -54,16 +54,15 @@ function classify(gaps) {
 }
 
 /**
- * Digits from tap timestamps (ms, any clock). The first run of taps is dropped by default because
- * the reader usually joins mid-digit; pass { startsAtDigit: true } when the first tap is known to
- * start a digit. `pending` is the tap count of the unfinished last run; it becomes a digit when a
- * later tap shows a digit gap, or when `nowMs` is given and the silence since the last tap is
- * clearly a digit gap. `cycleStarts` are digit indexes that follow a cycle gap (empty unless two
+ * Digits from tap timestamps (ms, any clock). The first run is kept even though the reader may have
+ * joined mid-digit: findSerial tolerates a first digit that is too small. `pending` is the tap count
+ * of the unfinished last run; it becomes a digit when a later tap shows a digit gap, when `nowMs`
+ * is given and the silence since the last tap is clearly a digit gap, or always with `settle`. `cycleStarts` are digit indexes that follow a cycle gap (empty unless two
  * long gaps between taps recur at one digit spacing). A run over 9 sets error 'tooMany' (the raw count stays in `digits`).
  * @returns {{ digits: number[], pending: number, gaps: { ms: number, kind: string }[],
- *   cycleStarts: number[], skipped: number, error?: 'tooMany' }}
+ *   cycleStarts: number[], error?: 'tooMany' }}
  */
-export function digitsFromTaps(timesMs, nowMs, { startsAtDigit = false } = {}) {
+export function digitsFromTaps(timesMs, nowMs, { settle = false } = {}) {
   const t = [...timesMs].sort((a, b) => a - b);
   const ms = t.slice(1).map((x, i) => x - t[i]);
   const kinds = classify(ms);
@@ -88,7 +87,10 @@ export function digitsFromTaps(timesMs, nowMs, { startsAtDigit = false } = {}) {
 
   const of = (kind) => ms.filter((_, i) => final[i] === kind);
   const [flash, digit] = ['flash', 'digit'].map(of);
-  if (nowMs != null && cur > 0) {
+  if (settle && cur > 0) {
+    runs.push(cur);
+    cur = 0;
+  } else if (nowMs != null && cur > 0) {
     const silence = nowMs - t.at(-1);
     let digitAt = Infinity;
     if (flash.length && digit.length) digitAt = gmean(Math.max(...flash), Math.min(...digit));
@@ -100,14 +102,12 @@ export function digitsFromTaps(timesMs, nowMs, { startsAtDigit = false } = {}) {
     }
   }
 
-  const skipped = startsAtDigit ? 0 : Math.min(1, runs.length);
-  const digits = runs.slice(skipped);
+  const digits = runs;
   const out = {
     digits,
     pending: cur,
     gaps: ms.map((g, i) => ({ ms: g, kind: final[i] })),
-    cycleStarts: starts.map((x) => x - skipped).filter((x) => x >= 0),
-    skipped,
+    cycleStarts: starts,
   };
   if ([...digits, cur].some((r) => r > 9)) out.error = 'tooMany';
   return out;
@@ -122,6 +122,15 @@ export function digitsFromText(text) {
     else if (!/[\s\-‐-―,.]/.test(ch) && !invalid.includes(ch)) invalid.push(ch);
   }
   return { digits, invalid };
+}
+
+/**
+ * The reader may have joined mid-digit, so the first run can only be equal to or smaller than the true digit.
+ * When it is smaller than the digit one period later, take that digit instead (the only place a difference is allowed).
+ */
+function mendFirst(d, len) {
+  if (d.length <= len || d[0] >= d[len]) return d;
+  return [d[len], ...d.slice(1)];
 }
 
 const fits = (d, len) => d.every((x, i) => i + len >= d.length || x === d[i + len]);
@@ -155,7 +164,7 @@ function serialFromStarts(pattern, starts) {
 /**
  * Find the serial in a digit stream that repeats. Shortest period of 3-12 that fits wins.
  * - collecting: not enough data yet (or the stream is one digit repeated).
- * - likely { length }: a repeat is visible but under two full matching cycles or under 12 digits.
+ * - likely { length }: a repeat is visible but under two full matching cycles or under 12 digits; `candidates` are its rotations, `more` the digits still needed.
  * - confirmed { serial, cycles, candidates, length }: serial is a string only when `cycleStarts`
  *   agree on where a cycle begins, else null. `candidates` are the distinct rotations, the
  *   serial first if known, otherwise sorted so the list does not depend on where reading began.
@@ -163,28 +172,40 @@ function serialFromStarts(pattern, starts) {
  * @param {number[]} digits
  * @param {{ cycleStarts?: number[] }} [opts]
  */
-export function findSerial(digits, { cycleStarts = [] } = {}) {
-  const n = digits.length;
-  if (digits.some((x) => !Number.isInteger(x) || x < 1 || x > 9)) return { state: 'mismatch' };
-  if (n < MIN_LEN + 2 || new Set(digits).size < 2) return { state: 'collecting' };
+export function findSerial(rawDigits, { cycleStarts = [] } = {}) {
+  const n = rawDigits.length;
+  if (rawDigits.some((x) => !Number.isInteger(x) || x < 1 || x > 9)) return { state: 'mismatch' };
+  if (n < MIN_LEN + 2 || new Set(rawDigits).size < 2) return { state: 'collecting' };
 
   for (let len = MIN_LEN; len <= MAX_LEN && n >= 2 * len; len++) {
-    if (fits(digits, len)) return n >= MIN_CONFIRM_DIGITS ? confirm(digits.slice(0, len), n, cycleStarts) : { state: 'likely', length: len };
+    const digits = mendFirst(rawDigits, len);
+    if (fits(digits, len)) return n >= MIN_CONFIRM_DIGITS ? confirm(digits.slice(0, len), n, cycleStarts) : likely(digits, len);
   }
   for (let len = MIN_LEN; len <= MAX_LEN && n >= 3 * len; len++) {
-    const pattern = vote(digits, len);
+    const pattern = vote(mendFirst(rawDigits, len), len);
     if (pattern && n >= MIN_CONFIRM_DIGITS) return confirm(pattern, n, cycleStarts);
   }
   for (let len = MIN_LEN; len <= MAX_LEN && len <= n - 2; len++) {
-    if (fits(digits, len)) return { state: 'likely', length: len };
+    // With only 2 digits of overlap, a tolerated first digit would make chance matches too likely.
+    const digits = n - len >= 3 ? mendFirst(rawDigits, len) : rawDigits;
+    if (fits(digits, len)) return likely(digits, len);
   }
   return { state: n >= MISMATCH_AFTER ? 'mismatch' : 'collecting' };
+}
+
+/** Distinct rotations of a pattern, sorted. */
+const rotationsOf = (pattern) => [...new Set(pattern.map((_, r) => pattern.map((__, k) => pattern[(r + k) % pattern.length]).join('')))].sort();
+
+/** A repeat is visible but not yet confirmed: `more` is about how many digits still make it confirmed. */
+function likely(digits, len) {
+  const pattern = digits.slice(0, len);
+  return { state: 'likely', length: len, candidates: rotationsOf(pattern), more: Math.max(1, Math.max(MIN_CONFIRM_DIGITS, 2 * len) - digits.length) };
 }
 
 function confirm(pattern, n, cycleStarts) {
   const len = pattern.length;
   const serial = serialFromStarts(pattern, cycleStarts);
-  const rotations = [...new Set(pattern.map((_, r) => pattern.map((__, k) => pattern[(r + k) % len]).join('')))].sort();
+  const rotations = rotationsOf(pattern);
   const candidates = serial ? [serial, ...rotations.filter((s) => s !== serial)] : rotations;
   return { state: 'confirmed', serial, cycles: Math.floor(n / len), candidates, length: len };
 }
