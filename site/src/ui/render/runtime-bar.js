@@ -46,7 +46,8 @@ export function runtimeBar(group, cells, redraw) {
       onchange: (e) => { saveCustomMah(group, cells, e.target.value.trim()); redraw(); },
     }),
     h('span', { class: 'runtime-unit' }, t('runtime.unit.mah')));
-  return h('div', { class: 'runtime-bar' },
+  // The picker row goes into the group head; the error and the note follow the head.
+  return [
     h('div', { class: 'runtime-row' },
       h('span', { class: 'runtime-label', 'aria-hidden': 'true' }, t('runtime.label')),
       selectField({
@@ -55,6 +56,7 @@ export function runtimeBar(group, cells, redraw) {
         onChange: (v) => { pickSize(group, cells, choice, v); redraw(); if (v === 'custom') focusMah(key); },
       }),
       custom, toggle),
-    !choice.valid && h('p', { class: 'hint runtime-err', id: `${key}-err`, role: 'status' }, t('runtime.mah.invalid', { min: MAH_RANGE.min, max: MAH_RANGE.max })),
-    note);
+    h('div', { class: 'runtime-extra' },
+      !choice.valid && h('p', { class: 'hint runtime-err', id: `${key}-err`, role: 'status' }, t('runtime.mah.invalid', { min: MAH_RANGE.min, max: MAH_RANGE.max })),
+      note)];
 }

@@ -131,10 +131,12 @@ function group(store, c, key) {
   // Off: one quiet line (battery, name, what it shares, switch) instead of a box.
   const off = !data.enabled;
   const offText = other.enabled ? t(`groups.${key}.offCopies`) : t('groups.offKeep');
+  const [runtimeRow, runtimeExtra] = off ? [] : runtimeBar(key, c.dual.cells, () => store.replace(store.get()));
   const head = h('div', { class: 'group-head' },
     h('img', { class: 'battery', src: `/assets/${g.img(c)}.webp`, alt: '', width: 80, height: 24 }),
     h('div', { class: 'group-title' }, h('h3', {}, t(`groups.${key}.title`)),
       off ? h('p', { class: 'sub' }, offText) : h('p', { class: 'sub' }, g.sub(c), g.sizes?.(c) && h('span', { class: 'sub-sizes' }, g.sizes(c)))),
+    runtimeRow,
     h('div', { class: 'group-controls' },
       key === 'dual' && data.enabled && segmented({
         key: 'dual-cells', label: t('groups.cellType'), hideLabel: true, value: data.cells,
@@ -143,7 +145,7 @@ function group(store, c, key) {
       }),
       switchRow({ key: `${key}-on`, label: t('groups.use'), aria: t(`groups.${key}.use`), checked: data.enabled, onChange: (on) => store.update((n) => { n[key].enabled = on; }) })));
   const body = off ? []
-    : [h('p', { class: 'group-note' }, t(`groups.${key}.note`)), runtimeBar(key, c.dual.cells, () => store.replace(store.get())), h('ol', { class: 'tiles' }, data.modes.map((m, i) => tile(store, key, c.dual.cells, i, m, key === 'single' || !c.single.enabled))), h('div', { class: 'return-line', 'aria-hidden': 'true' })];
+    : [h('p', { class: 'group-note' }, t(`groups.${key}.note`)), runtimeExtra, h('ol', { class: 'tiles' }, data.modes.map((m, i) => tile(store, key, c.dual.cells, i, m, key === 'single' || !c.single.enabled))), h('div', { class: 'return-line', 'aria-hidden': 'true' })];
   return h('section', { class: off ? 'group group-off' : 'group', 'aria-label': t(`groups.${key}.title`) }, head, body);
 }
 

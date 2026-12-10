@@ -202,7 +202,7 @@ One tap loads a preset with an Undo toast.
 ### Mode groups ("One cell", "Two cells in series")
 
 No frame: each group is a section on the page. The modes section is numbered `02` (Behaviour `03`), each with a hairline above.
-Header row: battery image (about 80 × 24 px), `h3` title, monospace subtitle ("1 × 3.7 V Li-ion",
+Header row: battery image (about 80 × 24 px), `h3` title, the runtime cell picker "Runtime on [cell] (i)" (from 900 px next to the title; on phones its own full-width line under it; the error and the note follow the head), monospace subtitle ("1 × 3.7 V Li-ion",
 "2 × 3.7 V Li-ion in series" or "2 × CR123A (series)"; for Li-ion a second line lists common sizes,
 "18650, 18350, 21700…", because the driver cares about the cell voltage, not the size). Right side: a switch "Own modes" (its accessible name stays "Use one cell" / "Use two cells in series"; off means the group copies the other group's modes, as the note then says) and, for two
 cells, a segmented control "2 × Li-ion" / "2 × CR123A".
@@ -290,7 +290,7 @@ Issues strip: when there are warnings or errors, a compact list directly above t
 error disables Program and the button's accessible description says why.
 
 The programming time, More and Program sit in a sticky bottom bar (a panel with a top `--line`) at every width; the
-Advanced row stays in the page flow.
+Advanced row stays in the page flow, between two hairlines with equal space (8 px) above and below.
 
 ### Sub-page generator
 

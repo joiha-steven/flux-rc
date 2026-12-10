@@ -70,7 +70,7 @@ html[data-ready] .boot-failed { display: none; }
 .option:active { transform: translateY(1px); box-shadow: inset 0 1px 0 var(--key-hi); }
 .option-text { display: grid; gap: 2px; min-width: 0; }
 /* Device label: small all-caps, set in CSS so the locale strings stay normal case. */
-.option-label { font-size: var(--fs-small); line-height: var(--lh-small); font-weight: 500; color: var(--muted); overflow-wrap: anywhere; }
+.option-label { text-wrap: balance; font-size: var(--fs-small); line-height: var(--lh-small); font-weight: 500; color: var(--muted); overflow-wrap: anywhere; }
 /* The two-column option cards leave ~82 px of text on a 320 px phone: hyphenate there instead of breaking mid-word. */
 @media (max-width: 359px) { .option-label { hyphens: auto; } }
 .option-value { display: flex; align-items: center; gap: 6px; font-weight: 500; color: var(--text); min-width: 0; }
@@ -81,7 +81,7 @@ html[data-ready] .boot-failed { display: none; }
 @media (min-width: 1024px) { .options { grid-template-columns: repeat(4, 1fr); } }
 
 /* Footer */
-.end { display: grid; gap: var(--sp-1); }
+.end { display: grid; gap: var(--sp-1); margin-bottom: calc(-1 * var(--sp-4)); } /* the About hairline closes the Advanced row: same space above and below it */
 .issues-strip { display: grid; gap: 4px; }
 .advanced-panel { display: grid; gap: var(--sp-2); padding: var(--sp-2) 0; border-top: 1px solid var(--hair); }
 .footer {
@@ -138,7 +138,8 @@ html[data-ready] .boot-failed { display: none; }
 .footer-actions .loop { flex: 1; margin-right: 0; min-width: 0; }
 
 /* About / disclaimer at the end of the page. */
-.about { border-top: 1px solid var(--hair); padding-top: var(--sp-3); max-width: 68ch; color: var(--muted); font-size: var(--fs-small); line-height: var(--lh-small); }
+.about { border-top: 1px solid var(--hair); padding-top: var(--sp-2); color: var(--muted); font-size: var(--fs-small); line-height: var(--lh-small); }
+.about > * { max-width: 68ch; }
 .about h2 { color: var(--text); font-size: var(--fs-body); line-height: var(--lh-body); font-weight: 600; margin: 0 0 var(--sp-1); }
 .about p { margin: 0 0 var(--sp-1); }
 .about p:last-child { margin-bottom: 0; }
