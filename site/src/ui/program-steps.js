@@ -72,7 +72,7 @@ export function switchStep(ctx) {
 }
 
 export function readyStep(ctx) {
-  const { readyTips, readyTitle } = ctx.mode ?? {}; // a mode (program-screen.js) can swap the screen tips and heading
+  const { readyTips, readyTitle, noSwitchTip } = ctx.mode ?? {}; // a mode (program-screen.js) can swap the screen tips and heading
   const tips = [
     ...(readyTips ?? [
       ['sun', t('program.ready.brightness')],
@@ -80,7 +80,7 @@ export function readyStep(ctx) {
       ['closer', t('program.ready.close')],
       ['phone', t('program.ready.phone'), 'tip-phone'],
     ]),
-    ['power', switchText(ctx.state.switchType, 'rest')],
+    ...(noSwitchTip ? [] : [['power', switchText(ctx.state.switchType, 'rest')]]),
   ];
   ctx.render({
     step: 2,

@@ -306,16 +306,17 @@ The page strings reach `t()` at runtime through `addStrings()` in `src/ui/i18n.j
 
 - **Intro** (static HTML): what it is and how the light shows the serial. Then two tabs (`src/ui/tabs.js`, tablist pattern with arrow keys).
 - **Read from the light**: Start opens the Program screen in serial mode (`src/ui/serial-mode.js`, see "Modes (final step)"): the
-  programmer's own switch, get-ready (serial tips), PIN and HOLD steps, then the tap reader as step 4 "Read". No GIF.
+  programmer's own switch, get-ready (serial tips; `noSwitchTip` drops the extra switch tip), PIN and HOLD steps, then the tap reader as step 4 "Read". No GIF.
 - **Tap reader** (`src/ui/serial-tap.js`; state in `src/core/serial-taps.js`, no DOM): a large tap area; a pointer press or Space/Enter
   is one tap (key repeat ignored, Space does not scroll); Backspace or "Undo last tap" removes the last tap, "Delete last digit"
   removes the digit in progress or else the last finished one, "Start over" clears. Finished digits are chips, the digit in progress
   is a faded chip of dots. A 200 ms timer settles the last digit (`digitsFromTaps(times, now)`). The status line is a polite live
   region: keep tapping, "Looks like N digits", "Done, you can stop" (plus two short beeps when sound is on), rounds don't match,
   more than 9 flashes. The first, partly seen digit is dropped by `digitsFromTaps`.
-- **Cycle starts** are passed to `findSerial` only when two or more were seen: one long gap may just be the reader pausing, and
-  would wrongly pick the start of the serial.
-- **Type what you wrote down** (`src/ui/serial-text.js`): `digitsFromText` live; ignored characters (0, letters) are listed in red.
+- **Cycle starts** are passed to `findSerial` only when two or more were seen (`digitsFromTaps` already requires two recurring
+  long gaps): one long gap may just be the reader pausing, and would wrongly pick the start of the serial. Without them the page
+  lists the candidates. The status text is written only when it changes (live region).
+- **Type what you wrote down** (`src/ui/serial-text.js`): `digitsFromText` live; ignored characters (0, letters) are listed in red and, while any is present, no status or result is shown (`readText`).
 - **Result** (`src/ui/serial-result.js`, shared by both tabs): the serial big in mono with Copy (`clipboard.js`) and "Look it up on
   Lux-RC" (`lookupUrl`, new tab, `noopener noreferrer`). With an unknown start every rotation is listed with its own link and the
   text says only the right one shows the light on Lux-RC.
@@ -478,14 +479,16 @@ or typed (`digitsFromText`), then `findSerial` and `lookupUrl`. Pure, no DOM, no
   longer than between digits. Nothing is hard-coded except one weak prior (below).
 - **Gap classes are learned from the taps:** sort the gaps by log(ms) and cut wherever the jump to
   the next is at least x1.4 (+-25 % tap jitter spreads one class over x1.67). Classes, shortest
-  first: flash, digit, long. Long gaps count as cycle gaps only if they recur at one fixed digit
-  spacing of 3-12; otherwise they are plain digit gaps. One lone very short gap (a double tap) is
+  first: flash, digit, long. Long gaps count as cycle gaps only if at least two of them, between taps,
+  recur at one fixed digit spacing of 3-12; otherwise they are plain digit gaps. The silence after
+  the last tap never counts: one reader pause plus that silence would look like two cycle starts. One lone very short gap (a double tap) is
   set aside. With one class only, a prior decides: median under 700 ms is flash, else digit (so
   a start of single flashes works). `nowMs` settles the last digit once the silence passes the
   midpoint between the longest flash gap and the shortest digit gap.
 - **First run is dropped** by default: the reader usually joins mid-digit. Pass
   `{ startsAtDigit: true }` when the user starts right after a pause. A run over 9 is `tooMany`.
-- **findSerial:** shortest period of 3-12 that fits. Confirmed needs two full matching cycles;
+- **findSerial:** shortest period of 3-12 that fits. Confirmed needs two full matching cycles and at least 12 digits read (a serial with an internal
+  repeat, 12312345, looks like 123 after 6 digits; "likely" may show earlier);
   with 3+ cycles a per-position majority vote tolerates one wrong digit per three cycles. A stream
   of one repeated digit never confirms. `cycleStarts` (digits after a cycle gap) pick which rotation
   is the serial; without them `serial` is null and `candidates` lists the distinct rotations.

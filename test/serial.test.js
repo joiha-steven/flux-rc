@@ -8,7 +8,7 @@ import en from '../site/locales/serial/en.js';
 import { LANGUAGES, serialPath } from '../site/src/ui/i18n.js';
 import { renderAll, serialFile, serialUrl, loadSerialStrings } from '../scripts/build-serial.mjs';
 import { ORIGIN } from '../scripts/build-pages.mjs';
-import { createTapSession, readState } from '../site/src/core/serial-taps.js';
+import { createTapSession, readState, readText } from '../site/src/core/serial-taps.js';
 import { digitsFromText } from '../site/src/core/serial-read.js';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..', 'site');
@@ -48,7 +48,41 @@ test('a longer pause between rounds names the serial', () => {
 });
 
 test('one cycle gap alone (a reader pause) does not name a serial', () => {
-  assert.equal(readState([3, 1, 1, 2, 5, 3, 1, 1, 2, 5], { cycleStarts: [4] }).serial, null);
+  assert.equal(readState([3, 1, 1, 2, 5, 3, 1, 1, 2, 5, 3, 1], { cycleStarts: [4] }).serial, null);
+});
+
+/** Tap `digits` with `pauses` as extra ms after the digit at that index; returns the view `silence` ms after the last tap. */
+function readWithPauses(digits, pauses, silence = 8000) {
+  const session = createTapSession();
+  let at = 0;
+  digits.forEach((d, i) => {
+    for (let k = 0; k < d; k++) { session.tap(at); at += 300; }
+    at += 700 + (pauses[i] ?? 0);
+  });
+  return session.view(at - 1000 + silence).result;
+}
+
+test('one reader pause plus the silence after tapping is not a cycle start (serial 1234, any start, any pause)', () => {
+  for (let start = 0; start < 4; start++) {
+    for (let pause = 2; pause < 8; pause++) {
+      const digits = Array.from({ length: 13 }, (_, i) => [1, 2, 3, 4][(start + i) % 4]);
+      const r = readWithPauses(digits, { [pause]: 3000 });
+      assert.equal(r.state, 'confirmed', `start ${start} pause ${pause}`);
+      assert.equal(r.serial, null, `start ${start} pause ${pause}`);
+      assert.equal(r.candidates.length, 4);
+    }
+  }
+});
+
+test('31125 with one 3 s pause lists candidates; with two real cycle gaps it names 31125', () => {
+  const digits = [...'31125'.repeat(3)].map(Number).slice(1);
+  const one = readWithPauses(digits, { 5: 3000 });
+  assert.equal(one.state, 'confirmed');
+  assert.equal(one.serial, null);
+  assert.equal(one.candidates.length, 5);
+  // Rounds end after the digit at index 3, 8 and 13 of the stream that joined after the first 3.
+  const two = readWithPauses(digits, { 3: 3000, 8: 3000, 13: 3000 });
+  assert.equal(two.serial, '31125');
 });
 
 test('undo removes the last tap, delete removes the last digit or the one in progress, reset clears', () => {
@@ -78,12 +112,21 @@ test('more than 9 taps in one digit is reported as tooMany', () => {
 
 test('typed text: "25311253112531", "31125 31125" and "3110"', () => {
   assert.equal(readState(digitsFromText('25311253112531').digits).state, 'confirmed');
-  const spaced = readState(digitsFromText('31125 31125').digits);
+  const spaced = readState(digitsFromText('31125 31125 31').digits);
   assert.equal(spaced.state, 'confirmed');
   assert.equal(spaced.length, 5);
   const bad = digitsFromText('3110');
   assert.deepEqual(bad, { digits: [3, 1, 1], invalid: ['0'] });
   assert.equal(readState(bad.digits).state, 'collecting');
+});
+
+test('typed text with an ignored character holds the result back', () => {
+  const ok = readText('25311253112531');
+  assert.equal(ok.result.state, 'confirmed');
+  const held = readText('2531 0 1253112531');
+  assert.deepEqual(held.invalid, ['0']);
+  assert.equal(held.result, null);
+  assert.equal(readText('').result.state, 'collecting');
 });
 
 test('every generated serial page is up to date (run `npm run serial`)', async () => {

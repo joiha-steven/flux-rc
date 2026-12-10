@@ -7,6 +7,7 @@ export function serialMode() {
   return {
     finalStep: tapReaderView,
     stepKeys: ['program.step.switch', 'program.step.ready', 'program.step.pin', 'serial.step.read'],
+    noSwitchTip: true, // the ready tips above already end with the wait-for-the-light tip
     readyTitle: 'serial.ready.title',
     readyTips: [['closer', t('serial.ready.away')], ['moon', t('serial.ready.dark')], ['power', t('serial.ready.wait')]],
   };

@@ -13,6 +13,8 @@ const MIN_JUMP = Math.log(1.4);
 const PRIOR_DIGIT_MS = 700;
 // Without a repeat visible, fewer digits than this cannot show a disagreement between cycles.
 const MISMATCH_AFTER = 10;
+// A serial that repeats inside itself (12312345) looks like a short one early on, so confirm only from this many digits.
+export const MIN_CONFIRM_DIGITS = 12;
 
 const median = (xs) => { const s = [...xs].sort((a, b) => a - b); return s.length ? (s[s.length >> 1] + s[(s.length - 1) >> 1]) / 2 : 0; };
 const gmean = (a, b) => Math.sqrt(a * b);
@@ -56,8 +58,8 @@ function classify(gaps) {
  * the reader usually joins mid-digit; pass { startsAtDigit: true } when the first tap is known to
  * start a digit. `pending` is the tap count of the unfinished last run; it becomes a digit when a
  * later tap shows a digit gap, or when `nowMs` is given and the silence since the last tap is
- * clearly a digit gap. `cycleStarts` are digit indexes that follow a cycle gap (empty when no
- * longer gap was found). A run over 9 sets error 'tooMany' (the raw count stays in `digits`).
+ * clearly a digit gap. `cycleStarts` are digit indexes that follow a cycle gap (empty unless two
+ * long gaps between taps recur at one digit spacing). A run over 9 sets error 'tooMany' (the raw count stays in `digits`).
  * @returns {{ digits: number[], pending: number, gaps: { ms: number, kind: string }[],
  *   cycleStarts: number[], skipped: number, error?: 'tooMany' }}
  */
@@ -76,15 +78,16 @@ export function digitsFromTaps(timesMs, nowMs, { startsAtDigit = false } = {}) {
     if (kind === 'long') longAt.push(runs.length);
   });
 
-  // Long gaps are cycle gaps only if they recur at one fixed digit spacing of 3-12.
+  // Long gaps between taps are cycle gaps only if at least two recur at one fixed digit spacing of 3-12.
+  // A single one may be the reader pausing, and the silence after the last tap never counts.
   const step = longAt[1] - longAt[0];
-  const periodic = longAt.length === 1 || (longAt.length > 1 && step >= MIN_LEN && step <= MAX_LEN
-    && longAt.every((x, k) => k === 0 || x - longAt[k - 1] === step));
+  const periodic = longAt.length >= 2 && step >= MIN_LEN && step <= MAX_LEN
+    && longAt.every((x, k) => k === 0 || x - longAt[k - 1] === step);
   const final = kinds.map((k) => (k === 'long' ? (periodic ? 'cycle' : 'digit') : k));
   const starts = periodic ? [...longAt] : [];
 
   const of = (kind) => ms.filter((_, i) => final[i] === kind);
-  const [flash, digit, cycle] = ['flash', 'digit', 'cycle'].map(of);
+  const [flash, digit] = ['flash', 'digit'].map(of);
   if (nowMs != null && cur > 0) {
     const silence = nowMs - t.at(-1);
     let digitAt = Infinity;
@@ -94,7 +97,6 @@ export function digitsFromTaps(timesMs, nowMs, { startsAtDigit = false } = {}) {
     if (silence >= digitAt) {
       runs.push(cur);
       cur = 0;
-      if (cycle.length && silence >= gmean(Math.max(...digit), Math.min(...cycle))) starts.push(runs.length);
     }
   }
 
@@ -153,7 +155,7 @@ function serialFromStarts(pattern, starts) {
 /**
  * Find the serial in a digit stream that repeats. Shortest period of 3-12 that fits wins.
  * - collecting: not enough data yet (or the stream is one digit repeated).
- * - likely { length }: a repeat is visible but under two full matching cycles.
+ * - likely { length }: a repeat is visible but under two full matching cycles or under 12 digits.
  * - confirmed { serial, cycles, candidates, length }: serial is a string only when `cycleStarts`
  *   agree on where a cycle begins, else null. `candidates` are the distinct rotations, the
  *   serial first if known, otherwise sorted so the list does not depend on where reading began.
@@ -167,11 +169,11 @@ export function findSerial(digits, { cycleStarts = [] } = {}) {
   if (n < MIN_LEN + 2 || new Set(digits).size < 2) return { state: 'collecting' };
 
   for (let len = MIN_LEN; len <= MAX_LEN && n >= 2 * len; len++) {
-    if (fits(digits, len)) return confirm(digits.slice(0, len), n, cycleStarts);
+    if (fits(digits, len)) return n >= MIN_CONFIRM_DIGITS ? confirm(digits.slice(0, len), n, cycleStarts) : { state: 'likely', length: len };
   }
   for (let len = MIN_LEN; len <= MAX_LEN && n >= 3 * len; len++) {
     const pattern = vote(digits, len);
-    if (pattern) return confirm(pattern, n, cycleStarts);
+    if (pattern && n >= MIN_CONFIRM_DIGITS) return confirm(pattern, n, cycleStarts);
   }
   for (let len = MIN_LEN; len <= MAX_LEN && len <= n - 2; len++) {
     if (fits(digits, len)) return { state: 'likely', length: len };

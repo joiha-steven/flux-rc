@@ -1,7 +1,7 @@
 // The tap reader: the last view of the Program screen in serial mode (screen.open(null, null, serialMode)). The user taps each
 // time the light flashes; serial-taps.js turns the taps into digits and a status, serial-result.js shows the outcome.
 // Space/Enter or a pointer press is one tap; Backspace or "Undo last tap" removes the last one.
-import { h } from './dom.js';
+import { h, uid } from './dom.js';
 import { t } from './i18n.js';
 import { createTapSession } from '../core/serial-taps.js';
 import { resultView, statusText } from './serial-result.js';
@@ -16,9 +16,10 @@ const own = (target) => target instanceof Element && Boolean(target.closest('but
 /** The Program screen's final step for serial mode (pass it as `mode.finalStep`). */
 export function tapReaderView(ctx) {
   const session = createTapSession();
-  const area = h('div', { class: 'serial-tap', role: 'button', tabindex: '0', 'data-tap': '', 'aria-label': t('serial.tap.area') },
+  const keysId = uid('serial-keys');
+  const area = h('div', { class: 'serial-tap', role: 'button', tabindex: '0', 'data-tap': '', 'aria-label': t('serial.tap.area'), 'aria-describedby': keysId },
     h('span', { class: 'serial-tap-title' }, t('serial.tap.area')),
-    h('span', { class: 'hint' }, t('serial.tap.areaKeys')));
+    h('span', { class: 'hint', id: keysId }, t('serial.tap.areaKeys')));
   const digitsEl = h('div', { class: 'serial-digits mono', role: 'group', 'aria-label': t('serial.digits.label') });
   const status = h('p', { class: 'serial-status', role: 'status', 'aria-live': 'polite' });
   const resultEl = h('div', { class: 'serial-result-slot' });
@@ -38,7 +39,8 @@ export function tapReaderView(ctx) {
     const chips = digits.map((d) => chip(d, 'is-done'));
     if (pending) chips.push(chip('•'.repeat(pending), 'is-pending', t('serial.digits.pending', { n: pending })));
     digitsEl.replaceChildren(...(chips.length ? chips : [h('span', { class: 'hint' }, t('serial.digits.none'))]));
-    status.textContent = statusText(result, 'tap');
+    const text = statusText(result, 'tap');
+    if (status.textContent !== text) status.textContent = text; // a live region is announced on every write
     status.dataset.state = result.state;
     const key = result.state === 'confirmed' ? `${result.serial}|${result.candidates}` : '';
     if (key !== shown) {

@@ -1,6 +1,6 @@
 // The state of one serial reading, no DOM: the taps made so far, and what they say. Built on serial-read.js.
 // docs/design.md, "Serial page".
-import { digitsFromTaps, findSerial } from './serial-read.js';
+import { digitsFromTaps, digitsFromText, findSerial } from './serial-read.js';
 
 /** A cycle gap seen once may only be a pause of the reader (undo, a look at the status), so one start is not trusted. */
 const MIN_CYCLE_STARTS = 2;
@@ -14,6 +14,12 @@ const sum = (xs) => xs.reduce((a, b) => a + b, 0);
 export function readState(digits, { cycleStarts = [], error } = {}) {
   if (error) return { state: 'tooMany' };
   return findSerial(digits, { cycleStarts: cycleStarts.length >= MIN_CYCLE_STARTS ? cycleStarts : [] });
+}
+
+/** Typed text: the digits, the ignored characters, and the reading. No reading (null) while any character is ignored: a 0 typed for a missed digit would give a wrong result. */
+export function readText(text) {
+  const { digits, invalid } = digitsFromText(text);
+  return { digits, invalid, result: invalid.length ? null : readState(digits) };
 }
 
 /** Taps are times in ms on any one clock. `now` is passed in so a timer can settle the last digit. */

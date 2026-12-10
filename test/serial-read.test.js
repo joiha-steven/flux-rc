@@ -152,7 +152,8 @@ test('findSerial: collecting, likely, confirmed, mismatch', () => {
   assert.equal(findSerial(d('3112')).state, 'collecting');
   assert.equal(findSerial(d('1111111111')).state, 'collecting'); // one digit repeated is never a serial
   assert.deepEqual(findSerial(d('2531125')), { state: 'likely', length: 5 });
-  const ok = findSerial(d('25311253112'));
+  assert.deepEqual(findSerial(d('25311253112')), { state: 'likely', length: 5 }); // 11 digits: too early to confirm
+  const ok = findSerial(d('253112531125'));
   assert.equal(ok.state, 'confirmed');
   assert.equal(ok.serial, null);
   assert.equal(ok.cycles, 2);
@@ -168,7 +169,7 @@ test('findSerial: shortest period wins and cycleStarts pick the serial', () => {
   assert.equal(r.candidates.length, 6);
   assert.equal(findSerial(d('4173124173124'), { cycleStarts: [1, 7] }).serial, '173124');
   assert.equal(findSerial(d('4173124173124'), { cycleStarts: [1, 2] }).serial, null); // starts disagree
-  assert.equal(findSerial(d('12121212121')).candidates.length, 2); // 1212 has two distinct rotations
+  assert.equal(findSerial(d('121212121212')).candidates.length, 2); // 1212 has two distinct rotations
 });
 
 test('findSerial: with 3+ cycles a majority vote survives one wrong digit', () => {
@@ -176,6 +177,24 @@ test('findSerial: with 3+ cycles a majority vote survives one wrong digit', () =
   const r = findSerial(noisy, { cycleStarts: [0, 5, 10] });
   assert.deepEqual([r.state, r.serial, r.cycles], ['confirmed', '31125', 3]);
   assert.notEqual(findSerial(d('3112531225311')).state, 'confirmed'); // 2.6 cycles: too few to vote
+});
+
+test('a serial that repeats inside itself is not confirmed before 12 digits, and never as a short form', () => {
+  for (const serial of ['12312345', '1212', '11211', ...SERIALS]) {
+    for (let start = 0; start < serial.length; start++) {
+      const stream = d(serial.repeat(4).slice(start, start + 20));
+      for (let n = 1; n < 12; n++) assert.notEqual(findSerial(stream.slice(0, n)).state, 'confirmed', `${serial} +${start} n=${n}`);
+      for (let n = 12; n <= 20; n++) { // never a wrong short form, whatever the length read so far
+        const r = findSerial(stream.slice(0, n));
+        if (r.state === 'confirmed') assert.deepEqual([...r.candidates].sort(), rotations(serial), `${serial} +${start} n=${n}`);
+      }
+      for (const n of [16, 20]) {
+        const r = findSerial(stream.slice(0, n));
+        assert.equal(r.state, 'confirmed', `${serial} +${start} n=${n}`);
+        assert.deepEqual([...r.candidates].sort(), rotations(serial), `${serial} +${start} n=${n}`);
+      }
+    }
+  }
 });
 
 test('lookupUrl encodes the serial', () => {
@@ -186,7 +205,7 @@ test('lookupUrl encodes the serial', () => {
 test('simulated taps give the right serial for real serials', () => {
   const rng = prng(4);
   for (const serial of SERIALS) {
-    for (const cycles of [2, 2.5, 3]) {
+    for (const cycles of [2.5, 3]) { // 2.5 rounds of 5 digits is the 12 digits needed to confirm
       for (const cycleGap of [false, true]) {
         for (let k = 0; k < 10; k++) {
           const sim = simulate(rng, serial, { cycles, cycleGap });
@@ -232,7 +251,7 @@ test('random serials of 3-8 digits: success rate is at least 99 %', () => {
     const internal = [...Array(len).keys()].slice(MIN_PERIOD).some((p) => len % p === 0 && [...serial].every((c, i) => c === serial[(i + p) % len]));
     if (internal || new Set(serial).size < 2) continue; // 123123 reads as 123: unresolvable by design
     total++;
-    const cycles = [2, 2.5, 3][Math.floor(rng() * 3)];
+    const cycles = Math.max([2, 2.5, 3][Math.floor(rng() * 3)], Math.ceil(12 / len)); // at least 12 digits to confirm
     const sim = simulate(rng, serial, { cycles });
     const out = digitsFromTaps(sim.times);
     const r = findSerial(out.digits, { cycleStarts: out.cycleStarts });
