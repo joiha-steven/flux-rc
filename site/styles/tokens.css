@@ -90,7 +90,7 @@
     --hair: light-dark(#cfc9bc, #343531);
     --dot: light-dark(rgb(0 0 0 / 0.07), rgb(255 255 255 / 0.045));
     --text: light-dark(#24231f, #e8e6de);
-    --muted: light-dark(#6e6a60, #a4a197);
+    --muted: light-dark(#5f5b52, #a4a197);
     --key: light-dark(#f7f5f0, #30312e);
     --key-hover: light-dark(#ffffff, #373834);
     --key-edge: light-dark(#c9c3b6, #454641);
