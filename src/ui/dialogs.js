@@ -4,9 +4,10 @@ import { openDialog } from './dialog.js';
 import { PRESETS } from '../data/presets.js';
 import { parseSource, normalizeConfig } from '../core/index.js';
 import { listSaved, addSaved, renameSaved, deleteSaved } from './storage.js';
-import { shareUrl } from './share.js';
+import { readHistory } from './history-store.js';
+import { summaryText } from './config-summary.js';
 import { showToast } from './toast.js';
-import { t } from './i18n.js';
+import { t, locale } from './i18n.js';
 
 /** Puts the number of saved setups in the "My saved setups" key; no number when there are none. */
 export function updateSavedLabel() {
@@ -43,6 +44,37 @@ const when = (t) => {
   const date = new Date(t);
   return Number.isNaN(date.getTime()) ? '' : date.toLocaleDateString(undefined, { year: 'numeric', month: 'short', day: 'numeric' });
 };
+
+const whenTime = (at) => {
+  try { return new Intl.DateTimeFormat(locale(), { dateStyle: 'medium', timeStyle: 'short' }).format(new Date(at)); } catch (error) {
+    console.warn('flux-rc: could not format a history date', error);
+    return '';
+  }
+};
+
+/** "Programmed on this device": the last configs that reached the success screen. Nothing at all when there are none. */
+function historySection(store, dlg, go, ui) {
+  const history = readHistory(localStorage);
+  if (!history.length) return null;
+  const load = (entry, index) => {
+    const before = store.get();
+    try { store.replace(normalizeConfig(entry.config)); } catch (error) {
+      console.error('flux-rc: history entry is invalid', error);
+      ui.error = t('saved.errorLoad');
+      go(`history:${index}`);
+      return;
+    }
+    dlg.close();
+    showToast(t('toast.loadedHistory'), { label: t('common.undo'), onClick: () => store.replace(before) });
+  };
+  return h('section', { class: 'history' },
+    h('h3', { class: 'card-title' }, t('history.title')),
+    h('ul', { class: 'list' }, history.map((entry, i) => h('li', { class: 'list-item' },
+      h('span', { class: 'list-title' }, whenTime(entry.at)),
+      h('span', { class: 'list-sub history-summary' }, summaryText(entry.config)),
+      h('div', { class: 'list-actions' }, h('button', { type: 'button', class: 'btn btn-small', 'data-k': `history:${i}`,
+        'aria-label': t('history.load', { date: whenTime(entry.at) }), onclick: () => load(entry, i) }, t('common.load')))))));
+}
 
 export function openSaved(store) {
   const ui = { renaming: null, renameValue: null, deleting: null, error: '', name: '' };
@@ -118,22 +150,10 @@ export function openSaved(store) {
         h('button', { type: 'submit', class: 'btn btn-primary', 'data-k': 'save' }, t('saved.saveCurrent'))),
       ui.error && h('p', { class: 'form-error', id: 'saved-error', role: 'alert' }, ui.error),
       items.length ? h('ul', { class: 'list' }, items.map(itemRow)) : h('p', { class: 'note' }, t('saved.empty')),
+      historySection(store, dlg, go, ui),
     ];
   }, { initialFocus: '#save-name' });
   dlg.addEventListener('close', updateSavedLabel);
 }
 
-/** Clipboard first; if it fails, show the link in a read-only field. */
-export async function shareLink(config) {
-  const url = shareUrl(config);
-  try {
-    await navigator.clipboard.writeText(url);
-    showToast(t('toast.linkCopied'));
-  } catch (error) {
-    console.warn('flux-rc: clipboard unavailable', error);
-    openDialog(t('share.title'), () => {
-      const field = h('input', { type: 'text', class: 'readonly-link', readOnly: true, value: url, 'aria-label': t('share.field'), onfocus: (e) => e.target.select() });
-      return [h('p', { class: 'hint' }, t('share.hint')), field];
-    }, { initialFocus: 'input' });
-  }
-}
+export { shareLink } from './share-dialog.js';

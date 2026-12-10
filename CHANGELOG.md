@@ -6,6 +6,11 @@ The full history is in the git log.
 ## 2026-12-10
 
 ### Added
+- Share link dialog: a QR code of the link (scan it to open the setup on a phone) and a Print card button. The card is a one-page
+  printout of the setup (modes with power and runtime, behaviour, advanced settings, the QR); the PIN is only printed if you tick
+  "Include PIN". The dialog now always opens and copies the link.
+- Saved dialog: "Programmed on this device" lists the last 10 setups that were programmed successfully, with a Load button. It is
+  kept in this browser only.
 - Mode picker: a rhythm preview for S.O.S., the strobe, the beacon and custom signals. A timeline of one cycle is always there; a small swatch can blink in real time on request. Fast rhythms only run slowed down to 1/10 speed, and nothing blinks if your device asks for less motion.
 - Runtime estimate on each brightness mode: a quiet "about 2-4.5 h" line on the tile and in the mode picker, for the cell
   you choose above the tiles (18350, 18500, 18650, 21700, CR123A or your own mAh, remembered in this browser only). It is a

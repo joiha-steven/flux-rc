@@ -1,0 +1,28 @@
+/* Printable setup card (src/ui/print-card.js). The card exists only while printing; it is black on white
+   whatever the theme, and nothing else on the page prints. */
+.print-card { display: none; }
+
+@media print {
+  @page { margin: 14mm; }
+  html, body { background: #fff !important; color: #000 !important; color-scheme: light; }
+  body > *:not(.print-card) { display: none !important; }
+  .print-card { display: block; max-width: 180mm; margin: 0 auto; font: 11pt/1.4 var(--font); color: #000; background: #fff; }
+  .print-card header { display: flex; justify-content: space-between; align-items: baseline; padding-bottom: 3mm; border-bottom: 0.5mm solid #000; }
+  .pc-mark { font-size: 20pt; font-weight: 700; letter-spacing: -0.01em; }
+  .pc-date { font-size: 10pt; }
+  .pc-group { margin-top: 6mm; break-inside: avoid; }
+  .pc-group h2 { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 3mm; font-size: 13pt; margin: 0 0 1mm; }
+  .pc-sub { font-size: 10pt; font-weight: 400; }
+  .pc-group ol { list-style: none; margin: 0; padding: 0; }
+  .pc-group li { display: grid; grid-template-columns: 6mm minmax(0, 1fr) auto auto; gap: 0 4mm; padding: 1mm 0; border-bottom: 0.2mm solid #999; break-inside: avoid; }
+  .pc-n { font-weight: 700; }
+  .pc-detail, .pc-run { text-align: right; white-space: nowrap; }
+  .pc-note { font-size: 9pt; margin: 1.5mm 0 0; }
+  .pc-settings { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 1mm 6mm; margin: 6mm 0 0; padding-top: 3mm; border-top: 0.5mm solid #000; break-inside: avoid; }
+  .pc-settings dt { font-weight: 700; }
+  .pc-settings dd { margin: 0; }
+  .print-card footer { margin-top: 8mm; display: grid; justify-items: start; gap: 1.5mm; break-inside: avoid; }
+  .print-card .qr { width: 40mm; height: 40mm; border: 0.2mm solid #000; }
+  .pc-hint, .pc-link { margin: 0; font-size: 9pt; }
+  .pc-link { font-family: ui-monospace, Menlo, monospace; overflow-wrap: anywhere; }
+}

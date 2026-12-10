@@ -374,9 +374,22 @@ Timing (manual limits in brackets):
   replaces the config with an Undo toast.
 - **Saved** dialog: list from `localStorage` (name, date), Load, Rename, Delete with confirm,
   "Save current". Long names truncate with an ellipsis. Empty state: "Nothing saved yet".
-- **Share link**: copies a URL with `#s=` + the 22-character short code (`docs/config-model.md`);
-  older `#c=` + base64url JSON links still open. Both load the config through `normalizeConfig`; a bad link shows "This link could not be read". Clipboard failure shows the
-  link in a read-only field.
+- **Share link**: opens a dialog (and tries to copy at once): the link in a read-only field with a Copy button, then below it the
+  QR code of the link and "Scan to open this setup on your phone". The QR is an inline SVG (`src/ui/qr-svg.js`, encoder in
+  `docs/qr.md`) with a 4-module quiet zone, black on its own white plate in both themes, 164 px (4 px per module). The link is a URL with `#s=` + the 22-character short code (`docs/config-model.md`);
+  older `#c=` + base64url JSON links still open. Both load the config through `normalizeConfig`; a bad link shows "This link could not be read". If the clipboard is blocked the
+  link stays selectable in the field for a manual copy.
+- **Print card** (button in the Share dialog): builds a card (`src/ui/print-card.js`), appends it to the body, calls
+  `window.print()` and removes it on `afterprint`. `styles/print.css` hides everything else on the page and prints black on
+  white in any theme, A4 and Letter, one page: wordmark and date, each enabled group (cell type) with its modes in order
+  (number, name, "% · W", the runtime text of the cell chosen on the page; blinking modes by name only), memory, protection,
+  stretch, advanced settings that are not "keep", then the QR with its hint and the link text. An "Include PIN" checkbox
+  (off by default, shown only when a PIN is set) adds the PIN line; the link and QR always carry the config as it is.
+- **Programmed on this device** (Saved dialog, below the saved list): when the Program screen reaches its success view
+  (the user confirmed the red went off; not when it is aborted or still red) the config is stored in `flux-rc:history` as
+  `{ at, config }`, newest first, at most 10, skipped when identical to the newest (`src/ui/history-store.js`). Each row shows
+  date and time in the page language, a one-line summary ("One cell: 6, 14, 21, 28 · Two cells: ...") and Load (with the Undo
+  toast). With no entries the section is hidden.
 - If `localStorage` is unavailable, Saved explains it and everything else keeps working.
 
 ### Rhythm preview

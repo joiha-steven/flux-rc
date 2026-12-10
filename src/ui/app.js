@@ -60,7 +60,7 @@ mountAdvanced($('advanced-body'), store);
 mountFooter({
   footer: $('footer'), strip: $('issues-strip'), panel: $('advanced-body'), store,
   actions: {
-    program: () => { const d = derive(store.get()); if (d.canProgram) screen.open(d.program); },
+    program: () => { const d = derive(store.get()); if (d.canProgram) screen.open(d.program, store.get()); },
     save: () => openSaved(store),
     share: () => shareLink(store.get()),
     download: () => { const d = derive(store.get()); if (d.program) downloadGif(d.program); },

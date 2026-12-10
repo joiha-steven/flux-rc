@@ -75,6 +75,7 @@ test('every computed key used under src/ exists in locales/en.js for all its val
     'picker.title.${key}': ['picker.title.single', 'picker.title.dual'],
     'behaviour.${area}.${value}': ['none', 'standard', 'hybrid'].map((v) => `behaviour.memory.${v}`).concat(['keep', 'off', 'set'].map((v) => `behaviour.bounce.${v}`)),
     'behaviour.${area}.${value}.desc': ['none', 'standard', 'hybrid'].map((v) => `behaviour.memory.${v}.desc`).concat(['keep', 'off', 'set'].map((v) => `behaviour.bounce.${v}.desc`)),
+    'behaviour.memory.${config.memory}': ['none', 'standard', 'hybrid'].map((v) => `behaviour.memory.${v}`),
     'behaviour.${area}.on.desc': ['behaviour.protection.on.desc', 'behaviour.stretch.on.desc'],
     'behaviour.${area}.off.desc': ['behaviour.protection.off.desc', 'behaviour.stretch.off.desc'],
     'field.${FIELD_IDS[i]}': FIELD_IDS.map((id) => `field.${id}`),
