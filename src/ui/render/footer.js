@@ -1,5 +1,5 @@
 // Footer: Advanced toggle (left); loop time, More menu and Program (right).
-// Issues strip above it. Below 1200 px the right side becomes a sticky bottom bar (CSS).
+// Issues strip above it. The right side is a sticky bottom bar at every width (CSS).
 import { h, keepFocus } from '../dom.js';
 import { derive } from '../derive.js';
 import { issueNode, issueText } from '../issues.js';

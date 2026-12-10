@@ -4,10 +4,6 @@ export default {
   'meta.title': 'flux-rc — Lux-RC 371D / 372 寫入工具：BOSS 35、BOSS 70、Minion（玩家自製）',
   'meta.description': '免費、開源的寫入工具，適用於裝有 Lux-RC 371D、371 v2.0 或 372 v2.0 LED 模組的訂製手電筒，例如 Oveready BOSS 35/70、Future BOSS 和 Lux-RC Minion。選好模式和選項，把手電筒貼在螢幕上，閃爍的方塊就會把設定寫進燈裡。',
   'topbar.tagline': '適用於裝有 Lux-RC 371D、371 v2.0 或 372 v2.0 LED 模組的訂製手電筒，例如 Oveready TorchLAB BOSS 35/70、Future BOSS 和 Lux-RC Minion。',
-  'topbar.presets': '預設組合',
-  'topbar.saved': '已儲存',
-  'topbar.guide': 'PIN 指南',
-  'quick.label': '快速開始',
   'behaviour.title': '功能設定',
   'program.dialogLabel': '寫入設定',
 
@@ -93,8 +89,6 @@ export default {
 
   // Presets dialog
   'presets.title': '預設組合',
-  'presets.quickHeading': '快速開始',
-  'presets.loadQuick': '載入快速開始「{name}」',
   'presets.vendorHeading': '原廠設定',
   'presets.vendorHint': '這些設定錄自原版寫入工具。載入後會取代你目前的設定。',
   'presets.loadPreset': '載入原廠設定「{name}」',

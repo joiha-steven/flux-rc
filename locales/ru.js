@@ -5,10 +5,6 @@ export default {
   'meta.title': 'flux-rc — программатор Lux-RC 371D / 372 для BOSS 35, BOSS 70 и Minion (фанатский проект)',
   'meta.description': 'Бесплатный программатор с открытым кодом для кастомных фонарей со светодиодным модулем Lux-RC 371D, 371 v2.0 или 372 v2.0, например Oveready BOSS 35/70, Future BOSS и Lux-RC Minion. Выберите режимы и опции, приложите фонарь к экрану — мигающий квадрат его запрограммирует.',
   'topbar.tagline': 'Программатор для кастомных фонарей с модулем Lux-RC 371D, 371 v2.0 или 372 v2.0, например Oveready TorchLAB BOSS 35/70, Future BOSS и Lux-RC Minion.',
-  'topbar.presets': 'Пресеты',
-  'topbar.saved': 'Сохранённые',
-  'topbar.guide': 'PIN-коды',
-  'quick.label': 'Быстрый старт',
   'behaviour.title': 'Настройки',
   'program.dialogLabel': 'Программирование фонаря',
 
@@ -94,8 +90,6 @@ export default {
 
   // Presets dialog
   'presets.title': 'Пресеты',
-  'presets.quickHeading': 'Быстрый старт',
-  'presets.loadQuick': 'Загрузить быстрый старт: {name}',
   'presets.vendorHeading': 'Пресеты производителей',
   'presets.vendorHint': 'Настройки, записанные с оригинального программатора. Загрузка пресета заменит текущие настройки.',
   'presets.loadPreset': 'Загрузить пресет: {name}',

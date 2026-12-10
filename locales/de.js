@@ -5,10 +5,6 @@ export default {
   'meta.title': 'flux-rc — Programmer für Lux-RC 371D / 372: BOSS 35, BOSS 70, Minion (Fanprojekt)',
   'meta.description': 'Kostenloser Open-Source-Programmer für Custom-Taschenlampen mit einem Lux-RC-LED-Modul 371D, 371 v2.0 oder 372 v2.0, etwa Oveready BOSS 35/70, Future BOSS und Lux-RC Minion. Wähl Modi und Optionen, halt die Lampe an den Bildschirm, und das blinkende Quadrat programmiert sie.',
   'topbar.tagline': 'Programmer für Custom-Taschenlampen mit einem Lux-RC-LED-Modul 371D, 371 v2.0 oder 372 v2.0, etwa Oveready TorchLAB BOSS 35/70, Future BOSS und Lux-RC Minion.',
-  'topbar.presets': 'Presets',
-  'topbar.saved': 'Gespeichert',
-  'topbar.guide': 'PIN-Anleitung',
-  'quick.label': 'Schnellstart',
   'behaviour.title': 'Verhalten',
   'program.dialogLabel': 'Lampe programmieren',
 
@@ -94,8 +90,6 @@ export default {
 
   // Presets dialog
   'presets.title': 'Presets',
-  'presets.quickHeading': 'Schnellstart',
-  'presets.loadQuick': 'Schnellstart {name} laden',
   'presets.vendorHeading': 'Hersteller-Presets',
   'presets.vendorHint': 'Einstellungen, aufgezeichnet vom originalen Programmer. Beim Laden werden deine aktuellen Einstellungen ersetzt.',
   'presets.loadPreset': 'Preset {name} laden',

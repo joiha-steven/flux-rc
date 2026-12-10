@@ -93,23 +93,23 @@ with its own `lang`). Each language has its own page (`/`, `/vi/`, `/de/`, `/ja/
 `flux-rc:lang` and goes to that page, keeping the query and `#hash`; the autosaved config survives.
 On `/` only, an inline script in `index.html` sends visitors to their stored or browser language. Keyboard: Enter, Space or ArrowDown opens; arrows, Home, End move; Escape closes
 and returns focus; Tab and outside clicks close. The language key and the theme button form one joined pair
-(`.topbar-tools`), set apart from Presets and Saved; the menu drops down right-aligned under the pair
+(`.topbar-tools`), set apart from the Help key; a globe icon before the short label marks it as the language switch; the menu drops down right-aligned under the pair
 so it stays on screen on phones.
 
 ### PIN guide links
 
 Two plain `<a href>` links lead to the PIN guide in the page's own language (`guidePath(code)` in
-`src/ui/i18n.js`: `/guide/`, `/vi/guide/`, ...). The top-bar one (`#btn-guide`, `topbar.guide`) is an outline key
-with a book icon and the same label rule as Presets and Saved; `scripts/build-pages.mjs` sets its static `href` per
+`src/ui/i18n.js`: `/guide/`, `/vi/guide/`, ...). The top-bar one (`#btn-guide`, `topbar.help`, "PIN help") is an outline key
+with a book icon (icon only below 480 px, name kept in `aria-label` and `title`); `scripts/build-pages.mjs` sets its static `href` per
 language page, so it is right without JS. The other is a quiet line in the Program dialog's step 3, under the tailcap
 link (`program.pin.guideLink`, `.link-button` style, href from `guidePath(locale())`).
 
 ### Topbar layout
 
-Below 720 px the topbar has three rows: the wordmark with the language/theme pair, the tagline at
-full width, then Presets and Saved as two equal labelled keys with the PIN guide link on a full-width row
-under them. From 720 px it is one row: wordmark over tagline, then the pair, then Presets, Saved and PIN guide. Both are one grid in `styles/layout.css`
-(`.brand` is `display: contents`). Logic: `src/ui/language-menu.js`, `src/ui/i18n.js`. Ja, zh-Hans, zh-Hant and ko
+The topbar is at most two rows on phones: the wordmark with the language/theme pair and the Help key, then the tagline at
+full width. From 720 px the tagline still runs full width under that row (it is not squeezed into a narrow column);
+from 1200 px it sits under the wordmark and the keys use the whole height. One grid in `styles/layout.css`
+(`.brand` is `display: contents`; the wordmark column is `minmax(min-content, 1fr)` so the keys never overlap it). Logic: `src/ui/language-menu.js`, `src/ui/i18n.js`. Ja, zh-Hans, zh-Hant and ko
 use system CJK fonts after Plum Sans (`styles/tokens.css`); Russian uses the bundled Plum Cyrillic subsets
 (`styles/fonts.css`, downloaded only when Cyrillic text is on the page).
 
@@ -161,9 +161,11 @@ portrait; use `object-fit: cover` with `object-position: center 65%` so the lit 
 
 | Width | Layout |
 |-------|--------|
-| < 768 px (phone) | Mode tiles 2 × 2, option cards 2 × 2, sticky bottom bar with loop time and Program. |
-| 768–1199 px (tablet) | Desktop layout, four tiles per row, slightly smaller tiles. Sticky bottom bar. |
-| ≥ 1200 px (desktop) | As the reference: four tiles per row with arrows, footer bar at the end of the page (not sticky). |
+| < 768 px (phone) | Mode tiles 2 × 2, option cards 2 × 2. |
+| 768–1199 px (tablet) | Desktop layout, four tiles per row, slightly smaller tiles. |
+| ≥ 1200 px (desktop) | As the reference: four tiles per row with arrows. Page column 1080 px, 1200 px from 1440 px up (`--page-max`). |
+
+At every width the action bar (round time, More, Program) is sticky at the bottom (`--bar-h`), its content aligned with the page column; `.main` has bottom padding of the bar height so nothing is covered. The Advanced row stays in the page flow, above the end of the page.
 
 
 ### Start-up
@@ -179,25 +181,25 @@ the app is ready, so a page that is only slow still starts.
 Wordmark "flux-rc" (amber, Plum Mono, letter-spacing 0.02em). Under it, in muted body text, the intro line
 (`topbar.tagline`): which custom lights the page programs (Lux-RC 371D, 371 v2.0 and 372 v2.0 light engines, such as
 the Oveready TorchLAB BOSS 35/70, Future BOSS and Lux-RC Minion). Right: the language/theme pair, then the
-outline keys Presets, Saved and PIN guide with icons and labels. Arrangement per width: see Topbar layout above.
+outline key PIN help with a book icon. Presets and Saved live in the template block below. Arrangement per width: see Topbar layout above.
 
-### Quick start
+### Quick start ("Start from a template")
 
-Six raised keys (`.pill`): Everyday, Tactical, Gentle, Camp, Simple, Power (`QUICK_PRESETS`), in an
+A section heading (`quick.title`, same style as Behaviour), then six raised keys (`.pill`): Everyday, Tactical, Gentle, Camp, Simple, Power (`QUICK_PRESETS`), in an
 equal-column grid with one gap (`--sp-1`) and equal row height (`grid-auto-rows: 1fr`, so a name
 that wraps, such as Russian "На каждый день", makes every key that tall). 3 x 2 below 1024 px, one
-row of six from 1024 px (each key at least 156 px, enough for every language). Under 768 px the
-bar sits above the label so long names fit; from 768 px it sits before the label. The one equal to the current config (`aria-pressed="true"`, computed from the config, so
+row of six from 1024 px (each key at least 156 px, enough for every language). The bar sits before the label at every width (phones use tighter key padding so "Тактический" still fits 3 columns at 375 px). The one equal to the current config (`aria-pressed="true"`, computed from the config, so
 changing any tile or setting clears it) has a pressed face (`--surface-2` with the inset well
 shade, no drop shadow) and an 8 x 3 px amber bar before its label. The other keys show the same
 bar slot in `--key-edge` so labels do not shift. Text stays `--text`. One tap loads a preset with an
-Undo toast. Under the row, one muted line: the description of the selected quick preset (or nothing).
+Undo toast. Under the row, one muted line: the description of the selected quick preset (or nothing; its line is always reserved so nothing jumps). Under that, two quiet link keys: "More from the light makers"
+(`#btn-presets`, opens the Presets dialog) and "My saved setups" (`#btn-saved`, with the count when above 0, refreshed when the Saved dialog closes).
 
 ### Mode groups ("One cell", "Two cells in series")
 
 Header row: battery image (about 80 × 24 px), title, monospace subtitle ("1 × 3.7 V Li-ion",
 "2 × 3.7 V Li-ion in series" or "2 × CR123A (series)"; for Li-ion a second line lists common sizes,
-"18650, 18350, 21700…", because the driver cares about the cell voltage, not the size). Right side: a switch "Use" and, for two
+"18650, 18350, 21700…", because the driver cares about the cell voltage, not the size). Right side: a switch "Own modes" (its accessible name stays "Use one cell" / "Use two cells in series"; off means the group copies the other group's modes, as the note then says) and, for two
 cells, a segmented control "2 × Li-ion" / "2 × CR123A".
 
 When a group is off, replace its tiles with one quiet recessed note (`--well`, no dashed border): "Not used. This set copies the
@@ -267,7 +269,7 @@ a small dialog/sheet with the choices:
 
 One bar (panel: `--surface`, 1 px `--line`): left, the Advanced toggle, a flat text control with a
 hover face ("Advanced (vendor safety settings)", lock icon and chevron); right, the loop time in
-a small recessed number window (`--well`, mono tabular number) followed by muted "per loop", a
+a small recessed number window (`--well`, mono tabular number) followed by muted words ("One round takes 19.4 s": how long one round of flashing takes while programming; "loop" is not used because users do not know it), a
 "More" raised-key icon button (menu: Save, Share link, Download GIF, Packet details; the menu is a
 raised surface with a soft shadow) and the amber Program key with a play icon.
 
@@ -278,7 +280,7 @@ Expanding Advanced opens a panel above the footer bar: the warning banner, then 
 Issues strip: when there are warnings or errors, a compact list directly above the footer. An
 error disables Program and the button's accessible description says why.
 
-On phone and tablet (below 1200 px) the loop time, More and Program sit in a sticky bottom bar (a panel with a top `--line`) instead; the
+The round time, More and Program sit in a sticky bottom bar (a panel with a top `--line`) at every width; the
 Advanced row stays in the page flow.
 
 ## Program screen
@@ -286,7 +288,7 @@ Advanced row stays in the page flow.
 Full-screen overlay (`#program`), always dark, a step-by-step flow. Each step finishes before the
 next one appears. A small step indicator sits on top: 1 Switch · 2 Get ready · 3 Enter PIN ·
 4 Program (on phones only the current step shows its label). Every step has Back except step 1,
-which has Cancel; Escape closes from anywhere and stops a running PIN. Steps 1–3 are a card on
+which has Cancel; every step also has a close (✕) key at the top right (same as Cancel). On step 1 Next is amber even while disabled (faded) and Cancel is the plain key. Escape closes from anywhere and stops a running PIN. Steps 1–3 are a card on
 a faint dot grid (CSS only, no image); step 4 is pure black. An `aria-live` region announces step
 changes and the final cue, not every pulse.
 Code: `src/ui/program-screen.js` (shell: open/close, wake lock, GIF URL),
@@ -367,7 +369,7 @@ Timing (manual limits in brackets):
 
 ## Presets and saved configs
 
-- **Presets** dialog: "Quick start" (all six) at the top, then the vendor presets. Loading
+- **Presets** dialog ("From the light makers"): only the vendor presets; each card is one button (`Load preset {name}`). Loading
   replaces the config with an Undo toast.
 - **Saved** dialog: list from `localStorage` (name, date), Load, Rename, Delete with confirm,
   "Save current". Long names truncate with an ellipsis. Empty state: "Nothing saved yet".

@@ -2,6 +2,7 @@
 // program-steps.js (1 Switch, 2 Get ready, 3 Enter PIN, tailcap) and program-run.js (the PIN run,
 // 4 Program, success, still red). See docs/design.md, "Program screen".
 import { h } from './dom.js';
+import { icon } from './icons.js';
 import { hideToasts } from './toast.js';
 import { readPref } from './storage.js';
 import { createBeeper } from './beeper.js';
@@ -123,7 +124,9 @@ export function createProgramScreen(root, appRoot) {
       const heading = title && h('h2', { tabindex: '-1' }, title);
       stage.replaceChildren(h('div', { class: 'program-inner' },
         stepIndicator(step),
-        flashing ? body : h('div', { class: 'program-panel' }, heading, body)));
+        flashing ? body : h('div', { class: 'program-panel' }, heading, body),
+        // Last in the DOM so the first-button focus fallback still lands on the step itself; CSS pins it top right.
+        h('button', { type: 'button', class: 'program-close', 'data-k': 'program-close', 'aria-label': t('common.close'), onclick: close }, icon('close', 20))));
       ctx.announce(announce || t('program.stepAnnounce', { step, total: STEP_KEYS.length, title: title || t(STEP_KEYS[step - 1]) }));
       (focus && stage.querySelector(focus) || heading || stage.querySelector('button'))?.focus({ preventScroll: true });
     },

@@ -3,7 +3,7 @@
 .program { position: fixed; inset: 0; z-index: 100; background: #000; color: #c9c9c9; overflow-y: auto; color-scheme: dark; --text: #c9c9c9; --muted: #8d8d8d; --raised: #1a1a1a; --border: #2e2e2e; --line: #2e2e2e; }
 .program.prepare { background: radial-gradient(rgb(255 255 255 / 0.08) 1px, transparent 1.5px) 0 0 / 20px 20px, #0b0b0b; }
 .program-stage { min-height: 100%; display: grid; }
-.program-inner { min-height: 100%; display: grid; align-content: center; justify-items: center; gap: var(--sp-2); padding: var(--sp-3) var(--sp-2); }
+.program-inner { min-height: 100%; display: grid; align-content: center; justify-items: center; gap: var(--sp-2); padding: calc(var(--tap) + var(--sp-2)) var(--sp-2) var(--sp-3); position: relative; }
 .program h2 { font-size: var(--fs-display); line-height: var(--lh-display); letter-spacing: -0.01em; }
 .program h2:focus { outline: none; }
 .program h3 { font-size: var(--fs-body); line-height: var(--lh-body); }
@@ -23,7 +23,10 @@
 .program .btn:hover:not(:disabled) { background: #1f1f1f; }
 .program .btn-primary { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
 .program .btn-primary:hover:not(:disabled) { background: var(--accent); }
-.program .btn-primary:disabled { background: var(--raised); border-color: var(--border); color: var(--muted); }
+/* Still amber when disabled (faded), so "Next" reads as the main key before a switch is chosen. */
+.program .btn-primary:disabled { background: var(--accent); border-color: var(--accent); color: var(--on-accent); opacity: 0.4; }
+.program-close { position: absolute; top: var(--sp-1); right: var(--sp-2); display: grid; place-items: center; width: var(--tap); height: var(--tap); padding: 0; background: transparent; color: var(--muted); border: 1px solid transparent; border-radius: var(--radius-s); }
+.program-close:hover { color: var(--text); background: #1f1f1f; }
 .program .btn-big { min-height: 56px; padding: 0 var(--sp-3); font-size: var(--fs-title); }
 
 /* Step indicator: 1 Switch · 2 Get ready · 3 Enter PIN · 4 Program */

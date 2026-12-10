@@ -4,10 +4,6 @@ export default {
   'meta.title': 'flux-rc — Lux-RC 371D / 372 프로그래머: BOSS 35, BOSS 70, Minion (팬 제작)',
   'meta.description': 'Lux-RC 371D, 371 v2.0, 372 v2.0 LED 모듈이 들어간 커스텀 손전등(Oveready BOSS 35/70, Future BOSS, Lux-RC Minion 등)용 무료 오픈 소스 프로그래머예요. 모드와 옵션을 고르고 손전등을 화면에 대면, 깜빡이는 사각형이 설정을 써 넣어요.',
   'topbar.tagline': 'Lux-RC 371D, 371 v2.0, 372 v2.0 LED 모듈이 들어간 커스텀 손전등용 프로그래머예요. Oveready TorchLAB BOSS 35/70, Future BOSS, Lux-RC Minion 등.',
-  'topbar.presets': '프리셋',
-  'topbar.saved': '저장 목록',
-  'topbar.guide': 'PIN 가이드',
-  'quick.label': '빠른 시작',
   'behaviour.title': '동작',
   'program.dialogLabel': '라이트 프로그래밍',
 
@@ -93,8 +89,6 @@ export default {
 
   // Presets dialog
   'presets.title': '프리셋',
-  'presets.quickHeading': '빠른 시작',
-  'presets.loadQuick': '빠른 시작 {name} 불러오기',
   'presets.vendorHeading': '제조사 프리셋',
   'presets.vendorHint': '공식 프로그래머에서 기록한 설정이에요. 불러오면 지금 설정을 덮어써요.',
   'presets.loadPreset': '프리셋 {name} 불러오기',

@@ -2,6 +2,7 @@
 // of languages (each in its own name) that saves the choice and goes to that language's URL. Logic for which languages
 // exist and how one is picked lives in i18n.js.
 import { h } from './dom.js';
+import { icon } from './icons.js';
 import { t, locale, LANGUAGES, setLanguage, languagePath } from './i18n.js';
 
 /** Wires the topbar button `button` (inside a .menu-wrap element). `toPath(code)` is the page a choice goes to: the programmer by default, the guide on the guide pages. */
@@ -13,7 +14,7 @@ export function mountLanguageMenu(button, toPath = languagePath) {
   button.title = label;
   button.setAttribute('aria-haspopup', 'menu');
   button.setAttribute('aria-expanded', 'false');
-  button.textContent = current.short;
+  button.replaceChildren(icon('globe', 16), h('span', {}, current.short)); // the globe says "language" before the label is read
 
   const items = LANGUAGES.map((language) => h('button', {
     type: 'button',

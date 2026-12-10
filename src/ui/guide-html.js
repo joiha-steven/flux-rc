@@ -120,11 +120,3 @@ export function jsonLd(s) {
   };
   return JSON.stringify({ '@context': 'https://schema.org', '@graph': [howto, faq] }, null, 1).replace(/</g, '\\u003c');
 }
-
-/**
- * Invisible copies of the programmer's top-bar keys (Presets, Saved, PIN guide), kept only so the actions row is as wide as the
- * programmer's from 720 px: the tagline then wraps, and the language and theme keys sit, exactly as on the programmer page.
- * `main` is the main locale strings. The Program link shares a cell with them and sits at the right end, where PIN guide is.
- */
-const ghost = (label) => `<span class="btn btn-outline"><svg width="20" height="20"></svg><span class="btn-label">${esc(label)}</span></span>`;
-export const ghostsHtml = (main) => ['topbar.presets', 'topbar.saved', 'topbar.guide'].map((key) => ghost(main[key])).join('\n            ');

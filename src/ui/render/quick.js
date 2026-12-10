@@ -1,4 +1,4 @@
-// Quick start: pill buttons, one per quick preset. One tap loads one (with Undo); the matching one is filled amber.
+// Start from a template: pill buttons, one per quick preset. One tap loads one (with Undo); the matching one is filled amber.
 import { h, mountSection } from '../dom.js';
 import { QUICK_PRESETS } from '../../data/quick-presets.js';
 import { normalizeConfig } from '../../core/index.js';
@@ -20,9 +20,9 @@ export function mountQuick(root, store) {
   mountSection(root, store, (c) => {
     const selected = QUICK_PRESETS.find((q) => same(asConfig(q), c));
     return [
-      h('div', { class: 'pills', role: 'group', 'aria-label': t('quick.label') }, QUICK_PRESETS.map((q) =>
+      h('div', { class: 'pills', role: 'group', 'aria-label': t('quick.title') }, QUICK_PRESETS.map((q) =>
         h('button', { type: 'button', class: 'pill', 'aria-pressed': String(q === selected), 'data-k': `quick:${q.id}`, onclick: () => loadQuick(store, q) }, q.name))),
-      h('p', { class: 'quick-desc' }, selected ? selected.description : ''),
+      h('p', { class: 'quick-desc' }, selected ? selected.description : t('quick.hint')),
     ];
   });
 }

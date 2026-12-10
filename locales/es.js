@@ -6,10 +6,6 @@ export default {
   'meta.title': 'flux-rc — programador para Lux-RC 371D / 372: BOSS 35, BOSS 70 y Minion (hecho por un fan)',
   'meta.description': 'Programador gratuito y de código abierto para linternas custom con un módulo LED Lux-RC 371D, 371 v2.0 o 372 v2.0, como la Oveready BOSS 35/70, la Future BOSS y la Lux-RC Minion. Elige modos y opciones, apoya la linterna contra la pantalla y el cuadrado parpadeante la programa.',
   'topbar.tagline': 'Programador para linternas custom con un módulo LED Lux-RC 371D, 371 v2.0 o 372 v2.0, como la Oveready TorchLAB BOSS 35/70, la Future BOSS y la Lux-RC Minion.',
-  'topbar.presets': 'Presets',
-  'topbar.saved': 'Guardados',
-  'topbar.guide': 'Guía PIN',
-  'quick.label': 'Inicio rápido',
   'behaviour.title': 'Comportamiento',
   'program.dialogLabel': 'Programar la linterna',
 
@@ -95,8 +91,6 @@ export default {
 
   // Presets dialog
   'presets.title': 'Presets',
-  'presets.quickHeading': 'Inicio rápido',
-  'presets.loadQuick': 'Cargar el inicio rápido {name}',
   'presets.vendorHeading': 'Presets de fabricantes',
   'presets.vendorHint': 'Ajustes grabados del programador original. Al cargar uno se reemplaza tu configuración actual.',
   'presets.loadPreset': 'Cargar el preset {name}',

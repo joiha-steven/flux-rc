@@ -4,10 +4,6 @@ export default {
   'meta.title': 'flux-rc — Lux-RC 371D / 372 编程器：BOSS 35、BOSS 70、Minion（爱好者自制）',
   'meta.description': '免费开源的编程工具，适用于装有 Lux-RC 371D、371 v2.0 或 372 v2.0 灯芯的定制手电，例如 Oveready BOSS 35/70、Future BOSS 和 Lux-RC Minion。选好模式和选项，把手电贴在屏幕上，闪烁的方块就会给手电编程。',
   'topbar.tagline': '适用于装有 Lux-RC 371D、371 v2.0 或 372 v2.0 灯芯的定制手电，例如 Oveready TorchLAB BOSS 35/70、Future BOSS 和 Lux-RC Minion。',
-  'topbar.presets': '预设',
-  'topbar.saved': '已保存',
-  'topbar.guide': 'PIN 指南',
-  'quick.label': '快速开始',
   'behaviour.title': '功能设置',
   'program.dialogLabel': '给手电编程',
 
@@ -93,8 +89,6 @@ export default {
 
   // Presets dialog
   'presets.title': '预设',
-  'presets.quickHeading': '快速开始',
-  'presets.loadQuick': '载入快速开始“{name}”',
   'presets.vendorHeading': '厂家预设',
   'presets.vendorHint': '这些设置录自原版编程器。载入后会替换你当前的设置。',
   'presets.loadPreset': '载入预设 {name}',

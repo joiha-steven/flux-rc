@@ -92,16 +92,5 @@
 .g-board-body .g-muted { flex: 1 1 160px; }
 .g-bar { margin-top: calc(-1 * var(--sp-2)); }
 
-/* Guide header: the Program link shares a cell with invisible copies of the programmer's three keys, so the actions row is as wide as the
-   programmer's (see ghostsHtml in src/ui/guide-html.js). Phones stack the rows, so the copies are not needed there. */
-.g-slot { display: grid; }
-.g-slot > * { grid-area: 1 / 1; }
-.g-slot > .btn { justify-self: end; }
-.g-ghosts { display: flex; gap: var(--sp-1); visibility: hidden; pointer-events: none; }
-@media (max-width: 719px) {
-  /* Phones: the copies keep the programmer's two rows (Presets and Saved, then PIN guide); the Program link takes the first row. */
-  .g-slot { grid-column: 1 / -1; }
-  .g-ghosts { display: grid; grid-template-columns: 1fr 1fr; }
-  .g-ghosts > :nth-child(3) { grid-column: 1 / -1; }
-  .g-slot > .btn { justify-self: stretch; align-self: start; }
-}
+/* Guide header: same grid as the programmer's. Below 480 px the Program key is icon-only, as there is no room for its name beside the pair. */
+@media (max-width: 479px) { #btn-program .btn-label { display: none; } }

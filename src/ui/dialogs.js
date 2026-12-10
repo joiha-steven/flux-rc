@@ -6,37 +6,36 @@ import { parseSource, normalizeConfig } from '../core/index.js';
 import { listSaved, addSaved, renameSaved, deleteSaved } from './storage.js';
 import { shareUrl } from './share.js';
 import { showToast } from './toast.js';
-import { QUICK_PRESETS } from '../data/quick-presets.js';
-import { loadQuick } from './render/quick.js';
 import { t } from './i18n.js';
+
+/** Puts the number of saved setups in the "My saved setups" key; no number when there are none. */
+export function updateSavedLabel() {
+  const key = document.getElementById('btn-saved');
+  if (!key) return;
+  const n = listSaved().items.length;
+  key.textContent = n ? t('quick.savedCount', { n }) : t('quick.saved');
+}
 
 export function openPresets(store) {
   let error = '';
   openDialog(t('presets.title'), (render, dlg) => [
     error && h('p', { class: 'form-error', role: 'alert' }, error),
-    h('h3', { class: 'card-title' }, t('presets.quickHeading')),
-    h('ul', { class: 'list' }, QUICK_PRESETS.map((q) => h('li', { class: 'list-item' },
-      h('span', { class: 'list-title' }, q.name), h('span', { class: 'list-sub' }, q.description),
-      h('div', { class: 'list-actions' }, h('button', { type: 'button', class: 'btn btn-small', 'aria-label': t('presets.loadQuick', { name: q.name }), onclick: () => { loadQuick(store, q); dlg.close(); } }, t('common.load')))))),
     h('h3', { class: 'card-title' }, t('presets.vendorHeading')),
     h('p', { class: 'hint' }, t('presets.vendorHint')),
-    h('ul', { class: 'list' }, PRESETS.map((p) => h('li', { class: 'list-item' },
-      h('span', { class: 'list-title' }, p.name),
-      h('span', { class: 'list-sub' }, p.description),
-      h('div', { class: 'list-actions' }, h('button', {
-        type: 'button', class: 'btn btn-small', 'aria-label': t('presets.loadPreset', { name: p.name }), 'data-k': `preset:${p.id}`,
-        onclick: () => {
-          const before = store.get();
-          try { store.replace(parseSource(p.source)); } catch (e) {
-            console.error('flux-rc: preset could not be loaded', e);
-            error = t('presets.loadError');
-            render();
-            return;
-          }
-          dlg.close();
-          showToast(t('toast.presetLoaded', { name: p.name }), { label: t('common.undo'), onClick: () => store.replace(before) });
-        },
-      }, t('common.load')))))),
+    h('ul', { class: 'list' }, PRESETS.map((p) => h('li', {}, h('button', {
+      type: 'button', class: 'list-item list-card', 'aria-label': t('presets.loadPreset', { name: p.name }), 'data-k': `preset:${p.id}`,
+      onclick: () => {
+        const before = store.get();
+        try { store.replace(parseSource(p.source)); } catch (e) {
+          console.error('flux-rc: preset could not be loaded', e);
+          error = t('presets.loadError');
+          render();
+          return;
+        }
+        dlg.close();
+        showToast(t('toast.presetLoaded', { name: p.name }), { label: t('common.undo'), onClick: () => store.replace(before) });
+      },
+    }, h('span', { class: 'list-title' }, p.name), h('span', { class: 'list-sub' }, p.description))))),
   ]);
 }
 
@@ -47,7 +46,7 @@ const when = (t) => {
 
 export function openSaved(store) {
   const ui = { renaming: null, renameValue: null, deleting: null, error: '', name: '' };
-  openDialog(t('saved.title'), (render, dlg) => {
+  const dlg = openDialog(t('saved.title'), (render, dlg) => {
     const { ok, items } = listSaved();
     if (!ok) return [h('p', { class: 'note' }, t('saved.unavailable'))];
     // Every state change goes through go(): it sets what should have focus once the list is rebuilt.
@@ -121,6 +120,7 @@ export function openSaved(store) {
       items.length ? h('ul', { class: 'list' }, items.map(itemRow)) : h('p', { class: 'note' }, t('saved.empty')),
     ];
   }, { initialFocus: '#save-name' });
+  dlg.addEventListener('close', updateSavedLabel);
 }
 
 /** Clipboard first; if it fails, show the link in a read-only field. */

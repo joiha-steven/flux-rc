@@ -4,10 +4,6 @@ export default {
   'meta.title': 'flux-rc — Lux-RC 371D / 372 プログラマー（BOSS 35・BOSS 70・Minion 対応、ファン製作）',
   'meta.description': 'Lux-RC 371D・371 v2.0・372 v2.0 ライトエンジンを積んだカスタムライト（Oveready BOSS 35/70、Future BOSS、Lux-RC Minion など）用の無料・オープンソースのプログラマー。モードとオプションを選び、ライトを画面に当てると、点滅する四角がライトにプログラムを書き込みます。',
   'topbar.tagline': 'Lux-RC 371D・371 v2.0・372 v2.0 ライトエンジンを積んだカスタムライト用のプログラマー。Oveready TorchLAB BOSS 35/70、Future BOSS、Lux-RC Minion など。',
-  'topbar.presets': 'プリセット',
-  'topbar.saved': '保存済み',
-  'topbar.guide': 'PIN ガイド',
-  'quick.label': 'クイックスタート',
   'behaviour.title': '動作設定',
   'program.dialogLabel': 'ライトに書き込む',
 
@@ -93,8 +89,6 @@ export default {
 
   // Presets dialog
   'presets.title': 'プリセット',
-  'presets.quickHeading': 'クイックスタート',
-  'presets.loadQuick': 'クイックスタート「{name}」を読み込む',
   'presets.vendorHeading': 'メーカープリセット',
   'presets.vendorHint': '純正プログラマーから記録した設定です。読み込むと、現在の設定は置き換わります。',
   'presets.loadPreset': 'プリセット「{name}」を読み込む',

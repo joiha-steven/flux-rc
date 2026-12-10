@@ -238,6 +238,5 @@
   box-shadow: inset 0 1px 0 var(--key-hi), 0 8px 24px var(--shadow);
 }
 .toast-text { padding: 8px 0; }
-@media (min-width: 1200px) { .toasts { bottom: var(--sp-3); } }
 /* A toast placed inside an open dialog (see toast.js) sits under the dialog header. */
 .toast-inline { margin: var(--sp-1) var(--sp-2) 0; max-width: none; justify-content: space-between; }

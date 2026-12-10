@@ -33,7 +33,7 @@ After editing `en.js`, another locale or `index.html`, run `npm run pages`: the 
 
 ## Keys
 
-Keys are dotted and grouped by where the text appears: `topbar.presets`, `behaviour.memory.hybrid`,
+Keys are dotted and grouped by where the text appears: `topbar.help`, `behaviour.memory.hybrid`,
 `program.pin.start`, `issue.no-thermal-limit`. The comments in `en.js` say which part of the page
 each group belongs to. `issue.*` keys use the issue codes from `src/core/validate.js`.
 

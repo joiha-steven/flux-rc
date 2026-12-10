@@ -10,7 +10,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 import en from '../locales/guide/en.js';
 import mainEn from '../locales/en.js';
 import { LANGUAGES, languagePath, guidePath } from '../src/ui/i18n.js';
-import { mainHtml, jsonLd, taglineHtml, ghostsHtml } from '../src/ui/guide-html.js';
+import { mainHtml, jsonLd, taglineHtml } from '../src/ui/guide-html.js';
 import { esc } from '../src/ui/guide-svg.js';
 import { loadStrings, ORIGIN } from './build-pages.mjs';
 
@@ -34,7 +34,7 @@ export function fill(html, s = en, language = LANGUAGES[0], mainStrings = {}) {
   };
   const block = (text, name, body) => swap(text, new RegExp(`(<!-- ${name}:start -->)[\\s\\S]*?(<!-- ${name}:end -->)`), (_, a, b) => `${a}\n${body}\n${b}`);
   const home = languagePath(language.code);
-  let page = block(html, 'guide-ghosts', `            ${ghostsHtml(main)}`);
+  let page = html;
   page = block(block(block(page, 'guide-tagline', taglineHtml(main)), 'guide-main', `  ${mainHtml(s, home)}`), 'guide-jsonld', `<script type="application/ld+json">\n${jsonLd(s)}\n</script>`);
   // The head text comes from the strings; a guide locale that has not got the metaTitle / metaDescription / ogDescription keys yet falls back to the h1 and lead.
   const title = s.metaTitle ?? `${s.h1}: ${s.v1Name} / ${s.v2Name}`;
