@@ -17,6 +17,7 @@ The full history is in the git log.
 - Program dialog: Next is clearly the main key, and every step has a close key.
 - Wider content column from 1440 px, so the mode tiles are larger.
 - Phones: the PIN help link sits at the end of the intro line instead of a row of its own.
+- The bottom bar grows instead of spilling over when its label wraps on small phones (German, Spanish at 320 px).
 - Translations in all nine languages reviewed for natural, native wording; new strings translated.
 
 ## 2026-10-31

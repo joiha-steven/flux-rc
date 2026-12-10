@@ -1,44 +1,42 @@
 # flux-rc
 
-> Made by a fan of [Lux-RC](https://lux-rc.com/). Not affiliated with, endorsed by or connected to Lux-RC or Oveready in any way.
-> Non-commercial. Use at your own risk: no responsibility is taken for any device, battery or
-> damage. Parts of the layout deliberately follow the original Lux-RC programmer so it feels familiar.
+A web page that programs Lux-RC flashlights. You set up the modes on screen, hold the light against the screen, and a flashing square does the rest.
 
-An optical programmer for custom flashlights with a Lux-RC 371D, 371 v2.0 or 372 v2.0 light engine,
-such as the Oveready TorchLAB BOSS 35/70, Future BOSS and Lux-RC Minion. It sends the same signal as
-Lux-RC's NXS R1 web programmer. Pick your modes and options, put the light into
-programming mode, hold it against the screen, and the flashing square programs it.
+**https://flux-rc.stevensdesk.com/**
 
-**Use it here: https://flux-rc.stevensdesk.com/**
+It works with lights that have a Lux-RC 371D, 371 v2.0 or 372 v2.0 light engine, like the Oveready TorchLAB BOSS 35/70, the Future BOSS and the Lux-RC Minion. It sends the same signal as Lux-RC's own NXS R1 web programmer, and I laid parts of the page out like theirs so it feels familiar.
 
-It is one static web page: no account, no server code, no analytics, nothing leaves your browser.
-What changed and when: [CHANGELOG.md](CHANGELOG.md).
+This is a fan project. It is not affiliated with, endorsed by or connected to Lux-RC or Oveready. It is non-commercial. Use it at your own risk: I take no responsibility for any light, battery or other damage.
 
-![flux-rc on desktop and phone](docs/screenshots/1-hero.jpg)
+![flux-rc on a desktop in the dark theme and on a phone in the light theme](docs/screenshots/hero.jpg)
 
-![The PIN guide page in the light theme: the 371 v1 and v2 boards and the PIN codes](docs/screenshots/5-guide.jpg)
+## How you use it
 
-![The light theme, entering a PIN with the beeping rhythm guide, the mode picker with every level and its power, and the page in Vietnamese, German, Japanese and Chinese](docs/screenshots/overview.webp)
+1. Optionally start from a template (Everyday, Tactical, Gentle, Camp, Simple or Power), or load one of the makers' presets or a setup you saved earlier.
+2. Pick the modes for one cell and, if you want, for two cells. The picker shows every level with its brightness and power.
+3. Change behaviour options if you like: memory, Li-ion protection, battery stretch, bounce sensor.
+4. Press Program and say which switch the light has: a McClicky, or a MOFF e-switch.
+5. Put the light into programming mode. With a PIN, the page beeps a rhythm and shows the clicks on a timeline. With a button-port e-switch you can use the tailcap method instead.
+6. After the last cue the page counts down 2 seconds, then the square starts flashing. Hold the lens flat on it, screen at full brightness, ideally in a dark room. The light glows a dim red while it reads; keep holding until the red goes off, usually 10 to 20 seconds.
 
-## What it does
+Stuck on the PIN? The [PIN guide](https://flux-rc.stevensdesk.com/guide/) covers the PINs for the 371 v1 and v2 boards and what to do when the light does not respond.
 
-- **Modes**: four modes for one 3.7 V Li-ion cell and four for two cells in series (or 2 × CR123A),
-  picked from a grid that shows every level with its brightness and power.
-- **Quick presets** (Everyday, Tactical, Gentle, Camp, Simple, Power) and the vendor presets from the original page.
-- **Behaviour and advanced settings**: memory, Li-ion protection, battery stretch, bounce sensor,
-  and the vendor safety settings (thermal limit, output limits, PIN, switch timeout), which default
-  to "keep what the light has".
-- **Step-by-step programming**: choose the switch (McClicky, or a MOFF e-switch that works inverted),
-  get ready, then follow a beeping PIN rhythm guide (222, 112 or a vendor PIN) with a timeline of
-  the clicks. After the final cue it counts down 2 s and starts the flashing square at the start
-  of its loop, inside the few seconds the light waits in programming mode. Lights with a
-  button-port e-switch can use the tailcap method instead.
-- **Saved setups and share links**, stored in the browser.
-- **PIN guide**: a separate page (`/guide/`) explaining how the PIN works, how to enter it with each switch type,
-  and what to do when the light does not respond, linked from the topbar and the PIN step.
-- **Nine languages**: English, Vietnamese, German, Japanese, Simplified and Traditional Chinese, Russian, Korean
-  and Spanish, each on its own URL, picked from the browser or the topbar button.
-- **Dark and light themes**: follows the browser at first, and one button flips to the other.
+![Three phones: the page, the mode picker, and the PIN rhythm step](docs/screenshots/phone.jpg)
+
+## What it can do
+
+- Four modes for one 3.7 V Li-ion cell and four for two cells in series (or 2 x CR123A).
+- Six quick templates, plus the presets from the original page.
+- Memory, Li-ion protection, battery stretch and bounce sensor. The vendor safety settings (thermal limit, output limits, PIN, switch timeout) are there too and default to "keep what the light has".
+- Saved setups and share links.
+- Nine languages, each on its own URL: English, Vietnamese, German, Japanese, Simplified and Traditional Chinese, Russian, Korean and Spanish.
+- Dark and light themes. It follows the browser until you press the theme button.
+
+![The PIN guide page in the light theme](docs/screenshots/guide.jpg)
+
+![The page in Vietnamese, German, Japanese and Chinese](docs/screenshots/languages.jpg)
+
+It is one static page. No account, no server code, no analytics, no external requests. Your current setup, saved setups, language, theme and switch type are kept in the browser's local storage and go nowhere. [CHANGELOG.md](CHANGELOG.md) lists what changed and when.
 
 ## Run it locally
 
@@ -46,8 +44,7 @@ What changed and when: [CHANGELOG.md](CHANGELOG.md).
 npm run serve
 ```
 
-Then open http://localhost:8080. Any static file server works; the page only needs to be served
-over HTTP (not opened as `file://`) because it uses ES modules.
+Open http://localhost:8080. Any static file server works, but the page has to be served over HTTP because it uses ES modules, so `file://` will not do.
 
 ## Test
 
@@ -55,51 +52,39 @@ over HTTP (not opened as `file://`) because it uses ES modules.
 npm test
 ```
 
-Uses the built-in Node test runner (Node 20 or newer). No dependencies to install.
+This uses Node's built-in test runner (Node 20 or newer). There is nothing to install.
 
 ## Deploy
 
-Every push to `main` is built and published by Cloudflare (Workers static assets, project
-`flux-rc-stevensdesk-com`) in under a minute. There is no build step: `wrangler.jsonc` publishes
-the repo root, `.assetsignore` leaves out tests and tooling, and `_headers` sets caching (HTML
-revalidates, code caches for 10 minutes, images and fonts for a week). The old GitHub Pages address
-(joiha-steven.github.io/flux-rc) still serves the repo and redirects to the new domain.
+Every push to `main` is published by Cloudflare as Workers static assets (project `flux-rc-stevensdesk-com`). There is no build step: `wrangler.jsonc` serves the repo root, `.assetsignore` keeps tests and tooling out, and `_headers` sets caching. HTML revalidates, code, styles and locales cache for 10 minutes, images and fonts for a week. The old GitHub Pages address (joiha-steven.github.io/flux-rc) still serves the repo and redirects to the new domain.
 
-Every other branch gets a preview build (`npx wrangler preview`, which needs the empty `previews` block in
-`wrangler.jsonc`); the Cloudflare bot posts its URL on the pull request.
+Other branches get a preview build (`npx wrangler preview`, which needs the empty `previews` block in `wrangler.jsonc`). The Cloudflare bot posts the URL on the pull request.
 
 ## Project layout
 
 | Path | What it is |
 |------|------------|
 | `index.html` | The page (English, at `/`) |
-| `vi/`, `de/`, `ja/`, `zh/`, `zh-hant/`, `ru/`, `ko/`, `es/` | The same page in each language, generated by `npm run pages` (do not edit by hand) |
-| `guide/`, `vi/guide/`, `de/guide/` ... | The PIN guide (`guide/index.html` is English and the template), the other languages generated by `npm run guide` from `locales/guide/` (do not edit by hand) |
-| `scripts/` | `build-pages.mjs` and `build-guide.mjs`, the page generators (not deployed) |
+| `vi/`, `de/`, `ja/`, `zh/`, `zh-hant/`, `ru/`, `ko/`, `es/` | The page in each language. Generated by `npm run pages`, do not edit by hand |
+| `guide/` | The PIN guide. `guide/index.html` is English and the template, the other languages (`vi/guide/` and so on) are generated by `npm run guide` from `locales/guide/` |
+| `scripts/` | The two page generators (not deployed) |
 | `styles/` | CSS |
-| `src/core/` | Protocol: config to fields, fields to frames, frames to GIF, validation. No DOM. |
-| `src/data/` | Built-in presets |
-| `src/ui/` | Page logic: rendering, state, storage, the program steps and PIN rhythm guide |
-| `locales/` | Every user-visible string; `en.js` is the source, see `locales/README.md` |
-| `test/` | Node tests; `test/fixtures/` holds GIFs recorded from the original programmer |
-| `docs/protocol.md` | The optical protocol, reverse engineered and verified |
-| `docs/config-model.md` | The config object the UI edits |
-| `docs/design.md` | UI layout and behaviour |
-| `docs/screenshots/` | Images for this README (not deployed); `overview.webp` is a 2 × 2 grid of `6-light`, `2-pin`, `3-picker` and `4-languages` |
-| `CHANGELOG.md` | What changed on the live page, by date |
+| `src/core/` | The protocol: config to fields, fields to frames, frames to GIF, validation. No DOM |
+| `src/data/` | Quick templates, vendor presets, PIN data |
+| `src/ui/` | Page logic: rendering, state, storage, the program steps and the PIN rhythm guide |
+| `locales/` | Every user-visible string. `en.js` is the source, see `locales/README.md` |
+| `test/` | Node tests. `test/fixtures/` holds GIFs recorded from the original programmer |
+| `docs/` | `protocol.md` (the optical protocol), `config-model.md` (the config object the UI edits), `design.md` (layout and behaviour) |
+| `docs/screenshots/` | The images in this README: `hero`, `phone`, `guide` and `languages` (not deployed) |
 | `wrangler.jsonc`, `.assetsignore`, `_headers` | Cloudflare deploy settings |
-| `robots.txt`, `sitemap.xml`, `assets/og.jpg` | For search engines and link previews |
+| `robots.txt`, `sitemap.xml`, `assets/og.jpg` | Search engines and link previews |
 
 ## How it works
 
-The driver reads the length of white pulses: 40 ms means 0, 140 ms means 1, 240 ms means "leave
-this setting unchanged". A packet carries a header, 15 settings and a checksum, and loops forever.
-flux-rc builds the same animated GIF as the original programmer, byte for byte. Details in
-[docs/protocol.md](docs/protocol.md).
+The light reads how long each white pulse lasts: 40 ms is a 0, 140 ms is a 1, 240 ms means "leave this setting alone". A packet is a header, 15 settings and a checksum, and it loops until you stop. flux-rc builds the same animated GIF as the original programmer, byte for byte. The details are in [docs/protocol.md](docs/protocol.md).
 
 ## Status
 
 - The encoder matches all ten GIFs recorded from the original, byte for byte.
 - It has programmed a real flashlight, and the PIN rhythm guide has been used on a real light.
-- The advanced settings (thermal limit, output limits, PIN, switch timeout) are derived from vendor
-  presets and have not been tested on a light yet.
+- The advanced settings (thermal limit, output limits, PIN, switch timeout) come from vendor presets and have not been tried on a light yet.

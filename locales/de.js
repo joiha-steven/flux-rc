@@ -267,7 +267,7 @@ export default {
   // Footer, More menu and packet details
   'footer.advanced': 'Erweitert {note}',
   'footer.advancedNote': '(Hersteller-Einstellungen)',
-  'footer.perLoop': 'Ein Durchlauf dauert {loop}',
+  'footer.perLoop': 'Ein Durchlauf: {loop}',
   'footer.fixErrors': 'Erst Fehler beheben, dann programmieren',
   'footer.more': 'Mehr',
   'footer.save': 'Speichern',

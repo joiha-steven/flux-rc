@@ -168,9 +168,10 @@ html[data-ready] .boot-failed { display: none; }
   right: 0;
   bottom: 0;
   z-index: 30;
-  height: var(--bar-h);
+  min-height: var(--bar-h); /* grows when a long label wraps on small phones (e.g. de, es at 320 px) instead of spilling out */
+  padding-block: 4px;
   justify-content: flex-end;
-  padding: 0 max(var(--gutter), calc((100% - var(--page-max)) / 2 + var(--gutter)));
+  padding-inline: max(var(--gutter), calc((100% - var(--page-max)) / 2 + var(--gutter)));
   background: var(--surface);
   border-top: 1px solid var(--line);
 }

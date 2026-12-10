@@ -166,7 +166,7 @@ portrait; use `object-fit: cover` with `object-position: center 65%` so the lit 
 | 768–1199 px (tablet) | Desktop layout, four tiles per row, slightly smaller tiles. |
 | ≥ 1200 px (desktop) | As the reference: four tiles per row with arrows. Page column 1080 px, 1200 px from 1440 px up (`--page-max`). |
 
-At every width the action bar (round time, More, Program) is sticky at the bottom (`--bar-h`), its content aligned with the page column; `.main` has bottom padding of the bar height so nothing is covered. The Advanced row stays in the page flow, above the end of the page.
+At every width the action bar (round time, More, Program) is sticky at the bottom (at least `--bar-h`; it grows when a long round-time label wraps, e.g. German or Spanish at 320 px), its content aligned with the page column; `.main` has bottom padding of the bar height plus `--sp-4`, so a grown bar still covers nothing. The Advanced row stays in the page flow, above the end of the page.
 
 
 ### Start-up
