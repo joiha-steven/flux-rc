@@ -33,23 +33,27 @@ Each colour is declared once as `light-dark(light, dark)` in `styles/tokens.css`
 
 | Token | Light | Dark | Use |
 |-------|-------|------|-----|
-| `--bg` | `#e6e3dc` | `#20211f` | shell (page) |
-| `--surface` | `#efede7` | `#272825` | panels: footer bar, Advanced panel, dialogs, tile cards |
+| `--bg` | `#e7e3da` | `#1d1e1c` | shell (page, with the dot grille and noise) |
+| `--surface` | `#efebe3` | `#252623` | panels: footer bar, Advanced panel, dialogs, tile cards |
 | `--surface-2` | `#e8e5de` | `#2d2e2b` | list items, hover on flat controls, the selected preset face |
 | `--line` | `#cdc9bf` | `#3a3b37` | 1 px borders on panels (decorative, not text) |
-| `--text` | `#1d1c19` | `#e8e6de` | main text |
-| `--muted` | `#5c5850` | `#a4a197` | secondary text, device labels |
-| `--key`, `--key-hover`, `--key-edge` | `#f9f8f4`, `#ffffff`, `#c4bfb4` | `#30312e`, `#373834`, `#454641` | raised key: face, hover face, 1 px rim |
+| `--hair` | `#cfc9bc` | `#343531` | hairline above each page section |
+| `--dot` | black 0.07 | white 0.045 | the dot grille on the page background |
+| `--text` | `#24231f` | `#e8e6de` | main text |
+| `--muted` | `#5f5b52` | `#a4a197` | secondary text, device labels |
+| `--key`, `--key-hover`, `--key-edge` | `#f7f5f0`, `#ffffff`, `#c9c3b6` | `#30312e`, `#373834`, `#454641` | raised key: face, hover face, 1 px rim |
 | `--key-hi`, `--key-drop` | white 0.9 / warm shadow | white 0.07 / black | key's top highlight and short drop shadow; pressed = drop gone |
-| `--well`, `--well-edge`, `--well-shade` | `#d9d5cc`, `#bdb8ad` | `#151613`, `#0c0d0b` | recessed window: switch track, segmented track, number readouts, text inputs, photo window |
-| `--accent` | `#eba43b` | `#eba43b` | amber FILL only: Program key, the lit zone of the Use switch, small state marks (selected preset bar, On dot) |
-| `--accent-edge` | `#b07a28` | `#a8701f` | lower rim of the amber key and rim of the On dot |
-| `--on-accent` | `#1a1205` | `#1a1205` | text on amber |
+| `--well`, `--well-edge`, `--well-shade` | `#d9d4c8`, `#bdb8ad` | `#151613`, `#0c0d0b` | recessed window: switch track, segmented track, number readouts, text inputs, photo window |
+| `--accent` | `#e8962a` | `#eba43b` | amber FILL only: Program key, the lit zone of the Use switch, small state marks (selected preset bar, On dot) |
+| `--accent-edge` | `#b46a12` | `#a8701f` | lower rim of the amber key and rim of the On dot |
+| `--on-accent` | `#1f1203` | `#1a1205` | text on amber |
 | `--accent-strong` | `#844b00` | `#eba43b` | amber as text, border or focus ring: wordmark, focus, checked option card, segmented bar |
 | `--danger` | `#c0272d` | `#ff6b6b` | errors |
 | `--ok` | `#17703d` | `#5bd68a` | success |
 | `--scrim`, `--shadow`, `--accent-glow` | translucent ink | translucent black / amber | dialog backdrop, dialog/toast/menu shadow, afterburning rim |
 | `--photo-text`, `--photo-muted`, `--plate` | light ink | same | text and plates drawn on beam photos |
+
+Finish: dark is graphite (`#1d1e1c`), light is warm beige. Both carry a matte instrument texture on `<body>`: a dot grille (one dot every 14 px, `--dot`) and very faint inline-SVG noise (white on dark, black on light). Panels and keys stay flat on top of it.
 
 Material: three depths, told apart by lightness first and a short top-lit shadow second: shell
 `--bg` < panel `--surface` < raised key `--key`; recessed windows use `--well`. A raised key has
@@ -65,12 +69,10 @@ keys; the checked one gets a 2 px `--accent-strong` border and a check mark. Tex
 recessed windows, selects are raised keys, list items sit on `--surface-2`, toasts and menus are
 raised surfaces with a soft shadow, dialogs are panels with a soft shadow.
 
-Contrast (WCAG AA, 4.5:1 for text; measured in the browser from the resolved tokens):
-`--muted` on `--key` 6.7 light / 5.1 dark, on `--surface` 6.1 / 5.7, on `--bg` 5.5 / 6.3, on
-`--well` 4.8 / 7.0, on `--surface-2` 5.6 / 5.3, on `--key-hover` 7.1 / 4.6. `--text` on `--key`
-16.0 / 10.5, on `--well` 11.6 / 14.5. `--on-accent` on `--accent` 8.8. `--accent-strong` on
-`--surface` 6.0 / 7.0, on `--key` 6.6 / 6.2. Use `--accent` only as a fill with `--on-accent` ink;
-use `--accent-strong` wherever amber is text or an outline.
+Contrast (WCAG AA, 4.5:1 for text; computed from the light tokens): light `--muted` `#5f5b52` is 5.3 on `--bg`, 5.4 on
+`--surface-2`, 4.6 on `--well` (the lowest case), 6.2 on `--key` and 5.7 on `--surface`; dark `--muted` is at least 4.6 on every
+face (`--key-hover` is the lowest). `--text` on `--key` is above 10 in both themes. `--on-accent` on `--accent` 8.8.
+Use `--accent` only as a fill with `--on-accent` ink; use `--accent-strong` wherever amber is text or an outline.
 
 Colours that stay literal on purpose: the flashing square (protocol), the Program screen, and
 gradients and text shadows over the beam photos.
@@ -102,18 +104,18 @@ so it stays on screen on phones.
 ### PIN guide links
 
 Two plain `<a href>` links lead to the PIN guide in the page's own language (`guidePath(code)` in
-`src/ui/i18n.js`: `/guide/`, `/vi/guide/`, ...). The top-bar one (`#btn-guide`, `topbar.help`, "PIN help") is an outline key
-with a book icon, shown from 480 px. Below 480 px it is hidden and the same label is a text link at the end of the tagline
-(`#btn-guide-text`, `.tagline-help`, inline in the sentence, so it takes no row of its own). `scripts/build-pages.mjs` sets
-the static `href` of both per language page, so they are right without JS. The other is a quiet line in the Program dialog's step 3, under the tailcap
+`src/ui/i18n.js`: `/guide/`, `/vi/guide/`, ...). The top-bar one (`#btn-guide`, `topbar.help`, "PIN help") is a text link next to
+"Read serial" at every width (short label "PIN" below 600 px). `scripts/build-pages.mjs` sets
+the static `href` per language page, so it is right without JS. The other is a quiet line in the Program dialog's step 3, under the tailcap
 link (`program.pin.guideLink`, `.link-button` style, href from `guidePath(locale())`).
 
 ### Topbar layout
 
-The topbar is at most two rows on phones: the wordmark with the language/theme pair and the Help key, then the tagline at
-full width. From 720 px the tagline still runs full width under that row (it is not squeezed into a narrow column);
-from 1200 px it sits under the wordmark and the keys use the whole height. One grid in `styles/layout.css`
-(`.brand` is `display: contents`; the wordmark column is `minmax(min-content, 1fr)` so the keys never overlap it). Logic: `src/ui/language-menu.js`, `src/ui/i18n.js`. Ja, zh-Hans, zh-Hant and ko
+One row: the wordmark, the two text links (PIN help, Read serial), then the language/theme pair. Below 600 px each link shows its short
+label (`.s`: "PIN", "Serial") and the long one (`.l`) is hidden, so both links carry an `aria-label` from `topbar.help` / `topbar.serial`
+(`data-i18n-attr`). Under the row: the 3-step strip `.flow` and the supported-lights line `.fits`, side by side from about 600 px and
+stacked below; the last step's extra words (`.x`) are hidden on phones. No tagline on the main page. One grid in `styles/frame.css`
+(wordmark column `minmax(min-content, 1fr)`). Logic: `src/ui/language-menu.js`, `src/ui/i18n.js`. Ja, zh-Hans, zh-Hant and ko
 use system CJK fonts after Plum Sans (`styles/tokens.css`); Russian uses the bundled Plum Cyrillic subsets
 (`styles/fonts.css`, downloaded only when Cyrillic text is on the page).
 
@@ -134,7 +136,7 @@ Scale (px, line height): caption 12/16, small 13/18, body 15/22, title 18/24 (se
 display 24/28 (dialog titles), tile number 40/1 desktop and 32/1 phone.
 Weights: 400 body, 500 labels and buttons, 600 headings. Nothing bolder.
 Letter spacing: -0.01em on 18 px and up; +0.02em on the wordmark; 0 elsewhere. No all-caps text
-except device labels: "LVL" on tiles and the Behaviour card labels (MEMORY, LI-ION PROTECTION, ...).
+except device labels: "Level" on tiles and the Behaviour card labels (MEMORY, LI-ION PROTECTION, ...).
 They are 11-12 px, weight 500, +0.08em, `--muted`, and the all-caps is CSS `text-transform` (the
 locale strings stay in normal case). Values next to them are body size, weight 500, `--text`.
 Numbers use tabular figures (`font-variant-numeric: tabular-nums`) everywhere they can change.
@@ -169,7 +171,7 @@ portrait; use `object-fit: cover` with `object-position: center 65%` so the lit 
 | 768–1199 px (tablet) | Desktop layout, four tiles per row, slightly smaller tiles. |
 | ≥ 1200 px (desktop) | As the reference: four tiles per row with arrows. Page column 1080 px, 1200 px from 1440 px up (`--page-max`). |
 
-At every width the action bar (round time, More, Program) is sticky at the bottom (at least `--bar-h`; it grows when a long round-time label wraps, e.g. German or Spanish at 320 px), its content aligned with the page column; `.main` has bottom padding of the bar height plus `--sp-4`, so a grown bar still covers nothing. The Advanced row stays in the page flow, above the end of the page.
+At every width the action bar (programming time, More, Program) is sticky at the bottom (at least `--bar-h`; it grows when a long programming-time label wraps, e.g. German or Spanish at 320 px), its content aligned with the page column; `.main` has bottom padding of the bar height plus `--sp-4`, so a grown bar still covers nothing. The Advanced row stays in the page flow, above the end of the page.
 
 
 ### Start-up
@@ -182,50 +184,53 @@ without `data-ready`; it adds the message above the page instead of replacing it
 the app is ready, so a page that is only slow still starts.
 ### Header
 
-Wordmark "flux-rc" (amber, Plum Mono, letter-spacing 0.02em). Under it, in muted body text, the intro line
-(`topbar.tagline`): which custom lights the page programs (Lux-RC 371D, 371 v2.0 and 372 v2.0 light engines, such as
-the Oveready TorchLAB BOSS 35/70, Future BOSS and Lux-RC Minion). Right: the language/theme pair, then the
-outline key PIN help with a book icon. Presets and Saved live in the template block below. Arrangement per width: see Topbar layout above.
+Wordmark "flux-rc" (amber, Plum Mono, letter-spacing 0.02em), then the text links "PIN help" and "Read serial", then the language/theme
+pair (outline keys). Under that, the 3-step strip (`.flow`: Pick modes, Enter the PIN, Press Program; step 1 has the amber number) and
+the supported-lights line (`topbar.fits`: Oveready BOSS 35/70, Future BOSS, Lux-RC Minion; 371D, 371 v2.0 and 372 v2.0 light engines).
+Presets and Saved sit by the title of the template block. Arrangement per width: see Topbar layout above.
 
 ### Quick start ("Start from a template")
 
-A section heading (`quick.title`, same style as Behaviour), then six raised keys (`.pill`): Everyday, Tactical, Gentle, Camp, Simple, Power (`QUICK_PRESETS`), in an
-equal-column grid with one gap (`--sp-1`) and equal row height (`grid-auto-rows: 1fr`, so a name
-that wraps, such as Russian "На каждый день", makes every key that tall). 3 x 2 below 1024 px, one
-row of six from 1024 px (each key at least 156 px, enough for every language). The bar sits before the label at every width (phones use tighter key padding so "Тактический" still fits 3 columns at 375 px). The one equal to the current config (`aria-pressed="true"`, computed from the config, so
-changing any tile or setting clears it) has a pressed face (`--surface-2` with the inset well
-shade, no drop shadow) and an 8 x 3 px amber bar before its label. The other keys show the same
-bar slot in `--key-edge` so labels do not shift. Text stays `--text`. One tap loads a preset with an
-Undo toast. Under the row, one muted line: the description of the selected quick preset (or nothing; its line is always reserved so nothing jumps). Under that, two quiet link keys: "More from the light makers"
+A numbered section (`01`, amber mono, then `quick.title`), a hairline `--hair` above it. By the title, two quiet text keys: "More from the light makers"
 (`#btn-presets`, opens the Presets dialog) and "My saved setups" (`#btn-saved`, with the count when above 0, refreshed when the Saved dialog closes).
+Below, one recessed housing (`.tpls`: `--well`, `--well-shade`, 4 px padding) holding six raised keys (`.tpl`): Everyday, Tactical, Gentle, Camp,
+Simple, Power (`QUICK_PRESETS`). 2 columns on phones, 3 from 640 px, 6 from 1000 px. Each key shows an LED ladder (`.leds`: one column per mode,
+five cells per column, lit amber up to that mode's level), the name, and a muted subtitle "<what it is> · N modes". The key equal to the current
+config (`aria-pressed="true"`, computed from the config, so changing any tile or setting clears it) gets a 1 px `--accent-strong` ring.
+One tap loads a preset with an Undo toast.
 
 ### Mode groups ("One cell", "Two cells in series")
 
-Header row: battery image (about 80 × 24 px), title, monospace subtitle ("1 × 3.7 V Li-ion",
+No frame: each group is a section on the page. The modes section is numbered `02` (Behaviour `03`), each with a hairline above.
+Header row: battery image (about 80 × 24 px), `h3` title, monospace subtitle ("1 × 3.7 V Li-ion",
 "2 × 3.7 V Li-ion in series" or "2 × CR123A (series)"; for Li-ion a second line lists common sizes,
 "18650, 18350, 21700…", because the driver cares about the cell voltage, not the size). Right side: a switch "Own modes" (its accessible name stays "Use one cell" / "Use two cells in series"; off means the group copies the other group's modes, as the note then says) and, for two
 cells, a segmented control "2 × Li-ion" / "2 × CR123A".
 
-When a group is off, replace its tiles with one quiet recessed note (`--well`, no dashed border): "Not used. This set copies the
-one-cell modes." (or two-cell, or "Modes stay as they are on the light" when both are off).
+When a group is off it collapses to one quiet line under a dashed hairline: smaller title, a dimmed battery, one sentence ("Not used. This set copies the
+one-cell modes.", or two-cell, or "Modes stay as they are on the light" when both are off) and the switch. No tiles, no recessed note.
 
-**Mode tile** (a card: aspect 1 : 1.12 on phone, 1 : 1.05 at 768-1023 px, 1.2 : 1 from 1024 px):
+**Mode tile** (a card, aspect 1 : 1.22; `styles/tiles.css`):
 
 - Card: `--surface`, 1 px `--line`, radius 12, padding 6 px. Hover only changes the border to `--key-edge`; nothing lifts or scales.
-- Photo window (radius 8, 1 px `--well-edge` rim, `--well-shade` drawn over the photo, same `object-position: center 65%` on every level). In the light theme the window is still dark inside a light card; there is no dark frame around it.
-- Top left, on a solid `--plate` (radius 4, padding 4 x 6): line 1 is the power ("8.3 mW", "17 W"), 15/20, weight 600,
-  -0.01em, `--photo-text`; line 2 is the percent written tight ("0.03%"), 12/16, weight 500,
-  `--photo-muted`, tabular figures. Special modes show their name as line 1 and no line 2
-  ("Red moonlight", "10 Hz strobe", "S.O.S.", "Red beacon", "Signal · white"); afterburning
-  shows "Afterburning" over "100% · 30 W". Text comes from `tileText()` in `src/ui/modes-list.js`.
-  The plate is 86% opaque dark, so both lines stay above 5.6:1 even over a white pixel (afterburning is the brightest photo).
-- Top right: slot number badge 1-4 as a printed plate (30 x 30 px, `--plate`, Plum Mono 15 px weight 600, radius 4, no outline). The label's right edge leaves 4 px to the badge; the issue dot sits under it.
-- Bottom strip (solid `--surface-2`, 52 px, inside the card): small "LVL" device label (11 px, weight 500, +0.08em, `--muted`) and the level number in Plum Mono, tabular, `--text` (not amber), 40 px from 1024 px up. Special modes show a
-  short code instead: AB, RM, SOS, STB, BCN, SIG. Below 1024 px the strip is narrow, so LVL stacks above the number and the number shrinks to 22 px (phone) / 20 px (tablet): three-letter codes in Plum Mono are 2.25 x the font size wide and must clear the key cluster.
-- Right end of the strip: up and down keys as one cluster (side by side, 88 x 44 px, divider between, outer corners radius 8, inner 0). Each button is a stable 44 x 44 hit area; only its face sinks 1 px when pressed. Up =
+- Photo window (radius 8, a recessed inner shadow drawn over the photo, `object-position: center 65%`). In the light theme the window is still dark inside a light card.
+  The photo's `brightness()` follows the level. Bottom of the window, on a dark gradient scrim: the runtime is the biggest figure ("2-4.5 h", with a small qualifier
+  line above it such as "up to" when there is one; blinking modes lead with their name), then one mono line "power · percent" ("8.3 mW · 0.03%").
+  Special modes show their name big and their own detail line ("Red moonlight", "10 Hz strobe", "S.O.S.", "Red beacon", "Signal · white";
+  afterburning "Afterburning" over "100% · 30 W"). Text comes from `tileText()` in `src/ui/modes-list.js`, runtime from `runtimeText()`.
+- Top right: slot number badge 1-4 as a printed plate (30 x 30 px, `--plate`, Plum Mono 15 px weight 600, radius 4); the issue dot sits under it.
+- Tuning scale under the window (`.tile-scale`): a tick for every level 1-32, a longer one every 8, and an amber needle (`.needle`) at the current level.
+  Special modes and unused slots show no needle.
+- Control row (`.tile-strip`, solid `--surface-2`, 52 px): a small "Level" label (12 px, `--muted`) and the level number in Plum Mono, tabular, `--text`, 40 px from 768 px up
+  (smaller on phones). Special modes show a short code instead of the number: AB, RM, SOS, STB, BCN, SIG.
+- Right end of the row: up and down keys as one cluster (side by side, 88 x 44 px, divider between, outer corners radius 8, inner 0). Each button is a stable 44 x 44 hit area; only its face sinks 1 px when pressed. Up =
   next entry in the list below, down = previous. List order: (Not used, slots 2-4 only), Red
   moonlight, levels 1-32, Afterburning, S.O.S., 10 Hz strobe, Red beacon, Custom signal.
   At the first or last entry the key is disabled (no shadow, muted).
+- Motion (`src/ui/render/groups.js`; the section is rebuilt on every change, so the module remembers each slot's previous look): stepping a level
+  rolls the number in (old value first, swapped a frame later), slides the needle with a spring ease, fades the text, changes the photo's brightness
+  and cross-fades the photo when the band changes. A tile whose mode changed kind pops in, staggered 50 ms per changed tile (up to 7). Under
+  `prefers-reduced-motion: reduce` none of it runs and tiles are built straight from the new level.
 - Afterburning tile: 2 px `--accent-strong` rim on the photo window, no glow.
 - Not used: the window is an empty recessed well (`--well`) with a muted "Not used" and a "+"; the slot number is printed straight onto it; the strip and keys stay.
 - Inline issues (from `validateConfig` by path) as a small red or amber badge on the tile; the full
@@ -272,8 +277,8 @@ a small dialog/sheet with the choices:
 ### Footer
 
 One bar (panel: `--surface`, 1 px `--line`): left, the Advanced toggle, a flat text control with a
-hover face ("Advanced (vendor safety settings)", lock icon and chevron); right, the loop time in
-a small recessed number window (`--well`, mono tabular number) followed by muted words ("One round takes 19.4 s": how long one round of flashing takes while programming; "loop" is not used because users do not know it), a
+hover face ("Advanced (vendor safety settings)", lock icon and chevron); right, the muted words "Programming takes about 19 s" (`footer.takes`;
+the number is one GIF loop, which is what a run needs: step 4 asks to hold until the red light goes off in 10-20 s), a
 "More" raised-key icon button (menu: Save, Share link, Download GIF, Packet details; the menu is a
 raised surface with a soft shadow) and the amber Program key with a play icon.
 
@@ -284,7 +289,7 @@ Expanding Advanced opens a panel above the footer bar: the warning banner, then 
 Issues strip: when there are warnings or errors, a compact list directly above the footer. An
 error disables Program and the button's accessible description says why.
 
-The round time, More and Program sit in a sticky bottom bar (a panel with a top `--line`) at every width; the
+The programming time, More and Program sit in a sticky bottom bar (a panel with a top `--line`) at every width; the
 Advanced row stays in the page flow.
 
 ### Sub-page generator
@@ -306,11 +311,13 @@ The page strings reach `t()` at runtime through `addStrings()` in `src/ui/i18n.j
 
 - **Intro** (static HTML): what it is and how the light shows the serial. Then two tabs (`src/ui/tabs.js`, tablist pattern with arrow keys).
 - **Read from the light**: Start opens the Program screen in serial mode (`src/ui/serial-mode.js`, see "Modes (final step)"): the
-  programmer's own switch, get-ready (serial tips; `noSwitchTip` drops the extra switch tip), PIN and HOLD steps, then the tap reader as step 4 "Read". No GIF.
-- **Tap reader** (`src/ui/serial-tap.js`; state in `src/core/serial-taps.js`, no DOM): a large tap area; a pointer press or Space/Enter
+  programmer's own switch, get-ready (serial tips; `noSwitchTip` drops the extra switch tip), PIN and HOLD steps, then the tap reader as step 4 "Read" (the tap view lives in the always-dark Program screen). No GIF.
+- **Tap reader** (`src/ui/serial-tap.js`; state in `src/core/serial-taps.js`, no DOM): a large tap area, a recessed well (`.serial-tap`) that flashes flat and light on every tap (`.serial-flash`); a pointer press or Space/Enter
   is one tap (key repeat ignored, Space does not scroll); Backspace or "Undo last tap" removes the last tap, "Delete last digit"
-  removes the digit in progress or else the last finished one, "Start over" clears. Finished digits are chips, the digit in progress
-  is a faded chip of dots. A 200 ms timer settles the last digit (`digitsFromTaps(times, now)`). The status line is a polite live
+  removes the digit in progress or else the last finished one, "Start over" clears. Finished digits are raised chips; the digit in progress (`.is-pending`) is a dashed amber chip with an accessible name. Once the serial is
+  confirmed the digits are laid out by round (`layoutRounds` in `src/ui/serial-rounds.js`, pure, tested): one round per row, equal columns, an amber
+  underline under each digit, a label "Round n" at the row end; the digits before the first round sit on a faded lead row, right-aligned to their columns.
+  Before that, the chips run in one wrapping line. A 200 ms timer settles the last digit (`digitsFromTaps(times, now)`). The status line is a polite live
   region: keep tapping, "Looks like N digits", "Done, you can stop" (plus two short beeps when sound is on), rounds don't match,
   more than 9 flashes. Progress wording: "Digits read: N, no repeat yet. Serials are usually 5-6 digits; seeing one twice takes about
   12 digits", then "Looks like a N-digit serial. About K more to be sure" (K = digits still needed: max(12, 2 x length) minus read).
@@ -325,10 +332,10 @@ The page strings reach `t()` at runtime through `addStrings()` in `src/ui/i18n.j
   long gaps): one long gap may just be the reader pausing, and would wrongly pick the start of the serial. Without them the page
   lists the candidates. The status text is written only when it changes (live region).
 - **Type what you wrote down** (`src/ui/serial-text.js`): `digitsFromText` live; ignored characters (0, letters) are listed in red and, while any is present, no status or result is shown (`readText`).
-- **Result** (`src/ui/serial-result.js`, shared by both tabs): the serial big in mono with Copy (`clipboard.js`) and "Look it up on
+- **Result** (`src/ui/serial-result.js`, shared by both tabs): no box, a hairline above; the serial big in mono with Copy (`clipboard.js`) and "Look it up on
   Lux-RC" (`lookupUrl`, new tab, `noopener noreferrer`). With an unknown start every rotation is listed with its own link and the
   text says only the right one shows the light on Lux-RC.
-- Links: "Read serial" in the quick-start links of the programmer, a pointer in the guide's Programming group.
+- Links: "Read serial" in the programmer's header, a pointer in the guide's Programming group.
 - Nothing is stored or sent; the lookup is a link the user opens.
 
 ## Program screen
