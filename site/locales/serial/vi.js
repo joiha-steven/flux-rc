@@ -34,7 +34,7 @@ export default {
   'serial.ready.wait': 'Sau khi nhập PIN, đèn sẽ nháy các số. Đợi đèn nháy rồi bấm theo từng lần nháy.',
 
   'serial.tap.title': 'Bấm theo nhịp nháy',
-  'serial.tap.hint': 'Mỗi lần đèn nháy thì bấm một cái, vào lúc nào cũng được. Số đầu tiên, vì thấy dở dang, sẽ bị bỏ qua.',
+  'serial.tap.hint': 'Mỗi lần đèn nháy thì bấm một cái, vào lúc nào cũng được. Số đầu tiên có thể bị đếm dở nên trang bỏ qua.',
   'serial.tap.area': 'Bấm mỗi khi đèn nháy',
   'serial.tap.areaKeys': 'Bấm vào đây hoặc nhấn Space',
   'serial.tap.undo': 'Hoàn tác lần bấm',
@@ -55,7 +55,7 @@ export default {
   'serial.status.tooMany': 'Một số mà nháy hơn 9 lần: hoàn tác hoặc làm lại',
 
   'serial.text.label': 'Các số',
-  'serial.text.hint': 'Gõ hoặc dán các số như bạn đã ghi. Dấu cách và dấu gạch ngang sẽ bị bỏ qua. Nên ghi ít nhất hai vòng.',
+  'serial.text.hint': 'Gõ hoặc dán các số như bạn đã ghi, ít nhất hai vòng. Có dấu cách hay gạch ngang cũng được; nếu bạn ghi mỗi vòng thành một cụm (31125 31125), trang sẽ biết serial bắt đầu từ đâu.',
   'serial.text.placeholder': '31125 31125',
   'serial.text.invalid': 'Đã bỏ qua: {chars}. Serial chỉ có các số từ 1 đến 9, không có số 0 và không có chữ.',
   'serial.text.count': 'Đã đọc {n} số',

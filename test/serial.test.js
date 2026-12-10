@@ -182,3 +182,13 @@ test('the programmer and the guide link to the serial page in their own language
     assert.ok(guide.includes(`<a href="${serialPath(language.code)}">`), `${language.code} guide pointer`);
   }
 });
+
+test('typed groups: a whole group that is one rotation names the serial', async () => {
+  const { readText } = await import('../site/src/core/serial-taps.js');
+  assert.equal(readText('24 173124 173124 17').result.serial, '173124');
+  assert.equal(readText('5 31125 31125 311').result.serial, '31125');
+  // Two different rotations written as groups: no guess.
+  assert.equal(readText('173124 241731 173124').result.serial ?? null, null);
+  // No grouping: the start stays unknown.
+  assert.equal(readText('2417312417312417').result.serial, null);
+});

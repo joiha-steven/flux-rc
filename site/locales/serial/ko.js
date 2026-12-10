@@ -55,7 +55,7 @@ export default {
   'serial.status.tooMany': '한 자리에서 9번을 넘게 깜빡였어요. 취소하거나 처음부터 다시 하세요',
 
   'serial.text.label': '숫자',
-  'serial.text.hint': '적어 둔 숫자를 그대로 입력하거나 붙여 넣으세요. 공백과 하이픈은 무시돼요. 적어도 두 바퀴는 적어 두세요.',
+  'serial.text.hint': '적어 둔 숫자를 그대로 입력하거나 붙여 넣으세요(두 바퀴 이상). 공백과 하이픈은 있어도 됩니다. 한 바퀴를 한 묶음으로 적었다면(31125 31125) 시리얼이 어디서 시작하는지 알 수 있습니다.',
   'serial.text.placeholder': '31125 31125',
   'serial.text.invalid': '무시한 문자: {chars}. 시리얼에는 1~9 숫자만 있고, 0이나 글자는 없어요.',
   'serial.text.count': '{n}자리 읽음',

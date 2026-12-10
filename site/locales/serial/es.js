@@ -55,7 +55,7 @@ export default {
   'serial.status.tooMany': 'Más de 9 destellos en un dígito: deshaz o empieza de nuevo',
 
   'serial.text.label': 'Dígitos',
-  'serial.text.hint': 'Escribe o pega los dígitos tal como los anotaste. Se ignoran los espacios y los guiones. Anota al menos dos vueltas.',
+  'serial.text.hint': 'Escribe o pega los dígitos tal como los anotaste, al menos dos vueltas. Los espacios y guiones no molestan; si escribiste una vuelta como grupo (31125 31125), la página sabe dónde empieza el número de serie.',
   'serial.text.placeholder': '31125 31125',
   'serial.text.invalid': 'Ignorado: {chars}. Un número de serie solo tiene los dígitos del 1 al 9, sin 0 ni letras.',
   'serial.text.count': '{n} dígitos leídos',

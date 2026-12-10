@@ -26,7 +26,6 @@ export function resultView(confirmed) {
     h('p', { class: 'hint' }, t('serial.result.candidatesHint')),
     h('ul', { class: 'serial-candidates' }, candidates.map((serial) => h('li', {},
       h('span', { class: 'serial-cand mono', 'data-serial': serial }, serial),
-      h('button', { type: 'button', class: 'btn btn-small', 'aria-label': `${t('serial.result.copy')} ${serial}`, onclick: () => copyText(serial, t('serial.result.copied')) }, t('serial.result.copy')),
       lookupLink(serial, t('serial.result.lookup'), t('serial.result.candidate', { serial }))))));
 }
 

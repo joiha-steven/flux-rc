@@ -55,7 +55,7 @@ export default {
   'serial.status.tooMany': 'More than 9 flashes in one digit: undo or start over',
 
   'serial.text.label': 'Digits',
-  'serial.text.hint': 'Type or paste the digits as you wrote them down. Spaces and dashes are ignored. Write down at least two rounds.',
+  'serial.text.hint': 'Type or paste the digits as you wrote them down, at least two rounds. Spaces and dashes are fine; if you wrote one round as a group (31125 31125), that tells the page where the serial starts.',
   'serial.text.placeholder': '31125 31125',
   'serial.text.invalid': 'Ignored: {chars}. A serial has only the digits 1 to 9, there is no 0 and no letters.',
   'serial.text.count': '{n} digits read',

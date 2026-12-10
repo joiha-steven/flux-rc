@@ -55,7 +55,7 @@ export default {
   'serial.status.tooMany': '一位里闪了超过 9 下：请撤销或重新开始',
 
   'serial.text.label': '数字',
-  'serial.text.hint': '按你记下的样子输入或粘贴数字。空格和连字符会被忽略。请至少记下两轮。',
+  'serial.text.hint': '按你记下的样子输入或粘贴数字，至少两轮。空格和短横线都没关系；如果你把一轮写成一组（31125 31125），页面就能知道序列号从哪里开始。',
   'serial.text.placeholder': '31125 31125',
   'serial.text.invalid': '已忽略：{chars}。序列号只有 1 到 9 这些数字，没有 0，也没有字母。',
   'serial.text.count': '已读取 {n} 位',

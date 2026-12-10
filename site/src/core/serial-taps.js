@@ -19,7 +19,20 @@ export function readState(digits, { cycleStarts = [], error } = {}) {
 /** Typed text: the digits, the ignored characters, and the reading. No reading (null) while any character is ignored: a 0 typed for a missed digit would give a wrong result. */
 export function readText(text) {
   const { digits, invalid } = digitsFromText(text);
-  return { digits, invalid, result: invalid.length ? null : readState(digits) };
+  if (invalid.length) return { digits, invalid, result: null };
+  return { digits, invalid, result: startFromGroups(readState(digits), text) };
+}
+
+/**
+ * People often write the serial in groups ("24 173124 173124 17"): a whole group that is one of the rotations marks
+ * where the serial starts. Only used when exactly one rotation appears as a group, so a stray grouping changes nothing.
+ */
+function startFromGroups(result, text) {
+  if (result.state !== 'confirmed' || result.serial) return result;
+  const groups = new Set(String(text).split(/[^1-9]+/).filter((g) => result.candidates.includes(g)));
+  if (groups.size !== 1) return result;
+  const [serial] = groups;
+  return { ...result, serial, candidates: [serial, ...result.candidates.filter((c) => c !== serial)] };
 }
 
 /** Taps are times in ms on any one clock. `now` is passed in so a timer can settle the last digit. */

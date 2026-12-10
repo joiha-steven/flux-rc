@@ -55,7 +55,7 @@ export default {
   'serial.status.tooMany': 'Mehr als 9 Blitze bei einer Ziffer: rückgängig machen oder neu anfangen',
 
   'serial.text.label': 'Ziffern',
-  'serial.text.hint': 'Tipp oder füg die Ziffern so ein, wie du sie notiert hast. Leerzeichen und Bindestriche werden ignoriert. Notier mindestens zwei Runden.',
+  'serial.text.hint': 'Gib die Ziffern so ein, wie du sie notiert hast, mindestens zwei Runden. Leerzeichen und Bindestriche sind in Ordnung; schreibst du eine Runde als Gruppe (31125 31125), weiß die Seite, wo die Seriennummer beginnt.',
   'serial.text.placeholder': '31125 31125',
   'serial.text.invalid': 'Ignoriert: {chars}. Eine Seriennummer hat nur die Ziffern 1 bis 9, keine 0 und keine Buchstaben.',
   'serial.text.count': '{n} Ziffern gelesen',
