@@ -13,7 +13,6 @@
 .group-controls .switch-track { margin-top: 0; }
 .group-controls .switch-text { padding-top: 0; }
 .group-controls .switch-label { line-height: var(--lh-body); }
-.off-note { color: var(--muted); font-size: var(--fs-body); padding: var(--sp-2); background: var(--well); border: 1px solid var(--well-edge); border-radius: var(--radius); box-shadow: var(--well-shade); }
 
 .tiles { display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-1); }
 /* A tile is a card: a recessed photo window (runtime, power, percent), a tuning scale, and a control row (level on the left, the two step keys on the right). */
