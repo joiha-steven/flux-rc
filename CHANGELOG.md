@@ -7,6 +7,10 @@ The full history is in the git log.
 
 ### Added
 - Mode picker: a rhythm preview for S.O.S., the strobe, the beacon and custom signals. A timeline of one cycle is always there; a small swatch can blink in real time on request. Fast rhythms only run slowed down to 1/10 speed, and nothing blinks if your device asks for less motion.
+- Runtime estimate on each brightness mode: a quiet "about 2-4.5 h" line on the tile and in the mode picker, for the cell
+  you choose above the tiles (18350, 18500, 18650, 21700, CR123A or your own mAh, remembered in this browser only). It is a
+  range, not a promise: high levels say "up to" because heat dims the light, the lowest levels say "days to weeks",
+  and blinking modes show nothing.
 
 ### Changed
 - Top of the page regrouped by job: the topbar keeps only the language and theme keys and a PIN help

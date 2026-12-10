@@ -413,12 +413,71 @@ Tap targets at least 44 px, visible amber focus ring, labels on every control, d
 `prefers-reduced-motion`. Tile photos are decorative (`alt=""`); the tile's accessible name is its
 text ("Mode 2: level 19, 4.6 %, 1.4 W").
 
+## Runtime estimate
+
+A rough battery time per brightness mode, so people can pick levels knowing about how long a cell lasts.
+Core: `src/core/runtime.js` (`estimateRuntime`, `roundRuntime`; tests in `test/runtime.test.js`). Words:
+`src/ui/runtime-text.js`. The cell choice lives in `src/ui/cell-pref.js`: browser prefs
+(`flux-rc:cell:<single|dual-li-ion|dual-cr123a>`, `flux-rc:mah:<same>`), never in the config, so share links,
+saved setups and the programming signal do not change.
+
+**Model.** energy = capacity (mAh) x nominal voltage x cells. Nominal: Li-ion 3.6 V, CR123A 3.0 V; two cells
+in series double the voltage and keep the capacity. Power = the level's listed watts (protocol.md section 5),
+taken as battery input power (an inference: the 371D datasheet limits input current to about 5 A, and
+17 W is about 3.5 V x 5 A), +-15 % because the driver regulates current, so real watts follow LED forward
+voltage and temperature. Efficiency figures are not published, so there is no separate efficiency term.
+
+- minHours = energy x usable-low x load-low / (watts x 1.15); maxHours = energy x usable-high x load-high / (watts x 0.85).
+- Usable share of rated capacity: 0.80 to 0.95 (cells rarely reach the rated figure; the driver cuts at
+  2.8 V per cell and battery stretch dims a nearly empty cell, with no published curve). A guess.
+- High-current derate, Li-ion, by C-rate (amps / rated amp-hours): best case 1 - 0.02 x C (floor 0.85; a Samsung
+  30Q keeps about 97 % at 5 A, 1.7 C), worst case 1 - 0.10 x C (floor 0.60). Guesses, anchored on that one point.
+- CR123A: about 1500 mAh at low drain, much less at high drain; continuous limit about 1.5 A. Share kept
+  runs from 1 at no load to 0.65 (best) / 0.35 (worst) at 1.5 A. Guesses.
+- Typical quality cells (the user can override mAh, 100 to 20000): 18350 1100, 18500 1600, 18650 3000, 21700 4500, CR123A 1500.
+- Rounded so it does not look exact: minutes under 1 h (steps of 5), hours up to the point where the middle of the
+  range reaches 48 h (steps of 0.5 under 5 h, else 1), then days (0.5, 1, or 7 from 14 days). The low end rounds
+  down and the high end up. The tile shows "about 2-4.5 h", or one number when both ends round to the same value.
+
+**Where it declines to give a range.**
+- `tooLow`: listed power under 20 mW (levels 1-8). The driver's own drain dominates and is unknown; the tile says
+  "days to weeks".
+- `blinking`: S.O.S., strobe, beacon, custom signal. Average power depends on the duty cycle and is not published; nothing is shown.
+  Red moonlight has no published power either (`unknownPower`); nothing is shown.
+- `cellLimit`: two CR123A above 1.5 A, that is above about 9 W: level 26 and up and afterburning (the light itself limits
+  CR123A output to 8.8 W, which is why the picker warns). The tile says "over cell limit".
+- `heatLimited`: above 5 W (level 23 and up). Rule of thumb, not a datasheet figure: how many watts a body can shed
+  is not published. The light dims at its cutoff temperature, so the full-power time is a ceiling and the tile
+  reads "up to ...". The threshold is the same for one and two cells because it is about body heat, not the battery.
+- One cell is capped at about 17 W (level 28) by the 5 A input limit, so levels 29-32 and afterburning on one cell
+  are estimated at 17 W and flagged `capped`.
+- `upperBound`: 20 to 100 mW (levels 9-12). Standby drain is unknown, so the number is a
+  best case and the tile reads "up to ...".
+
+**UI.** A quiet third line on each tile plate (`.tile-runtime`, 12/16, `--photo-muted`) with the short text. Above
+each group's tiles: "Runtime on" and a select (18350 / 18500 / 18650 / 21700 / Custom mAh; the dual group with
+CR123A offers CR123A / Custom mAh), a recessed mAh field (up to 5 digits, error text when outside 100-20000, and
+no runtime lines until fixed) and an info button that shows the note under the row. The mode picker's detail bar
+and the cells' accessible names add the longer sentence ("Level 21 · 10 % · 3 W · About 2-4.5 h on 18650"); the
+tile's accessible name gets it too. Changing the choice re-renders the groups via `store.replace(store.get())`:
+the config is untouched.
+
+**Ignored on purpose** (the note says so): heat, cell age and internal resistance, LED variant and tint, the
+temperature of the day, and standby drain.
+
+**Sources.** Lux-RC 371D datasheet, https://lux-rc.com/data/files/pdf/LUXRC-371D-R1-EN.pdf (constant-current boost,
+input current limit about 5 A, 2.8 V per-cell low-voltage cut, battery stretch, thermal regulation); Cell capacities are typical
+quality-cell figures; the 30Q point (about 97 % kept at 5 A) is a Samsung 30Q figure from the research notes, not re-checked here.
+
+**Unknown.** Converter efficiency; the battery-stretch curve; sustained watts per body; standby drain at the lowest
+levels; real capacity at high current for most cells; moonlight and blinking average power.
+
 ## States to check
 
 Widths 375, 768 and 1440. Both groups off; one group off; only slot 1 used; all slots used; an
 afterburning tile; a custom signal tile; an error (custom signal 250 ms on + 32 ms off) disabling
 Program; Advanced open; mode picker open; Saved empty and with a very long name; Program screen
-(both steps); no `localStorage`.
+(both steps); no `localStorage`; runtime lines with a custom mAh that is empty, invalid or at its largest.
 
 ## Wording (checked against the original programmer)
 

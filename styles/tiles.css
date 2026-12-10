@@ -146,3 +146,17 @@
 /* Narrow phones: a tighter column gap keeps "Two cells in series" on one line next to the Use switch. */
 @media (max-width: 479px) { .group-head { column-gap: var(--sp-1); } }
 @media (min-width: 1024px) { .tile { aspect-ratio: 1.2 / 1; } }
+
+/* Runtime estimate: a third quiet line on the tile plate, and the cell choice row above the tiles. */
+.tile-runtime { font-size: 12px; line-height: 16px; font-weight: 500; color: var(--photo-muted); font-variant-numeric: tabular-nums; }
+.runtime-bar { display: grid; gap: var(--sp-1); min-width: 0; }
+.runtime-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-1); min-width: 0; }
+.runtime-label { color: var(--muted); font-size: var(--fs-small); line-height: var(--lh-small); }
+.runtime-row .select-field { flex: 0 1 190px; min-width: 150px; }
+.runtime-mah { display: flex; align-items: center; gap: var(--sp-1); min-width: 0; }
+.runtime-mah .text-input { width: 84px; min-width: 0; }
+.runtime-unit { color: var(--muted); font-size: var(--fs-small); }
+.runtime-info { flex: none; }
+.runtime-note, .runtime-err { max-width: 70ch; margin: 0; }
+.runtime-err { color: var(--danger); }
+.runtime-note[hidden] { display: none; }
