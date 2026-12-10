@@ -31,7 +31,7 @@ export function runtimeBar(group, cells, redraw) {
       'aria-label': t('runtime.mah'), 'aria-invalid': choice.valid ? null : 'true', 'aria-describedby': choice.valid ? null : `${key}-err`,
       onchange: (e) => { saveCustomMah(group, cells, e.target.value.trim()); redraw(); },
     }),
-    h('span', { class: 'runtime-unit' }, 'mAh'));
+    h('span', { class: 'runtime-unit' }, t('runtime.unit.mah')));
   return h('div', { class: 'runtime-bar' },
     h('div', { class: 'runtime-row' },
       h('span', { class: 'runtime-label', 'aria-hidden': 'true' }, t('runtime.label')),
