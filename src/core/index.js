@@ -8,3 +8,4 @@ export { parseSource } from './source.js';
 export { modeCode, describeMode } from './modes.js';
 export { LEVELS, AFTERBURNING } from './levels.js';
 export { scales } from './scales.js';
+export { estimateRuntime, roundRuntime, cellCapacity, modeWatts, CELL_SIZES, MAH_RANGE } from './runtime.js';

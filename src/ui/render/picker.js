@@ -4,6 +4,7 @@ import { openDialog } from '../dialog.js';
 import { segmented } from '../controls.js';
 import { LEVELS } from '../../core/index.js';
 import { t } from '../i18n.js';
+import { runtimeText } from '../runtime-text.js';
 import { durationText, modePercent } from '../mode-text.js';
 import { ENTRIES, entryIndex, entryMode, beam, entryName, entryDetail, entryFull } from '../modes-list.js';
 
@@ -23,11 +24,12 @@ const OTHER_ORDER = [34, 1, 35, 36, 37, 38, 0]; // ENTRIES indexes: afterburning
 const LEVEL_INDEXES = Array.from({ length: 32 }, (_, i) => i + 2);
 
 /** `slotMode` is the slot's own mode: the current cell shows it, so a custom signal shows its real colour and timing. */
-function cell(index, current, slotMode, onPick) {
+function cell(index, current, slotMode, onPick, runtimeOf) {
   const mode = index === current && slotMode ? slotMode : ENTRIES[index];
   const art = beam(mode);
   const level = mode?.type === 'level';
-  const text = entryFull(mode);
+  const runtime = runtimeOf(mode);
+  const text = runtime ? t('picker.withRuntime', { text: entryFull(mode), runtime }) : entryFull(mode);
   // Text sits on solid plates (see overlays.css) so it reads on every photo; the picked cell also gets a check, so it is not colour only.
   const inner = level
     ? [h('b', { class: 'pick-num mono' }, mode.level), h('span', { class: 'pick-level-text' }, h('span', { class: 'pick-power' }, LEVELS[mode.level - 1].power), h('span', { class: 'pick-percent' }, modePercent(mode)))]
@@ -81,14 +83,16 @@ export function openPicker(store, key, i) {
   const dlg = openDialog(title, (render, d) => {
     const mode = store.get()[key].modes[i];
     const current = entryIndex(mode);
+    const cells = store.get().dual.cells;
+    const runtimeOf = (m) => (m ? runtimeText(m, key, cells)?.detail : null);
     const pick = (index) => {
       store.update((n) => { n[key].modes[i] = entryMode(index, n[key].modes[i]); });
       if (ENTRIES[index]?.type === 'signal') render(); else d.close();
     };
     const bar = h('div', { class: 'pick-detailbar', 'aria-hidden': 'true' });
-    const levels = h('div', { class: 'pick-grid pick-levels', role: 'group', 'aria-label': t('picker.levels') }, LEVEL_INDEXES.map((x) => cell(x, current, mode, pick)));
+    const levels = h('div', { class: 'pick-grid pick-levels', role: 'group', 'aria-label': t('picker.levels') }, LEVEL_INDEXES.map((x) => cell(x, current, mode, pick, runtimeOf)));
     const others = h('div', { class: 'pick-grid pick-others', role: 'group', 'aria-label': t('picker.others') },
-      OTHER_ORDER.filter((x) => x !== 0 || i > 0).map((x) => cell(x, current, mode, pick)));
+      OTHER_ORDER.filter((x) => x !== 0 || i > 0).map((x) => cell(x, current, mode, pick, runtimeOf)));
     const grids = h('div', { class: 'pick-grids' }, levels, h('h3', { class: 'pick-heading' }, t('picker.others')), others);
     (grids.querySelector('[aria-current="true"]') ?? grids.querySelector('.pick')).tabIndex = 0;
     arrowKeys(grids);

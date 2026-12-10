@@ -5,6 +5,12 @@ The full history is in the git log.
 
 ## 2026-12-10
 
+### Added
+- Runtime estimate on each brightness mode: a quiet "about 2-4.5 h" line on the tile and in the mode picker, for the cell
+  you choose above the tiles (18350, 18500, 18650, 21700, CR123A or your own mAh, remembered in this browser only). It is a
+  range, not a promise: high levels say "up to" because heat dims the light, the lowest levels say "days to weeks",
+  and blinking modes show nothing.
+
 ### Changed
 - Top of the page regrouped by job: the topbar keeps only the language and theme keys and a PIN help
   link (a globe marks the language key). Presets and Saved left the topbar: a "Start from a template"
