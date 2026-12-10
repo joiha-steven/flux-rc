@@ -384,7 +384,9 @@ Timing (manual limits in brackets):
   white in any theme, A4 and Letter, one page: wordmark and date, each enabled group (cell type) with its modes in order
   (number, name, "% · W", the runtime text of the cell chosen on the page; blinking modes by name only), memory, protection,
   stretch, advanced settings that are not "keep", then the QR with its hint and the link text. An "Include PIN" checkbox
-  (off by default, shown only when a PIN is set) adds the PIN line; the link and QR always carry the config as it is.
+  (off by default, shown only when a PIN is set) adds the PIN line. Unticked, the card's link and QR are made from a copy with the PIN set to "keep" and default digits
+  (`cardSource` in `src/ui/share-dialog.js`), because the short code stores digits even for "keep"; the dialog's own link
+  and QR still carry the whole config.
 - **Programmed on this device** (Saved dialog, below the saved list): when the Program screen reaches its success view
   (the user confirmed the red went off; not when it is aborted or still red) the config is stored in `flux-rc:history` as
   `{ at, config }`, newest first, at most 10, skipped when identical to the newest (`src/ui/history-store.js`). Each row shows
