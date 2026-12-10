@@ -33,7 +33,7 @@
   <link rel="alternate" hreflang="x-default" href="https://flux-rc.stevensdesk.com/">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="dark light">
-  <meta name="theme-color" content="#20211f">
+  <meta name="theme-color" content="#1d1e1c">
   <!-- Apply the theme (saved choice, else the browser setting) before the stylesheets paint, so there is no flash. Same rule and key as src/ui/theme.js. -->
   <script>
     try { var t = localStorage.getItem('flux-rc:theme'); if (t !== 'light' && t !== 'dark') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'; if (t === 'light' && CSS.supports('color', 'light-dark(red, red)')) document.documentElement.setAttribute('data-theme', t); } catch (e) {}
@@ -68,6 +68,7 @@
   <link rel="stylesheet" href="/styles/controls.css">
   <link rel="stylesheet" href="/styles/tiles.css">
   <link rel="stylesheet" href="/styles/overlays.css">
+  <link rel="stylesheet" href="/styles/frame.css">
   <link rel="stylesheet" href="/styles/program.css">
   <link rel="stylesheet" href="/styles/print.css">
   <link rel="preload" href="/assets/fonts/plum-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -160,10 +161,13 @@
 <body>
 <div id="app">
   <header class="topbar">
-    <div class="page topbar-inner">
+    <div class="page topbar-inner topbar-main">
       <div class="brand">
         <h1 class="wordmark">flux-rc</h1>
-        <p class="tagline"><span data-i18n="topbar.tagline">Программатор для кастомных фонарей с модулем Lux-RC 371D, 371 v2.0 или 372 v2.0, например Oveready TorchLAB BOSS 35/70, Future BOSS и Lux-RC Minion.</span> <a class="tagline-help" id="btn-guide-text" href="/ru/guide/" data-i18n="topbar.help" data-guide-link>Справка по PIN</a></p>
+      </div>
+      <div class="topbar-nav">
+        <a class="nav-link" id="btn-guide" href="/ru/guide/" data-guide-link><span class="l" data-i18n="topbar.help">Справка по PIN</span><span class="s" data-i18n="topbar.helpShort">PIN</span></a>
+        <a class="nav-link" id="btn-serial" href="/ru/serial/"><span class="l" data-i18n="topbar.serial">Серийный номер</span><span class="s" data-i18n="topbar.serialShort">Серийный</span></a>
       </div>
       <div class="topbar-tools">
         <div class="menu-wrap lang-wrap">
@@ -171,12 +175,14 @@
         </div>
         <button type="button" class="btn btn-outline btn-icon" id="btn-theme" aria-label="Switch to light theme" title="Switch to light theme"></button>
       </div>
-      <div class="topbar-actions">
-        <a class="btn btn-outline" id="btn-guide" href="/ru/guide/" aria-label="Справка по PIN" title="Справка по PIN" data-i18n-attr="aria-label:topbar.help;title:topbar.help" data-guide-link>
-          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5C4 5 4.4 4.5 5 4.5h5c1 0 2 .8 2 2V20c0-.9-.9-1.5-2-1.5H5c-.6 0-1-.4-1-1zM20 5.5c0-.5-.4-1-1-1h-5c-1 0-2 .8-2 2V20c0-.9.9-1.5 2-1.5h5c.6 0 1-.4 1-1z"/></svg>
-          <span class="btn-label" data-i18n="topbar.help">Справка по PIN</span>
-        </a>
-      </div>
+    </div>
+    <div class="page hero">
+      <ol class="flow">
+        <li class="on"><span class="n">1</span><span data-i18n="steps.pick">Режимы</span></li>
+        <li><span class="n">2</span><span data-i18n="steps.pin">Ввести PIN</span></li>
+        <li><span class="n">3</span><span data-i18n="steps.program">Запустить</span><span class="x" data-i18n="steps.programMore">, приложить фонарь к экрану</span></li>
+      </ol>
+      <p class="fits" data-i18n="topbar.fits">Для Oveready BOSS 35/70, Future BOSS и Lux-RC Minion · драйверы 371D, 371 v2.0 и 372 v2.0</p>
     </div>
   </header>
 
@@ -184,17 +190,21 @@
     <!-- The noscript text cannot use modules, so it stays English. i18n key: boot.noscript (checked by test/i18n.test.js). -->
     <noscript><p class="note">flux-rc needs JavaScript to build the programming signal.</p></noscript>
     <section class="quick" aria-labelledby="h-quick">
-      <h2 id="h-quick" data-i18n="quick.title">С чего начать</h2>
-      <div id="quick"></div>
-      <div class="quick-more">
-        <button type="button" class="quick-link" id="btn-presets" data-i18n="quick.more">Пресеты производителей</button>
-        <button type="button" class="quick-link" id="btn-saved" data-i18n="quick.saved">Мои сохранённые</button>
-        <a class="quick-link" id="btn-serial" href="/ru/serial/" data-i18n="quick.serial">Серийный номер</a>
+      <div class="sec-head">
+        <h2 id="h-quick"><span class="no" aria-hidden="true">01</span><span data-i18n="quick.title">С чего начать</span></h2>
+        <div class="side">
+          <button type="button" class="btn btn-ghost" id="btn-presets" data-i18n="quick.more">Пресеты производителей</button>
+          <button type="button" class="btn btn-ghost" id="btn-saved" data-i18n="quick.saved">Мои сохранённые</button>
+        </div>
       </div>
+      <div id="quick"></div>
     </section>
-    <div id="groups" class="groups"></div>
+    <section class="modes-section" aria-labelledby="h-modes">
+      <div class="sec-head"><h2 id="h-modes"><span class="no" aria-hidden="true">02</span><span data-i18n="groups.title">Режимы</span></h2></div>
+      <div id="groups" class="groups"></div>
+    </section>
     <section class="behaviour" aria-labelledby="h-behaviour">
-      <h2 id="h-behaviour" data-i18n="behaviour.title">Настройки</h2>
+      <div class="sec-head"><h2 id="h-behaviour"><span class="no" aria-hidden="true">03</span><span data-i18n="behaviour.title">Настройки</span></h2></div>
       <div id="behaviour"></div>
     </section>
     <div class="end">

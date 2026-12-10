@@ -22,11 +22,6 @@
 a.wordmark { position: relative; text-decoration: none; }
 a.wordmark::after { content: ""; position: absolute; inset: calc((32px - var(--tap)) / 2) 0; } /* tap area of --tap without changing the box */ /* the guide's wordmark is a link home; same box as the programmer's h1 */
 .topbar-actions { grid-area: acts; display: flex; gap: var(--sp-1); }
-/* Narrow phones: no room for the Help key next to the pair, so a text link at the end of the tagline (#btn-guide-text) takes over. One visible help link per width. */
-@media (max-width: 479px) {
-  .topbar-actions:has(> #btn-guide) { display: none; }
-  .topbar-inner:has(#btn-guide) { grid-template-columns: minmax(min-content, 1fr) auto; grid-template-areas: "mark tools" "tag tag"; }
-}
 @media (min-width: 720px) {
   .topbar-inner { column-gap: var(--sp-2); padding-top: var(--sp-3); padding-bottom: var(--sp-3); }
 }
@@ -52,42 +47,8 @@ a.wordmark::after { content: ""; position: absolute; inset: calc((32px - var(--t
 .boot-failed { display: grid; gap: var(--sp-2); justify-items: start; }
 html[data-ready] .boot-failed { display: none; }
 
-.pills { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-rows: 1fr; gap: var(--sp-1); }
-.pill {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  min-height: var(--tap);
-  padding: 0 var(--sp-3);
-  border: 1px solid var(--key-edge);
-  border-radius: var(--radius-s);
-  background: var(--key);
-  box-shadow: inset 0 1px 0 var(--key-hi), var(--key-drop);
-  font-weight: 500;
-  transition: transform var(--press), box-shadow var(--press), background var(--press);
-}
-/* The mark slot is always there (key-edge colour) so the label does not shift when a preset is selected. */
-.pill::before { content: ""; flex: none; width: 8px; height: 3px; border-radius: 2px; background: var(--key-edge); }
-.pill:hover { background: var(--key-hover); }
-.pill:active { transform: translateY(1px); box-shadow: inset 0 1px 0 var(--key-hi); }
-.pill[aria-pressed="true"] { background: var(--surface-2); box-shadow: var(--well-shade); }
-.pill[aria-pressed="true"]::before { background: var(--accent); }
 .quick-desc { color: var(--muted); font-size: var(--fs-small); line-height: var(--lh-small); min-height: var(--lh-small); margin-top: var(--sp-1); }
-/* Six keys: 3 x 2 equal columns (minmax 0 so a long name cannot widen the grid), one row of six from 1024 px. Phones keep the bar before the label like wider screens; the key is tighter so long names such as "Тактический" fit. */
-@media (min-width: 1024px) { .pills { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
-@media (max-width: 767px) {
-  .pill { gap: 4px; padding: 0 var(--sp-1) 0 4px; hyphens: auto; text-align: center; }
-}
 .quick { display: grid; gap: var(--sp-1); }
-.quick-more { display: flex; flex-wrap: wrap; gap: 0 var(--sp-2); }
-.quick-link { display: inline-flex; align-items: center; min-height: var(--tap); padding: 0; background: none; border: 0; color: var(--accent-strong); font: inherit; font-size: var(--fs-small); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
-.quick-link:hover { color: var(--text); }
-/* Narrow phones: the Help key is hidden, so the help link sits at the end of the tagline, inline in the sentence. */
-.tagline-help { display: none; position: relative; color: var(--accent-strong); text-underline-offset: 3px; white-space: nowrap; }
-.tagline-help::after { content: ""; position: absolute; left: -8px; right: -8px; top: 50%; height: var(--tap); transform: translateY(-50%); } /* --tap hit area without growing the line */
-.tagline-help:hover { color: var(--text); }
-@media (max-width: 479px) { .tagline-help { display: inline; } }
 
 .behaviour { display: grid; gap: var(--sp-2); }
 .options { display: grid; gap: var(--sp-1); grid-template-columns: 1fr 1fr; }
@@ -122,26 +83,23 @@ html[data-ready] .boot-failed { display: none; }
 /* Footer */
 .end { display: grid; gap: var(--sp-1); }
 .issues-strip { display: grid; gap: 4px; }
-.advanced-panel { display: grid; gap: var(--sp-2); padding: var(--sp-2); background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); }
+.advanced-panel { display: grid; gap: var(--sp-2); padding: var(--sp-2) 0; border-top: 1px solid var(--hair); }
 .footer {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: var(--sp-2);
-  padding: var(--sp-1) var(--sp-2);
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
+  padding: var(--sp-1) 0;
+  border-top: 1px solid var(--hair);
 }
-.adv-toggle { display: flex; align-items: center; gap: var(--sp-1); min-height: var(--tap); flex: 1; min-width: 0; background: none; border: 0; padding: 0 12px; margin-left: -12px; text-align: left; font-weight: 500; border-radius: var(--radius-s); transition: background var(--press); }
-.adv-toggle:hover { background: var(--surface-2); }
+.adv-toggle { display: flex; align-items: center; gap: var(--sp-1); min-height: var(--tap); flex: 1; min-width: 0; background: none; border: 0; padding: 0; text-align: left; font-weight: 500; border-radius: var(--radius-s); }
 .adv-toggle > .icon { color: var(--muted); }
 .adv-toggle .muted { font-weight: 400; }
 .footer-actions { position: relative; display: flex; align-items: center; gap: var(--sp-1); flex: none; }
 .loop { display: grid; margin-right: var(--sp-1); color: var(--muted); font-size: var(--fs-small); line-height: var(--lh-small); }
 .loop > span:first-child { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-1); }
-/* The loop time sits in a small recessed number window. */
-.loop b { padding: 4px 10px; border: 1px solid var(--well-edge); border-radius: var(--radius-s); background: var(--well); box-shadow: var(--well-shade); font: 500 var(--fs-body)/var(--lh-small) var(--mono); font-variant-numeric: tabular-nums; color: var(--text); white-space: nowrap; }
+/* The time is plain bold mono text in a quiet line. */
+.loop b { font: 600 var(--fs-body)/var(--lh-small) var(--mono); font-variant-numeric: tabular-nums; color: var(--text); white-space: nowrap; }
 .loop-error { color: var(--danger); font-size: var(--fs-caption); line-height: var(--lh-caption); }
 .menu-wrap { position: relative; }
 .menu {
@@ -174,13 +132,13 @@ html[data-ready] .boot-failed { display: none; }
   padding-block: 4px;
   justify-content: flex-end;
   padding-inline: max(var(--gutter), calc((100% - var(--page-max)) / 2 + var(--gutter)));
-  background: var(--surface);
-  border-top: 1px solid var(--line);
+  background: var(--bg);
+  border-top: 1px solid var(--hair);
 }
 .footer-actions .loop { flex: 1; margin-right: 0; min-width: 0; }
 
 /* About / disclaimer at the end of the page. */
-.about { border-top: 1px solid var(--line); padding-top: var(--sp-3); max-width: 68ch; color: var(--muted); font-size: var(--fs-small); line-height: var(--lh-small); }
+.about { border-top: 1px solid var(--hair); padding-top: var(--sp-3); max-width: 68ch; color: var(--muted); font-size: var(--fs-small); line-height: var(--lh-small); }
 .about h2 { color: var(--text); font-size: var(--fs-body); line-height: var(--lh-body); font-weight: 600; margin: 0 0 var(--sp-1); }
 .about p { margin: 0 0 var(--sp-1); }
 .about p:last-child { margin-bottom: 0; }

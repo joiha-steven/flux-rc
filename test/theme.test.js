@@ -31,10 +31,10 @@ test('themeLabel says what a click switches to', () => {
 });
 
 test('themeColor gives the theme background for the browser bar', () => {
-  assert.equal(themeColor('light'), '#e6e3dc');
-  assert.equal(themeColor('dark'), '#20211f');
-  assert.equal(themeColor('auto'), '#20211f');
-  assert.equal(themeColor(undefined), '#20211f');
+  assert.equal(themeColor('light'), '#e7e3da');
+  assert.equal(themeColor('dark'), '#1d1e1c');
+  assert.equal(themeColor('auto'), '#1d1e1c');
+  assert.equal(themeColor(undefined), '#1d1e1c');
 });
 
 test('themeSupported is false when CSS.supports is missing or throws', () => {

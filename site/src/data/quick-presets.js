@@ -21,13 +21,14 @@ function quickConfig(modes, memory, dualModes = null) {
   return config;
 }
 
-/** Adds `name` and `description` getters: the locale's "quickPreset.<id>.name" / ".description". */
+/** Adds `name`, `subtitle` and `description` getters: the locale's "quickPreset.<id>.name" / ".description". */
 const withText = (preset) => Object.defineProperties(preset, {
   name: { get: () => t(`quickPreset.${preset.id}.name`), enumerable: true },
+  subtitle: { get: () => t(`quickPreset.${preset.id}.sub`), enumerable: true },
   description: { get: () => t(`quickPreset.${preset.id}.description`), enumerable: true },
 });
 
-/** @type {{ id: string, name: string, description: string, config: object }[]} */
+/** @type {{ id: string, name: string, subtitle: string, description: string, config: object }[]} */
 export const QUICK_PRESETS = [
   {
     id: 'everyday',

@@ -138,7 +138,7 @@ export function createTranslator(locales, code, fallback = FALLBACK) {
   }
   /**
    * Like t(), but returns an array of pieces so params can be DOM nodes (a link, a <b>):
-   * h('span', {}, tParts('footer.perLoop', { loop: h('b', {}, '7.9 s') })).
+   * h('span', {}, tParts('footer.takes', { loop: h('b', {}, '7.9 s') })).
    */
   function tParts(key, params = {}) {
     return t(key).split(/\{(\w+)\}/).map((piece, i) => {

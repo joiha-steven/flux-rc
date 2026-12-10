@@ -177,7 +177,7 @@ test('every serial locale has exactly the keys and placeholders of en, no empty 
 test('the programmer and the guide link to the serial page in their own language', () => {
   for (const language of LANGUAGES) {
     const main = read(language.path ? `${language.path}/index.html` : 'index.html');
-    assert.equal(main.match(/<a class="quick-link" id="btn-serial" href="([^"]*)"/)[1], serialPath(language.code), language.code);
+    assert.equal(main.match(/<a class="nav-link" id="btn-serial" href="([^"]*)"/)[1], serialPath(language.code), language.code);
     const guide = read(language.path ? `${language.path}/guide/index.html` : 'guide/index.html');
     assert.ok(guide.includes(`<a href="${serialPath(language.code)}">`), `${language.code} guide pointer`);
   }

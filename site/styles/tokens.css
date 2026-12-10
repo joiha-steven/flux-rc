@@ -9,10 +9,14 @@
    so the Program screen stays dark in both themes. */
 :root {
   color-scheme: dark;
-  --bg: #20211f;
-  --surface: #272825;
+  --bg: #1d1e1c;
+  --surface: #252623;
   --surface-2: #2d2e2b;
   --line: #3a3b37;
+  /* Hairline between page sections. */
+  --hair: #343531;
+  /* Dot grille: one dot every 14 px (a texture, not a gradient fill). */
+  --dot: rgb(255 255 255 / 0.045);
   --text: #e8e6de;
   --muted: #a4a197;
   /* Raised key: face, hover face, edge, the 1 px highlight on its top edge and its short drop shadow. */
@@ -79,22 +83,26 @@
 @supports (color: light-dark(red, red)) {
   :root {
     color-scheme: dark;
-    --bg: light-dark(#e6e3dc, #20211f);
-    --surface: light-dark(#efede7, #272825);
+    --bg: light-dark(#e7e3da, #1d1e1c);
+    --surface: light-dark(#efebe3, #252623);
     --surface-2: light-dark(#e8e5de, #2d2e2b);
     --line: light-dark(#cdc9bf, #3a3b37);
-    --text: light-dark(#1d1c19, #e8e6de);
-    --muted: light-dark(#5c5850, #a4a197);
-    --key: light-dark(#f9f8f4, #30312e);
+    --hair: light-dark(#cfc9bc, #343531);
+    --dot: light-dark(rgb(0 0 0 / 0.07), rgb(255 255 255 / 0.045));
+    --text: light-dark(#24231f, #e8e6de);
+    --muted: light-dark(#6e6a60, #a4a197);
+    --key: light-dark(#f7f5f0, #30312e);
     --key-hover: light-dark(#ffffff, #373834);
-    --key-edge: light-dark(#c4bfb4, #454641);
+    --key-edge: light-dark(#c9c3b6, #454641);
     --key-hi: light-dark(rgb(255 255 255 / 0.9), rgb(255 255 255 / 0.07));
     --drop-1: light-dark(rgb(70 60 45 / 0.22), rgb(0 0 0 / 0.55));
     --drop-2: light-dark(rgb(70 60 45 / 0.12), rgb(0 0 0 / 0.25));
-    --well: light-dark(#d9d5cc, #151613);
+    --well: light-dark(#d9d4c8, #151613);
     --well-edge: light-dark(#bdb8ad, #0c0d0b);
     --well-shade: inset 0 1px 2px light-dark(rgb(70 60 45 / 0.22), rgb(0 0 0 / 0.55));
-    --accent-edge: light-dark(#b07a28, #a8701f);
+    --accent: light-dark(#e8962a, #eba43b);
+    --on-accent: light-dark(#1f1203, #1a1205);
+    --accent-edge: light-dark(#b46a12, #a8701f);
     --accent-strong: light-dark(#844b00, #eba43b);
     --accent-glow: light-dark(rgb(132 75 0 / 0.3), rgb(235 164 59 / 0.4));
     --danger: light-dark(#c0272d, #ff6b6b);
@@ -104,12 +112,19 @@
     --shadow: light-dark(rgb(29 28 25 / 0.18), rgb(0 0 0 / 0.5));
   }
   html[data-theme="light"] { color-scheme: light; }
+  html[data-theme="light"] body { --noise: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .06 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url%28%23n%29'/%3E%3C/svg%3E"); }
 }
 @media (min-width: 768px) { :root { --gutter: 24px; --tile-number: 40px; } }
 
 *, *::before, *::after { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
-body { margin: 0; background: var(--bg); color: var(--text); font: 400 var(--fs-body)/var(--lh-body) var(--font); font-variant-numeric: tabular-nums; -webkit-font-smoothing: antialiased; }
+/* Matte instrument finish: a fine dot grille plus very faint noise (inline SVG, no request). The noise is white on dark, black on light. */
+body {
+  --noise: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .05 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url%28%23n%29'/%3E%3C/svg%3E");
+  margin: 0; background-color: var(--bg);
+  background-image: radial-gradient(var(--dot) 1px, transparent 1.2px), var(--noise); background-size: 14px 14px, 160px 160px;
+  color: var(--text); font: 400 var(--fs-body)/var(--lh-body) var(--font); font-variant-numeric: tabular-nums; -webkit-font-smoothing: antialiased;
+}
 h1, h2, h3, h4, p, ul, ol, dl, dd, fieldset { margin: 0; padding: 0; }
 ul, ol { list-style: none; }
 fieldset { border: 0; min-width: 0; }

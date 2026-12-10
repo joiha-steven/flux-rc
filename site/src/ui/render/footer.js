@@ -23,7 +23,7 @@ export function mountFooter({ footer, strip, panel, store, actions }) {
   function draw(c) {
     const d = derive(c);
     const reason = d.errors[0] && issueText(d.errors[0]);
-    const loop = d.program ? t('unit.seconds', { n: (d.program.durationMs / 1000).toFixed(1) }) : '—';
+    const loop = d.program ? t('unit.seconds', { n: Math.max(1, Math.round(d.program.durationMs / 1000)) }) : '—';
     const blocked = d.canProgram ? '' : t('footer.blocked', { reason: reason || t('footer.blockedUnknown') });
     const item = (label, fn) => h('button', { type: 'button', class: 'menu-item', onclick: () => { menuOpen = false; draw(store.get()); fn(); } }, label);
     strip.hidden = d.issues.length === 0;
@@ -34,7 +34,7 @@ export function mountFooter({ footer, strip, panel, store, actions }) {
         onclick: () => { advOpen = !advOpen; draw(store.get()); } },
       icon('lock'), h('span', {}, tParts('footer.advanced', { note: h('span', { class: 'muted' }, t('footer.advancedNote')) })), icon(advOpen ? 'chevronUp' : 'chevronDown', 16)),
       h('div', { class: 'footer-actions' },
-        h('p', { class: 'loop' }, h('span', {}, tParts('footer.perLoop', { loop: h('b', {}, loop) })), !d.canProgram && h('span', { class: 'loop-error' }, t('footer.fixErrors'))),
+        h('p', { class: 'loop' }, h('span', {}, tParts('footer.takes', { loop: h('b', {}, loop) })), !d.canProgram && h('span', { class: 'loop-error' }, t('footer.fixErrors'))),
         h('div', { class: 'menu-wrap' },
           h('button', { type: 'button', class: 'btn btn-icon', 'data-k': 'more', 'aria-label': t('footer.more'), 'aria-haspopup': 'true', 'aria-expanded': String(menuOpen), onclick: () => setMenu(!menuOpen) }, icon('more')),
           menuOpen && h('div', { class: 'menu' },

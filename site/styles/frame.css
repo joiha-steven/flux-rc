@@ -1,0 +1,65 @@
+/* Programmer page frame: header nav, step strip, numbered sections on hairlines, template keys in one recessed
+   housing, and the collapsed "off" cell group. Colours come from tokens.css; no gradients (the dot grille is a texture on <body>). */
+
+/* Header: wordmark left, PIN help / Read serial, language + theme keys, hairline underneath. */
+.topbar-inner.topbar-main { grid-template-columns: minmax(min-content, 1fr) auto auto; grid-template-areas: "mark nav tools"; padding-top: var(--sp-2); padding-bottom: var(--sp-1); }
+.topbar-nav { grid-area: nav; display: flex; gap: 2px; margin-right: var(--sp-1); }
+.nav-link { display: inline-flex; align-items: center; min-height: var(--tap); padding: 0 12px; border-radius: var(--radius-s); color: var(--text); font-size: var(--fs-small); text-decoration: none; white-space: nowrap; transition: background var(--press); }
+.nav-link:hover { background: var(--key); }
+.nav-link .s { display: none; }
+@media (max-width: 600px) {
+  .nav-link .l { display: none; }
+  .nav-link .s { display: inline; }
+  .nav-link { padding: 0 10px; }
+  .topbar-main .wordmark { font-size: 22px; }
+  .topbar-main .lang-btn { min-width: var(--tap); }
+}
+
+/* Steps strip and the supported-lights line. */
+.hero { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px var(--sp-3); padding-top: var(--sp-1); padding-bottom: var(--sp-1); }
+.flow { display: flex; flex-wrap: wrap; row-gap: var(--sp-1); }
+.flow li { display: flex; align-items: center; gap: var(--sp-1); color: var(--muted); font-size: var(--fs-small); line-height: var(--lh-small); }
+.flow li + li::before { content: ""; width: 20px; height: 1px; margin: 0 10px; background: var(--key-edge); }
+.flow .n { display: grid; place-items: center; flex: none; width: 22px; height: 22px; border: 1px solid var(--key-edge); border-radius: 50%; background: var(--key); color: var(--text); font: 600 var(--fs-caption)/1 var(--mono); }
+.flow .on { color: var(--text); }
+.flow .on .n { background: var(--accent); border-color: var(--accent-edge); color: var(--on-accent); }
+.fits { color: var(--muted); font-size: var(--fs-small); line-height: var(--lh-small); }
+@media (max-width: 600px) {
+  .flow { flex-wrap: nowrap; }
+  .flow li { gap: 6px; font-size: var(--fs-caption); line-height: var(--lh-caption); white-space: nowrap; }
+  .flow li + li::before { width: 8px; margin: 0 6px; }
+  .flow .x { display: none; }
+}
+
+/* Sections: a hairline above, a small amber mono number before the title. */
+.quick, .modes-section, .behaviour { border-top: 1px solid var(--hair); padding-top: var(--sp-2); align-content: start; }
+.modes-section { display: grid; gap: var(--sp-2); }
+.sec-head { display: flex; flex-wrap: wrap; align-items: center; gap: 0 var(--sp-2); }
+.sec-head h2 { display: flex; align-items: baseline; gap: 12px; font-size: var(--fs-body); line-height: var(--lh-body); letter-spacing: 0.01em; }
+.sec-head .no { font: 500 var(--fs-caption)/var(--lh-caption) var(--mono); color: var(--accent-strong); }
+.sec-head .side { display: flex; flex-wrap: wrap; margin-left: auto; gap: 4px; }
+.sec-head .side .btn { font-size: var(--fs-small); padding: 0 12px; }
+
+/* Template keys: one recessed housing, keys side by side. Each key shows an LED ladder, one column per mode. */
+.quick { gap: var(--sp-1); }
+.tpls { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px; padding: 4px; border-radius: 10px; background: var(--well); box-shadow: var(--well-shade); }
+@media (min-width: 640px) { .tpls { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (min-width: 1000px) { .tpls { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
+.tpl { display: grid; align-content: start; gap: 2px; min-width: 0; padding: 14px; border: 1px solid var(--key-edge); border-radius: var(--radius-xs); background: var(--key); box-shadow: inset 0 1px 0 var(--key-hi), var(--key-drop); text-align: left; transition: transform var(--press), box-shadow var(--press), background var(--press), border-color var(--press); }
+.tpl:hover { background: var(--key-hover); }
+.tpl:active { transform: translateY(1px); box-shadow: inset 0 1px 0 var(--key-hi); }
+.tpl[aria-pressed="true"] { border-color: var(--accent-strong); box-shadow: inset 0 0 0 1px var(--accent-strong), var(--key-drop); }
+.tpl .name { font-weight: 600; }
+.tpl .sub { color: var(--muted); font-size: var(--fs-caption); line-height: var(--lh-caption); }
+.leds { display: flex; gap: 6px; height: 34px; margin-bottom: 12px; }
+.leds .col { display: grid; grid-template-rows: repeat(5, 1fr); gap: 2px; width: 8px; }
+.leds i { border-radius: 1px; background: var(--well); box-shadow: inset 0 0 0 1px var(--well-edge); }
+.leds i.on { background: var(--accent); box-shadow: none; }
+
+/* Cell groups sit on the page without a frame; an unused one collapses to a single line. */
+.groups { gap: var(--sp-3); }
+.group-title h3 { font-size: var(--fs-title); line-height: var(--lh-title); letter-spacing: -0.01em; }
+.groups .group-off { padding-top: var(--sp-2); border-top: 1px dashed var(--hair); }
+.group-off .battery { width: 44px; height: auto; opacity: 0.6; }
+.group-off .group-title h3 { font-size: var(--fs-body); line-height: var(--lh-body); }
+@media (min-width: 600px) { .group-off .group-head { flex-wrap: nowrap; } }

@@ -85,6 +85,7 @@ test('every computed key used under src/ exists in locales/en.js for all its val
     'vendorPreset.${preset.id}.name': PRESETS.map((p) => `vendorPreset.${p.id}.name`),
     'vendorPreset.${preset.id}.description': PRESETS.map((p) => `vendorPreset.${p.id}.description`),
     'quickPreset.${preset.id}.name': QUICK_PRESETS.map((p) => `quickPreset.${p.id}.name`),
+    'quickPreset.${preset.id}.sub': QUICK_PRESETS.map((p) => `quickPreset.${p.id}.sub`),
     'quickPreset.${preset.id}.description': QUICK_PRESETS.map((p) => `quickPreset.${p.id}.description`),
   };
   const found = new Set();
