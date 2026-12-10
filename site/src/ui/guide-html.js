@@ -66,14 +66,15 @@ function pinCard(s, pin) {
     </article>`;
 }
 
-function pinsSection(s) {
+function pinsSection(s, home) {
   const groups = PIN_GROUPS.map((group) => {
     const pins = PINS.filter((p) => p.group === group);
     const boards = [...new Set(pins.flatMap((p) => p.boards))];
     const info = s.groups[group];
     return `<div class="g-group" data-boards="${boardTag(boards)}">
       <div class="g-group-head">${iconSvg(group)}<h3>${esc(info.name)}</h3></div>
-      <p class="g-muted g-group-note">${esc(info.blurb)}</p>
+      <p class="g-muted g-group-note">${esc(info.blurb)}</p>${group === 'programming' ? `
+      <p class="g-muted g-group-note g-serial-note">${esc(s.serialNote)} <a href="${home}serial/">${esc(s.serialLink)}</a></p>` : ''}
       <div class="g-grid">
       ${pins.map((p) => pinCard(s, p)).join('\n      ')}
       </div>
@@ -101,7 +102,7 @@ export const taglineHtml = (main) => `<p class="tagline">${esc(main['topbar.tagl
 export function mainHtml(s, home = '/') {
   return [
     `<section class="g-hero"><h1>${esc(s.h1)}</h1><p class="g-lead">${esc(s.lead)}</p></section>`,
-    boardsSection(s), switchBar(s), enterSection(s), pinsSection(s), footer(s, home),
+    boardsSection(s), switchBar(s), enterSection(s), pinsSection(s, home), footer(s, home),
   ].join('\n  ');
 }
 

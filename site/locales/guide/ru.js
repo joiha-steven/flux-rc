@@ -64,6 +64,8 @@ export default {
   manualLinkText: 'LUXRC-371-372-V2-EN.pdf',
   manualUrl: 'https://lux-rc.com/data/files/pdf/LUXRC-371-372-V2-EN.pdf',
   disclaimer: 'Неофициальный проект фанатов, к Lux-RC отношения не имеет. Прежде чем полагаться на PIN, сверьтесь с официальным руководством; всё на ваш страх и риск.',
+  serialNote: 'Enter one of these PINs and do not program: the light then flashes its serial number.',
+  serialLink: 'Read your serial number',
   backToProgrammer: 'Открыть программатор',
 
   howtoName: 'Как ввести PIN на фонаре Lux-RC 371',

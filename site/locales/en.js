@@ -10,6 +10,7 @@ export default {
   'quick.hint': 'Pick one to start, then fine-tune each mode below.',
   'quick.more': 'More from the light makers',
   'quick.saved': 'My saved setups',
+  'quick.serial': 'Read serial',
   'quick.savedCount': 'My saved setups ({n})',
   'behaviour.title': 'Behaviour',
   'program.dialogLabel': 'Program the light',

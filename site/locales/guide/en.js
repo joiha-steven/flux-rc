@@ -68,6 +68,8 @@ export default {
   manualLinkText: 'LUXRC-371-372-V2-EN.pdf',
   manualUrl: 'https://lux-rc.com/data/files/pdf/LUXRC-371-372-V2-EN.pdf',
   disclaimer: 'Fan-made and not affiliated with Lux-RC. Check the official manual before relying on a PIN, and use everything at your own risk.',
+  serialNote: 'Enter one of these PINs and do not program: the light then flashes its serial number.',
+  serialLink: 'Read your serial number',
   backToProgrammer: 'Open the programmer',
 
   howtoName: 'How to enter a PIN on a Lux-RC 371 flashlight',

@@ -64,6 +64,8 @@ export default {
   manualLinkText: 'LUXRC-371-372-V2-EN.pdf',
   manualUrl: 'https://lux-rc.com/data/files/pdf/LUXRC-371-372-V2-EN.pdf',
   disclaimer: '本页为爱好者自制，与 Lux-RC 无关。用某个 PIN 之前请先对照官方说明书，使用风险自负。',
+  serialNote: 'Enter one of these PINs and do not program: the light then flashes its serial number.',
+  serialLink: 'Read your serial number',
   backToProgrammer: '打开编程器',
 
   howtoName: 'Lux-RC 371 手电怎么输入 PIN',
