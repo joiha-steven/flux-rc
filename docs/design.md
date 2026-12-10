@@ -100,8 +100,9 @@ so it stays on screen on phones.
 
 Two plain `<a href>` links lead to the PIN guide in the page's own language (`guidePath(code)` in
 `src/ui/i18n.js`: `/guide/`, `/vi/guide/`, ...). The top-bar one (`#btn-guide`, `topbar.help`, "PIN help") is an outline key
-with a book icon (icon only below 480 px, name kept in `aria-label` and `title`); `scripts/build-pages.mjs` sets its static `href` per
-language page, so it is right without JS. The other is a quiet line in the Program dialog's step 3, under the tailcap
+with a book icon, shown from 480 px. Below 480 px it is hidden and the same label is a text link at the end of the tagline
+(`#btn-guide-text`, `.tagline-help`, inline in the sentence, so it takes no row of its own). `scripts/build-pages.mjs` sets
+the static `href` of both per language page, so they are right without JS. The other is a quiet line in the Program dialog's step 3, under the tailcap
 link (`program.pin.guideLink`, `.link-button` style, href from `guidePath(locale())`).
 
 ### Topbar layout
