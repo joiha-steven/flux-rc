@@ -5,6 +5,14 @@ import { normalizeConfig } from '../../core/index.js';
 import { showToast } from '../toast.js';
 import { t } from '../i18n.js';
 
+/** "Everyday · 4 modes", with the mode count kept on one line so a wrap breaks after the dot, never inside "4 modes". */
+function keySub(sub, n) {
+  const text = t('quick.keySub', { sub, n });
+  const cut = text.lastIndexOf(' · ');
+  if (cut < 0) return text;
+  return [text.slice(0, cut) + '\u00a0· ', h('span', { class: 'nowrap' }, text.slice(cut + 3))];
+}
+
 const sorted = (v) => (Array.isArray(v) ? v.map(sorted)
   : v && typeof v === 'object' ? Object.fromEntries(Object.keys(v).sort().map((k) => [k, sorted(v[k])])) : v);
 const same = (a, b) => JSON.stringify(sorted(a)) === JSON.stringify(sorted(b));
@@ -40,7 +48,7 @@ export function mountQuick(root, store) {
       h('div', { class: 'tpls', role: 'group', 'aria-label': t('quick.title') }, QUICK_PRESETS.map((q) => {
         const n = q.config.single.modes.filter(Boolean).length;
         return h('button', { type: 'button', class: 'tpl', 'aria-pressed': String(q === selected), 'data-k': `quick:${q.id}`, onclick: () => loadQuick(store, q) },
-          ladder(q), h('span', { class: 'name' }, q.name), h('span', { class: 'sub' }, t('quick.keySub', { sub: q.subtitle, n })));
+          ladder(q), h('span', { class: 'name' }, q.name), h('span', { class: 'sub' }, keySub(q.subtitle, n)));
       })),
       h('p', { class: 'quick-desc' }, selected ? selected.description : t('quick.hint')),
     ];

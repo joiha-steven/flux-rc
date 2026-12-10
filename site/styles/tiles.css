@@ -11,6 +11,8 @@
 .group-controls { display: flex; align-items: center; gap: var(--sp-2); flex-wrap: wrap; }
 .group-controls .switch { min-height: var(--tap); align-items: center; }
 .group-controls .switch-track { margin-top: 0; }
+/* Phones: when the switch cannot sit beside the name, it gets its own row, flush left under the battery, before the runtime picker. */
+@media (max-width: 639px) { .group-head:has(.runtime-row) .group-controls { order: 2; flex-basis: 100%; margin-left: 0; } }
 .group-controls .switch-text { padding-top: 0; }
 .group-controls .switch-label { line-height: var(--lh-body); }
 
