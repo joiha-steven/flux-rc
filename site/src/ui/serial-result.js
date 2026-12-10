@@ -6,8 +6,8 @@ import { t } from './i18n.js';
 import { lookupUrl } from '../core/serial-read.js';
 import { copyText } from './clipboard.js';
 
-const lookupLink = (serial, label, ariaLabel) => h('a', {
-  class: 'btn serial-lookup', href: lookupUrl(serial), target: '_blank', rel: 'noopener noreferrer', 'aria-label': ariaLabel,
+const lookupLink = (serial, label, ariaLabel, primary = false) => h('a', {
+  class: `btn serial-lookup${primary ? ' btn-primary' : ''}`, href: lookupUrl(serial), target: '_blank', rel: 'noopener noreferrer', 'aria-label': ariaLabel,
 }, label, ' ↗');
 
 const candidateList = (candidates) => h('ul', { class: 'serial-candidates' }, candidates.map((serial) => h('li', {},
@@ -22,7 +22,7 @@ export function resultView(confirmed) {
       h('p', { class: 'serial-big mono', 'data-serial': serial }, serial),
       h('div', { class: 'serial-actions' },
         h('button', { type: 'button', class: 'btn', onclick: () => copyText(serial, t('serial.result.copied')) }, t('serial.result.copy')),
-        lookupLink(serial, t('serial.result.lookup'), `${t('serial.result.lookup')}: ${serial}`)));
+        lookupLink(serial, t('serial.result.lookup'), `${t('serial.result.lookup')}: ${serial}`, true)));
   }
   const { candidates } = confirmed;
   return h('section', { class: 'serial-result', 'aria-label': t('serial.result.title') },
@@ -47,7 +47,7 @@ export function stoppedView(outcome) {
         h('p', { class: 'serial-big mono', 'data-serial': outcome.serial }, outcome.serial),
         h('div', { class: 'serial-actions' },
           h('button', { type: 'button', class: 'btn', onclick: () => copyText(outcome.serial, t('serial.result.copied')) }, t('serial.result.copy')),
-          lookupLink(outcome.serial, t('serial.result.lookup'), `${t('serial.result.lookup')}: ${outcome.serial}`)),
+          lookupLink(outcome.serial, t('serial.result.lookup'), `${t('serial.result.lookup')}: ${outcome.serial}`, true)),
         h('p', { class: 'hint' }, t('serial.stop.rawNote')));
     case 'inconsistent': return section(h('p', {}, t('serial.stop.inconsistent')));
     default: return section(h('p', {}, t('serial.stop.notEnough')));

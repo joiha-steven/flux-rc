@@ -46,6 +46,7 @@ export default {
   'serial.digits.label': '目前读到的数字',
   'serial.digits.none': '还没有数字',
   'serial.digits.pending': '正在读的一位：点了 {n} 下',
+  'serial.digits.round': '第 {n} 轮',
 
   'serial.status.collecting.tap': '已读 {n} 位，暂未发现重复。序列号通常为 5–6 位；要看到两遍大约需要 12 位。',
   'serial.status.start': '灯每闪一下就点一下。',

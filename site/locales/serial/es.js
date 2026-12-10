@@ -46,6 +46,7 @@ export default {
   'serial.digits.label': 'Dígitos leídos hasta ahora',
   'serial.digits.none': 'Aún no hay dígitos',
   'serial.digits.pending': 'Dígito en curso: {n} toques',
+  'serial.digits.round': 'Ronda {n}',
 
   'serial.status.collecting.tap': 'Dígitos leídos: {n}, aún sin repetición. Los números de serie suelen tener 5–6 dígitos; verlo dos veces lleva unos 12 dígitos.',
   'serial.status.start': 'Toca cada vez que la linterna destelle.',

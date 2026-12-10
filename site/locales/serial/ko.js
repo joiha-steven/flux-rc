@@ -46,6 +46,7 @@ export default {
   'serial.digits.label': '지금까지 읽은 숫자',
   'serial.digits.none': '아직 숫자가 없어요',
   'serial.digits.pending': '읽는 중인 숫자: {n}번 탭',
+  'serial.digits.round': '{n}회전',
 
   'serial.status.collecting.tap': '읽은 자리 수: {n}, 아직 반복 없음. 시리얼은 보통 5~6자리이며, 두 번 확인하려면 약 12자리가 필요합니다.',
   'serial.status.start': '조명이 깜박일 때마다 탭하세요.',
