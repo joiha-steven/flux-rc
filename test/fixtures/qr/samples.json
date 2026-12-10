@@ -1,0 +1,66 @@
+[
+  {
+    "file": "link-0-M.txt",
+    "text": "https://flux-rc.stevensdesk.com/#s=BhhxU4BhxVDZZkA1o8SVWz",
+    "ecLevel": "M",
+    "version": 4,
+    "mask": 2
+  },
+  {
+    "file": "link-3-H.txt",
+    "text": "https://flux-rc.stevensdesk.com/#s=BhhhEqBhxVDZZkA1o8SeiK",
+    "ecLevel": "H",
+    "version": 6,
+    "mask": 1
+  },
+  {
+    "file": "link-5-L.txt",
+    "text": "https://flux-rc.stevensdesk.com/#s=BjjgAABhxVCZZkA1o8SUi2",
+    "ecLevel": "L",
+    "version": 4,
+    "mask": 6
+  },
+  {
+    "file": "v1-H-full.txt",
+    "text": "!(/6=DK",
+    "ecLevel": "H",
+    "version": 1,
+    "mask": 6
+  },
+  {
+    "file": "v2-Q-over.txt",
+    "text": "!(/6=DKRY`gnu|%,3:AHO",
+    "ecLevel": "Q",
+    "version": 3,
+    "mask": 6
+  },
+  {
+    "file": "v7-L-full.txt",
+    "text": "!(/6=DKRY`gnu|%,3:AHOV]dkry\")07>ELSZahov}&-4;BIPW^elsz#*18?FMT[bipw~'.5<CJQX_fmt{$+29@GNU\\cjqx!(/6=DKRY`gnu|%,3:AHOV]dkry\")07>ELSZahov}&-4;BIPW^elsz#*18?F",
+    "ecLevel": "L",
+    "version": 7,
+    "mask": 4
+  },
+  {
+    "file": "v10-M-full.txt",
+    "text": "!(/6=DKRY`gnu|%,3:AHOV]dkry\")07>ELSZahov}&-4;BIPW^elsz#*18?FMT[bipw~'.5<CJQX_fmt{$+29@GNU\\cjqx!(/6=DKRY`gnu|%,3:AHOV]dkry\")07>ELSZahov}&-4;BIPW^elsz#*18?FMT[bipw~'.5<CJQX_fmt{$+29@GNU\\cjqx!(/6=DKRY`gnu|%,3:AHOV]dk",
+    "ecLevel": "M",
+    "version": 10,
+    "mask": 7
+  },
+  {
+    "file": "mask-5.txt",
+    "text": "https://flux-rc.stevensdesk.com/#s=BhhxU4BhxVDZZkA1o8SVWz",
+    "ecLevel": "M",
+    "version": 4,
+    "mask": 5,
+    "forcedMask": true
+  },
+  {
+    "file": "utf8.txt",
+    "text": "Đèn pin — 懐中電灯",
+    "ecLevel": "Q",
+    "version": 3,
+    "mask": 1
+  }
+]

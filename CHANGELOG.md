@@ -23,6 +23,7 @@ The full history is in the git log.
 - The bottom bar grows instead of spilling over when its label wraps on small phones (German, Spanish at 320 px).
 - Translations in all nine languages reviewed for natural, native wording; new strings translated.
 - New link preview image (`og.jpg`) showing the current page.
+- Share links are much shorter (about 60 characters instead of about 860); older links still open.
 
 ## 2026-10-31
 
