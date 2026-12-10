@@ -149,8 +149,9 @@ test('findSerial: collecting, likely, confirmed, mismatch', () => {
   assert.equal(findSerial([]).state, 'collecting');
   assert.equal(findSerial(d('3112')).state, 'collecting');
   assert.equal(findSerial(d('1111111111')).state, 'collecting'); // one digit repeated is never a serial
-  const early = findSerial(d('2531125'));
-  assert.deepEqual([early.state, early.length, early.more], ['likely', 5, 5]);
+  assert.equal(findSerial(d('2531125')).state, 'collecting'); // only "25" came back: not a repeat yet
+  const early = findSerial(d('25311253'));
+  assert.deepEqual([early.state, early.length, early.more], ['likely', 5, 4]);
   assert.deepEqual(early.candidates, rotations('31125'));
   const eleven = findSerial(d('25311253112')); // 11 digits: too early to confirm
   assert.deepEqual([eleven.state, eleven.length, eleven.more], ['likely', 5, 1]);
@@ -295,4 +296,13 @@ test('digitsFromTaps settle: pending digit counts as done', () => {
   assert.deepEqual(out.digits, [2, 3]);
   assert.equal(out.pending, 0);
   assert.equal(digitsFromTaps([0, 300, 1500, 1800, 2100]).pending, 3);
+});
+
+test('two recurring digits are not a repeat: 123412 is read as six digits', () => {
+  assert.equal(findSerial([1, 2, 3, 4, 1, 2]).state, 'collecting');
+  assert.equal(findSerial([1, 7, 3, 1, 2, 4, 1, 7]).state, 'collecting');
+  // Three digits back is enough to call it likely.
+  const r = findSerial([1, 2, 3, 4, 1, 2, 3]);
+  assert.equal(r.state, 'likely');
+  assert.equal(r.length, 4);
 });

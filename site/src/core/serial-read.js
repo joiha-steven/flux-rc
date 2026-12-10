@@ -15,6 +15,8 @@ const PRIOR_DIGIT_MS = 700;
 const MISMATCH_AFTER = 10;
 // A serial that repeats inside itself (12312345) looks like a short one early on, so confirm only from this many digits.
 export const MIN_CONFIRM_DIGITS = 12;
+/** Digits that must recur after one period before a repeat is even "likely". */
+const MIN_OVERLAP = 3;
 
 const median = (xs) => { const s = [...xs].sort((a, b) => a - b); return s.length ? (s[s.length >> 1] + s[(s.length - 1) >> 1]) / 2 : 0; };
 const gmean = (a, b) => Math.sqrt(a * b);
@@ -185,9 +187,10 @@ export function findSerial(rawDigits, { cycleStarts = [] } = {}) {
     const pattern = vote(mendFirst(rawDigits, len), len);
     if (pattern && n >= MIN_CONFIRM_DIGITS) return confirm(pattern, n, cycleStarts);
   }
-  for (let len = MIN_LEN; len <= MAX_LEN && len <= n - 2; len++) {
-    // With only 2 digits of overlap, a tolerated first digit would make chance matches too likely.
-    const digits = n - len >= 3 ? mendFirst(rawDigits, len) : rawDigits;
+  // A repeat counts only once MIN_OVERLAP digits come back: two digits recurring by chance are common
+  // (123412 is a fine 6-digit serial, not "1234" repeating), so they say nothing yet.
+  for (let len = MIN_LEN; len <= MAX_LEN && len <= n - MIN_OVERLAP; len++) {
+    const digits = mendFirst(rawDigits, len);
     if (fits(digits, len)) return likely(digits, len);
   }
   return { state: n >= MISMATCH_AFTER ? 'mismatch' : 'collecting' };

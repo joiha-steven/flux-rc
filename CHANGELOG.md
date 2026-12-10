@@ -14,6 +14,7 @@ The full history is in the git log.
 - Typed digits: if you wrote each round as a group (31125 31125), the page uses that to know where the serial starts.
 
 ### Changed
+- Serial reader: a repeat now needs at least three digits coming back. Two recurring digits are common in real serials (123412), so tapping 1 2 3 4 1 2 and stopping now shows 123412, not a 4-digit guess.
 - Serial reader: a "Stop and see result" key shows an answer whenever you want. One round tapped from the start of the serial
   gives "the digits you tapped" with a lookup link; a repeat that is not yet certain lists the possible starts. The page also
   says how many digits it has read and about how many more it needs, and keeps your digits (in the typed tab) when you go back or close.
