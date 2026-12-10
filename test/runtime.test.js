@@ -142,13 +142,13 @@ test('high current costs capacity: the same power on a smaller cell loses more t
 test('rounding: minutes, half hours, whole hours, days, widening only', () => {
   assert.deepEqual(roundRuntime(0.1, 0.24), { unit: 'min', min: 5, max: 15 });
   assert.deepEqual(roundRuntime(0.4, 0.5), { unit: 'min', min: 20, max: 30 });
-  assert.deepEqual(roundRuntime(0.85, 1.45), { unit: 'h', min: 0.5, max: 1.5 });
+  assert.deepEqual(roundRuntime(0.85, 1.45), { unit: 'min', min: 50, max: 90 });
   assert.deepEqual(roundRuntime(2.43, 4.0), { unit: 'h', min: 2, max: 4 });
   assert.deepEqual(roundRuntime(6.2, 9.1), { unit: 'h', min: 6, max: 10 });
   assert.deepEqual(roundRuntime(15.2, 24.6), { unit: 'h', min: 15, max: 25 });
   assert.deepEqual(roundRuntime(50, 80), { unit: 'd', min: 2, max: 3.5 });
   assert.deepEqual(roundRuntime(30, 60), { unit: 'h', min: 30, max: 60 }, 'middle 42 h stays in hours');
-  assert.deepEqual(roundRuntime(300, 480), { unit: 'd', min: 7, max: 21 });
+  assert.deepEqual(roundRuntime(300, 480), { unit: 'd', min: 12, max: 20 });
   assert.deepEqual(roundRuntime(3, 3.2), { unit: 'h', min: 3, max: 3.5 });
   for (const [lo, hi] of [[0.2, 0.3], [0.9, 1.1], [47, 49], [47.9, 48.1]]) {
     const r = roundRuntime(lo, hi);

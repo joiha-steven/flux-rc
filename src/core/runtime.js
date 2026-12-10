@@ -97,8 +97,9 @@ export function roundRuntime(minHours, maxHours) {
   let lo = minHours;
   let hi = maxHours;
   let step;
-  if (maxHours < 1) { unit = 'min'; lo *= 60; hi *= 60; step = 5; }
-  else if (Math.sqrt(minHours * maxHours) >= 48) { unit = 'd'; lo /= 24; hi /= 24; step = hi >= 14 ? 7 : hi < 5 ? 0.5 : 1; }
+  // Under 2 h, minutes: "55–90 min" says more than "0.5–1.5 h", which floors 55 min to half an hour.
+  if (maxHours < 2) { unit = 'min'; lo *= 60; hi *= 60; step = hi <= 60 ? 5 : 10; }
+  else if (Math.sqrt(minHours * maxHours) >= 48) { unit = 'd'; lo /= 24; hi /= 24; step = hi >= 28 ? 7 : hi < 5 ? 0.5 : 1; }
   else step = maxHours < 5 ? 0.5 : 1;
   const min = Math.max(step, floorTo(lo, step));
   const max = Math.max(min, ceilTo(hi, step));

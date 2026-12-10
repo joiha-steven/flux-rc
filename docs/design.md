@@ -435,8 +435,8 @@ voltage and temperature. Efficiency figures are not published, so there is no se
 - CR123A: about 1500 mAh at low drain, much less at high drain; continuous limit about 1.5 A. Share kept
   runs from 1 at no load to 0.65 (best) / 0.35 (worst) at 1.5 A. Guesses.
 - Typical quality cells (the user can override mAh, 100 to 20000): 18350 1100, 18500 1600, 18650 3000, 21700 4500, CR123A 1500.
-- Rounded so it does not look exact: minutes under 1 h (steps of 5), hours up to the point where the middle of the
-  range reaches 48 h (steps of 0.5 under 5 h, else 1), then days (0.5, 1, or 7 from 14 days). The low end rounds
+- Rounded so it does not look exact: minutes under 2 h (steps of 5, or 10 above an hour), hours up to the point where the middle of the
+  range reaches 48 h (steps of 0.5 under 5 h, else 1), then days (0.5, 1, or 7 from 28 days). The low end rounds
   down and the high end up. The tile shows "about 2-4.5 h", or one number when both ends round to the same value.
 
 **Where it declines to give a range.**
