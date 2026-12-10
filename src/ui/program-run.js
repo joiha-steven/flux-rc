@@ -5,6 +5,7 @@ import { h } from './dom.js';
 import { buildPinSchedule, isTooLate, GIF_START_DELAY_MS } from './pin-rhythm.js';
 import { switchText, currentPin } from './program-steps.js';
 import { rhythmTimeline } from './rhythm-timeline.js';
+import { recordHistory } from './history-store.js';
 import { t } from './i18n.js';
 
 // GIF_START_DELAY_MS lives in pin-rhythm.js now, because the timeline draws it too.
@@ -226,6 +227,10 @@ export function programStep(ctx, options = {}) {
 }
 
 export function successView(ctx) {
+  // Only this view is a real success: the user saw the red go off. Aborted and still-red runs never get here.
+  try {
+    if (ctx.config) recordHistory(localStorage, ctx.config);
+  } catch (error) { console.warn('flux-rc: localStorage is not available for the history', error); }
   ctx.render({
     step: 4,
     title: t('program.success.title'),

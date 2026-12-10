@@ -59,6 +59,7 @@ export default {
   'toast.presetLoaded': 'Loaded preset “{name}”.',
   'toast.saved': 'Saved “{name}”.',
   'toast.linkCopied': 'Link copied.',
+  'toast.loadedHistory': 'Loaded a setup you programmed earlier.',
 
   // Quick start presets (src/data/quick-presets.js)
   'quickPreset.everyday.name': 'Everyday',
@@ -123,6 +124,21 @@ export default {
   'share.title': 'Share link',
   'share.field': 'Share link',
   'share.hint': 'Copy this link to share your setup.',
+  'share.copy': 'Copy link',
+  'share.qrLabel': 'QR code of the share link',
+  'share.qrHint': 'Scan to open this setup on your phone.',
+  'share.print': 'Print card',
+  'share.includePin': 'Include PIN',
+  'share.includePinHint': 'The PIN protects the light. Leave it off if others may see the card.',
+
+  // Printable setup card (src/ui/print-card.js)
+  'print.wordmark': 'flux-rc',
+  'print.runtimeFor': 'Runtime estimates for {cell}.',
+
+  // Programming history, in the Saved dialog (src/ui/history-store.js)
+  'history.title': 'Programmed on this device',
+  'history.group': '{group}: {modes}',
+  'history.load': 'Load the setup programmed on {date}',
 
   // Mode names and labels (src/ui/mode-text.js, src/ui/modes-list.js)
   'mode.level': 'Level {level}',

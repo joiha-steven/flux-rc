@@ -105,3 +105,11 @@ dialog.picker[open] { animation: pick-in 160ms ease-out; }
 .rp-swatch[data-on="true"][data-color="white"] { background: #ffe6b8; }
 .rp-slow { font-size: var(--fs-caption); line-height: var(--lh-caption); font-weight: 600; color: var(--accent-strong); }
 .rp-slow[hidden], .rp-note[hidden] { display: none; }
+
+/* Share dialog: QR on a white plate in both themes (the SVG carries its own plate), print button, history list. */
+.share-qr { margin: 0; display: grid; justify-items: center; gap: var(--sp-1); text-align: center; }
+.share-qr .qr { display: block; width: 164px; max-width: 100%; height: auto; border-radius: var(--radius-s); }
+.share-print { display: grid; gap: var(--sp-1); justify-items: start; }
+.check-row { display: flex; align-items: center; gap: var(--sp-1); min-height: var(--tap); }
+.check-row input { width: 20px; height: 20px; }
+.history-summary { overflow-wrap: anywhere; }

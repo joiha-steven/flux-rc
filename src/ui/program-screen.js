@@ -133,8 +133,10 @@ export function createProgramScreen(root, appRoot) {
   };
 
   return {
-    open(program) {
+    /** `config` is what the program was built from; the success screen records it in the history. */
+    open(program, config) {
       epoch += 1;
+      ctx.config = config;
       gifBytes = program.gif;
       opener = document.activeElement;
       hideToasts();
