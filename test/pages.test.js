@@ -72,7 +72,8 @@ test('sitemap.xml lists every page with the same alternates', () => {
   const locOf = (u) => u.match(/<loc>([^<]+)<\/loc>/)[1];
   const alternatesOf = (u) => [...u.matchAll(/<xhtml:link rel="alternate" hreflang="([^"]+)" href="([^"]+)"\s*\/>/g)].map((m) => [m[1], m[2]]);
   const isGuide = (u) => locOf(u).includes('/guide/');
-  const urls = all.filter((u) => !isGuide(u));
+  const isSerial = (u) => locOf(u).includes('/serial/');
+  const urls = all.filter((u) => !isGuide(u) && !isSerial(u));
   assert.deepEqual(urls.map(locOf), LANGUAGES.map(urlOf));
   const expectedAlternates = [...LANGUAGES.map((l) => [l.code, urlOf(l)]), ['x-default', `${ORIGIN}/`]];
   for (const u of urls) assert.deepEqual(alternatesOf(u), expectedAlternates);
@@ -82,6 +83,12 @@ test('sitemap.xml lists every page with the same alternates', () => {
   assert.deepEqual(guides.map(locOf), LANGUAGES.map(guideUrlOf));
   const guideAlternates = [...LANGUAGES.map((l) => [l.code, guideUrlOf(l)]), ['x-default', `${ORIGIN}/guide/`]];
   for (const u of guides) assert.deepEqual(alternatesOf(u), guideAlternates, locOf(u));
+  // And the serial reader.
+  const serialUrlOf = (l) => `${urlOf(l)}serial/`;
+  const serials = all.filter(isSerial);
+  assert.deepEqual(serials.map(locOf), LANGUAGES.map(serialUrlOf));
+  const serialAlternates = [...LANGUAGES.map((l) => [l.code, serialUrlOf(l)]), ['x-default', `${ORIGIN}/serial/`]];
+  for (const u of serials) assert.deepEqual(alternatesOf(u), serialAlternates, locOf(u));
 });
 
 test('the top-bar PIN guide link on every page points to the guide in that page\'s language, without JS', () => {

@@ -252,4 +252,130 @@
     <xhtml:link rel="alternate" hreflang="es" href="https://flux-rc.stevensdesk.com/es/guide/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://flux-rc.stevensdesk.com/guide/"/>
   </url>
+  <url>
+    <loc>https://flux-rc.stevensdesk.com/serial/</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://flux-rc.stevensdesk.com/serial/"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://flux-rc.stevensdesk.com/vi/serial/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://flux-rc.stevensdesk.com/de/serial/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://flux-rc.stevensdesk.com/ja/serial/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://flux-rc.stevensdesk.com/zh/serial/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://flux-rc.stevensdesk.com/zh-hant/serial/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://flux-rc.stevensdesk.com/ru/serial/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://flux-rc.stevensdesk.com/ko/serial/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://flux-rc.stevensdesk.com/es/serial/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://flux-rc.stevensdesk.com/serial/"/>
+  </url>
+  <url>
+    <loc>https://flux-rc.stevensdesk.com/vi/serial/</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://flux-rc.stevensdesk.com/serial/"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://flux-rc.stevensdesk.com/vi/serial/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://flux-rc.stevensdesk.com/de/serial/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://flux-rc.stevensdesk.com/ja/serial/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://flux-rc.stevensdesk.com/zh/serial/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://flux-rc.stevensdesk.com/zh-hant/serial/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://flux-rc.stevensdesk.com/ru/serial/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://flux-rc.stevensdesk.com/ko/serial/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://flux-rc.stevensdesk.com/es/serial/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://flux-rc.stevensdesk.com/serial/"/>
+  </url>
+  <url>
+    <loc>https://flux-rc.stevensdesk.com/de/serial/</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://flux-rc.stevensdesk.com/serial/"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://flux-rc.stevensdesk.com/vi/serial/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://flux-rc.stevensdesk.com/de/serial/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://flux-rc.stevensdesk.com/ja/serial/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://flux-rc.stevensdesk.com/zh/serial/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://flux-rc.stevensdesk.com/zh-hant/serial/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://flux-rc.stevensdesk.com/ru/serial/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://flux-rc.stevensdesk.com/ko/serial/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://flux-rc.stevensdesk.com/es/serial/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://flux-rc.stevensdesk.com/serial/"/>
+  </url>
+  <url>
+    <loc>https://flux-rc.stevensdesk.com/ja/serial/</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://flux-rc.stevensdesk.com/serial/"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://flux-rc.stevensdesk.com/vi/serial/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://flux-rc.stevensdesk.com/de/serial/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://flux-rc.stevensdesk.com/ja/serial/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://flux-rc.stevensdesk.com/zh/serial/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://flux-rc.stevensdesk.com/zh-hant/serial/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://flux-rc.stevensdesk.com/ru/serial/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://flux-rc.stevensdesk.com/ko/serial/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://flux-rc.stevensdesk.com/es/serial/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://flux-rc.stevensdesk.com/serial/"/>
+  </url>
+  <url>
+    <loc>https://flux-rc.stevensdesk.com/zh/serial/</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://flux-rc.stevensdesk.com/serial/"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://flux-rc.stevensdesk.com/vi/serial/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://flux-rc.stevensdesk.com/de/serial/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://flux-rc.stevensdesk.com/ja/serial/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://flux-rc.stevensdesk.com/zh/serial/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://flux-rc.stevensdesk.com/zh-hant/serial/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://flux-rc.stevensdesk.com/ru/serial/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://flux-rc.stevensdesk.com/ko/serial/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://flux-rc.stevensdesk.com/es/serial/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://flux-rc.stevensdesk.com/serial/"/>
+  </url>
+  <url>
+    <loc>https://flux-rc.stevensdesk.com/zh-hant/serial/</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://flux-rc.stevensdesk.com/serial/"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://flux-rc.stevensdesk.com/vi/serial/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://flux-rc.stevensdesk.com/de/serial/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://flux-rc.stevensdesk.com/ja/serial/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://flux-rc.stevensdesk.com/zh/serial/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://flux-rc.stevensdesk.com/zh-hant/serial/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://flux-rc.stevensdesk.com/ru/serial/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://flux-rc.stevensdesk.com/ko/serial/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://flux-rc.stevensdesk.com/es/serial/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://flux-rc.stevensdesk.com/serial/"/>
+  </url>
+  <url>
+    <loc>https://flux-rc.stevensdesk.com/ru/serial/</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://flux-rc.stevensdesk.com/serial/"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://flux-rc.stevensdesk.com/vi/serial/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://flux-rc.stevensdesk.com/de/serial/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://flux-rc.stevensdesk.com/ja/serial/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://flux-rc.stevensdesk.com/zh/serial/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://flux-rc.stevensdesk.com/zh-hant/serial/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://flux-rc.stevensdesk.com/ru/serial/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://flux-rc.stevensdesk.com/ko/serial/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://flux-rc.stevensdesk.com/es/serial/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://flux-rc.stevensdesk.com/serial/"/>
+  </url>
+  <url>
+    <loc>https://flux-rc.stevensdesk.com/ko/serial/</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://flux-rc.stevensdesk.com/serial/"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://flux-rc.stevensdesk.com/vi/serial/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://flux-rc.stevensdesk.com/de/serial/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://flux-rc.stevensdesk.com/ja/serial/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://flux-rc.stevensdesk.com/zh/serial/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://flux-rc.stevensdesk.com/zh-hant/serial/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://flux-rc.stevensdesk.com/ru/serial/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://flux-rc.stevensdesk.com/ko/serial/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://flux-rc.stevensdesk.com/es/serial/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://flux-rc.stevensdesk.com/serial/"/>
+  </url>
+  <url>
+    <loc>https://flux-rc.stevensdesk.com/es/serial/</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://flux-rc.stevensdesk.com/serial/"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://flux-rc.stevensdesk.com/vi/serial/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://flux-rc.stevensdesk.com/de/serial/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://flux-rc.stevensdesk.com/ja/serial/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://flux-rc.stevensdesk.com/zh/serial/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://flux-rc.stevensdesk.com/zh-hant/serial/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://flux-rc.stevensdesk.com/ru/serial/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://flux-rc.stevensdesk.com/ko/serial/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://flux-rc.stevensdesk.com/es/serial/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://flux-rc.stevensdesk.com/serial/"/>
+  </url>
 </urlset>

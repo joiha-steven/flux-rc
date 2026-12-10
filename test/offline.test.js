@@ -18,13 +18,15 @@ const PRECACHE = listBody ? [...listBody[1].matchAll(/'([^']+)'/g)].map((m) => m
 /** A URL path to the file that serves it ("/vi/" -> "vi/index.html"). */
 const fileOf = (path) => (path.endsWith('/') ? `${path.slice(1)}index.html` : path.slice(1));
 
-/** Every page: the root and guide, plus each generated language folder that has them. */
+const SUBPAGES = ['guide', 'serial'];
+
+/** Every page: the root and the sub-pages, plus each generated language folder that has them. */
 function pages() {
-  const out = ['/', '/guide/'];
+  const out = ['/', ...SUBPAGES.map((dir) => `/${dir}/`)];
   for (const entry of readdirSync(root, { withFileTypes: true })) {
-    if (!entry.isDirectory() || entry.name.startsWith('.') || entry.name === 'guide') continue;
+    if (!entry.isDirectory() || entry.name.startsWith('.') || SUBPAGES.includes(entry.name)) continue;
     if (existsSync(join(root, entry.name, 'index.html'))) out.push(`/${entry.name}/`);
-    if (existsSync(join(root, entry.name, 'guide', 'index.html'))) out.push(`/${entry.name}/guide/`);
+    for (const dir of SUBPAGES) if (existsSync(join(root, entry.name, dir, 'index.html'))) out.push(`/${entry.name}/${dir}/`);
   }
   return out;
 }
