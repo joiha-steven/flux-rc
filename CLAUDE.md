@@ -1,6 +1,6 @@
 # flux-rc — rules for agents
 
-Read `README.md` first, then the doc for the part you touch: `docs/protocol.md` (core),
+Read `MAP.md` first (file map, commands), then the doc for the part you touch: `docs/protocol.md` (core),
 `docs/config-model.md` (config object), `docs/design.md` (UI).
 
 ## Language
@@ -34,5 +34,13 @@ relax a test to make it pass; if a rule seems wrong, report it with evidence ins
 
 ## Checks before calling something done
 
-- `npm test` is green.
+- `npm test` is green. It prints only the verdict and failing tests; `npm run test:verbose` prints everything.
 - UI changes: serve with `npm run serve`, check widths 375, 768 and 1440 in both colour schemes.
+  Measure layout with `~/.claude/tools/do-giao-dien.js` until clean, then one screenshot per width as proof.
+
+## Keep context small
+
+- Read page state from text first (`read_page`, `get_page_text`, `find`, `javascript_tool`), not screenshots.
+  Screenshot only as final proof or to judge layout, at `scale: 0.5` when that is enough.
+- Run long commands as `cmd > /tmp/x.log 2>&1; rc=$?; grep -nE 'FAIL|error' /tmp/x.log | head -30; tail -5 /tmp/x.log; echo rc=$rc`.
+- Decisions made go into `HISTORY.md` right away.
